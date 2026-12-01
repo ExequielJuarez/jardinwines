@@ -929,3 +929,7 @@ html.tema-bordo .resumen .btn--linea, html.tema-bordo .cp__fila button, html.tem
 
 /* "Todas las categorías": al pasar el mouse solo cambia el texto a dorado (sin fondo amarillo) */
 .jw-cats .jw-cats__todas:hover, .jw-cats .jw-cats__todas:focus-visible { background: transparent !important; color: var(--oro) !important; }
+
+/* Botón secundario (ej. "No" del aviso de edad): blanco con borde, para que no quede bordó sobre bordó */
+.jw-btn.jw-btn--linea { background: transparent; border: 1px solid var(--bordo); color: var(--bordo); }
+.jw-btn.jw-btn--linea:hover { background: var(--bordo); border-color: var(--bordo); color: #fff; }

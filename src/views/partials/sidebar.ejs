@@ -1,0 +1,39 @@
+<%# Panel de categorías: se abre con el botón "Categorías" (header en el celular, barra de atajos en la PC).
+    Muestra las primeras y el resto se despliega con "Ver todas". Está en todas las páginas (lo incluye el pie). %>
+<%
+  const cats = locals.categoriasMenu || [];
+  const VISIBLES = 8;
+  const activo = locals.navActivo || '';
+  // Si la categoría abierta está entre las ocultas, el listado arranca desplegado
+  const abierta = cats.findIndex(c => c.slug === activo) >= VISIBLES;
+%>
+<aside class="jw-side" id="jwSide" aria-label="Categorías">
+  <div class="jw-side__cab">
+    <span>Categorías</span>
+    <button type="button" data-cerrar-cats aria-label="Cerrar categorías">✕</button>
+  </div>
+  <a href="/productos" class="jw-si <%= activo === 'productos' ? 'on' : '' %>"><i><%- ico("bolsa") %></i>Todos los productos</a>
+  <div class="jw-side__lista <%= abierta ? 'abierta' : '' %>" id="jwSideLista">
+    <% cats.forEach((c, i) => { %>
+      <a href="<%= c.url %>" class="jw-si <%= i >= VISIBLES ? 'jw-si--extra' : '' %> <%= activo === c.slug ? 'on' : '' %>"><i><%- c.icono %></i><%= c.nombre %><em><%= c.cantidad || '' %></em></a>
+    <% }) %>
+  </div>
+  <% if (cats.length > VISIBLES) { %>
+    <button type="button" class="jw-side__mas" data-ver-cats aria-controls="jwSideLista" aria-expanded="<%= abierta %>">
+      <span data-txt-mas <%= abierta ? 'hidden' : '' %>>Ver todas las categorías (<%= cats.length %>)</span>
+      <span data-txt-menos <%= abierta ? '' : 'hidden' %>>Ver menos</span>
+    </button>
+  <% } %>
+  <div class="jw-side__pie">
+    <a href="<%= tienda.whatsapp %>" target="_blank" rel="noopener"><%- ico("chat") %>Consultas por WhatsApp</a>
+    <a href="<%= tienda.instagram %>" target="_blank" rel="noopener"><%- ico("instagram") %><%= tienda.usuario %></a>
+    <span><%- ico("pin") %><%= tienda.direccion %></span>
+  </div>
+  <%# Cambiar de tema: Elegante (negro) ↔ Bordó (el diseño anterior). Lo maneja /js/tema.js %>
+  <button type="button" class="jw-tema" data-tema aria-pressed="false">
+    <span class="jw-tema__muestra" aria-hidden="true"><i></i><i></i></span>
+    <span class="jw-tema__txt"><small>Tema de colores</small><b data-tema-nombre>Elegante</b></span>
+    <span class="jw-tema__cambiar">Cambiar</span>
+  </button>
+</aside>
+<div class="jw-ov" id="jwOv" data-cerrar-cats></div>

@@ -1,0 +1,51 @@
+/* Portada de Jardín Wines (se carga solo en el inicio) */
+
+/* Carrusel de banners */
+.jw-carrusel { position: relative; }
+.jw-carrusel__pista { display: flex; overflow: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.jw-carrusel__pista::-webkit-scrollbar { display: none; }
+.jw-carrusel__slide { flex: 0 0 100%; scroll-snap-align: start; display: block; }
+.jw-carrusel__slide img { display: block; width: 100%; height: auto; aspect-ratio: 1642 / 656; object-fit: cover; }
+
+/* Boxes */
+.jw-boxes { display: grid; grid-template-columns: minmax(260px, 0.8fr) 2fr; gap: 28px; align-items: center; padding: clamp(22px, 3vw, 40px); background: var(--navy); color: #fff; }
+.jw-boxes__intro { display: flex; flex-direction: column; gap: 14px; }
+.jw-boxes__script { font-family: var(--ff-script); font-size: clamp(28px, 3vw, 38px); line-height: 1; color: var(--oro); }
+.jw-boxes__intro h2 { font-family: var(--ff-titulo); font-size: clamp(28px, 3vw, 40px); font-weight: 700; color: #fff; }
+.jw-boxes__intro p { font-size: 14px; line-height: 1.7; color: #e9d6db; }
+.jw-boxes__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.jw-grid.jw-grid--boxes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.jw-boxes .jw-card { color: var(--ink); border-color: transparent; }
+.jw-boxes .jw-card .tarjeta__nombre a { color: var(--ink); }
+
+@media (max-width: 1100px) { .jw-boxes { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .jw-grid.jw-grid--boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── Boxes en el celular: bloque de borde a borde, texto centrado y tarjetas que se deslizan ── */
+.jw-boxes__deslizar { display: none; }
+@media (max-width: 640px) {
+  .jw-boxes { margin-left: -16px; margin-right: -16px; padding: 40px 0 36px; gap: 22px; }
+  .jw-boxes__intro { align-items: center; gap: 10px; padding: 0 24px; text-align: center; }
+  .jw-boxes__script { font-size: 30px; }
+  .jw-boxes__intro h2 { font-size: 32px; }
+  .jw-boxes__intro p { max-width: 320px; font-size: 13.5px; line-height: 1.65; }
+  .jw-boxes__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 6px; }
+  .jw-boxes__btns .jw-btn { justify-content: center; padding: 12px 8px; font-size: 10.5px; letter-spacing: 0.08em; text-align: center; }
+  .jw-boxes__btns .jw-btn .ico { display: none; }
+
+  .jw-boxes__deslizar { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oro); }
+  .jw-boxes__deslizar .ico { width: 15px; height: 15px; animation: jw-desliza 1.6s ease-in-out infinite; }
+  @keyframes jw-desliza { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+
+  .jw-grid.jw-grid--boxes { display: flex; gap: 14px; margin-top: 0; padding: 4px 24px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .jw-grid.jw-grid--boxes::-webkit-scrollbar { display: none; }
+  .jw-grid--boxes .jw-card { flex: 0 0 74%; scroll-snap-align: start; padding-bottom: 16px; }
+  .jw-grid--boxes .jw-card:hover { transform: none; }
+  .jw-grid--boxes .jw-card__cat { display: none; }
+  .jw-grid--boxes .jw-card__cuerpo { padding: 14px 14px 0; gap: 6px; }
+  .jw-grid--boxes .jw-card .tarjeta__nombre { min-height: 0; font-size: 17px; }
+  .jw-grid--boxes .jw-card__pie { padding-top: 8px; }
+  .jw-grid--boxes .jw-card__precio b { font-size: 24px; }
+  .jw-grid--boxes .jw-card .jw-add { padding: 12px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .jw-boxes__deslizar .ico { animation: none; } }

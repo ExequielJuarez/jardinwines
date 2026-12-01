@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title><%= titulo %> | Jardín Wines</title>
+  <meta name="description" content="<%= locals.descripcion || 'Jardín Wines: vinoteca en Tucumán. Vinos, espumantes, destilados, boxes de regalo y catas. Desde 6 botellas surtidas pagás precio por caja. Junín 12, San Miguel de Tucumán.' %>">
+  <meta name="theme-color" content="#1b1517">
+  <meta property="og:title" content="<%= titulo %> | Jardín Wines">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/img/logo-jardinwines.jpg">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('sin-intro');</script>
+  <script src="/js/tema.js"></script>
+  <%# Si una foto no existe, se muestra la imagen neutra de "sin foto" %>
+  <script>document.addEventListener('error', function (e) { var i = e.target; if (i.tagName === 'IMG' && !i.dataset.sinFoto) { i.dataset.sinFoto = '1'; i.src = '/img/sin-foto.svg'; } }, true);</script>
+
+  <link rel="stylesheet" href="/css/base.css">
+  <%# estilo puede ser un nombre o una lista: "login" o ["cuenta", "mis-datos"] %>
+  <% [].concat(locals.estilo || []).forEach(hoja => { %>
+    <link rel="stylesheet" href="/css/<%= hoja %>.css">
+  <% }) %>
+  <link rel="stylesheet" href="/css/jardinwines.css">
+</head>
+<body>

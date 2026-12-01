@@ -1,0 +1,78 @@
+</main>
+
+<%# Panel de categorías (se abre con los botones "Categorías") %>
+<%- include("sidebar") %>
+
+<% const t = locals.tienda || {}; const cats = locals.categoriasMenu || []; %>
+<section class="jw-news">
+  <div class="jw-wrap">
+    <div>
+      <b>Seguinos en Instagram</b>
+      <span>Promos, catas y nuevos ingresos todas las semanas en <a href="<%= t.instagram %>" target="_blank" rel="noopener"><%= t.usuario %></a></span>
+    </div>
+    <div class="jw-news__btns">
+      <a class="jw-btn jw-btn--blanco" href="<%= t.instagram %>" target="_blank" rel="noopener"><%- ico("instagram") %>Ver Instagram</a>
+      <a class="jw-btn jw-btn--wa" href="<%= t.whatsapp %>?text=<%= encodeURIComponent('¡Hola Jardín Wines! Quiero hacer una consulta') %>" target="_blank" rel="noopener"><%- ico("chat") %>WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="jw-footer">
+  <div class="jw-wrap jw-footer__grilla">
+    <div>
+      <a href="/" class="jw-footer__logo" aria-label="Jardín Wines — Inicio"><img src="/img/logo-jardinwines.jpg" alt="Jardín Wines" width="150" height="150" loading="lazy"></a>
+      <p>Vinoteca en San Miguel de Tucumán. Vinos, espumantes y destilados + experiencias: catas, Club de vinos y boxes de regalo para vos y tu empresa. Desde 6 botellas surtidas pagás precio por caja.</p>
+      <div class="jw-footer__redes">
+        <% if (t.instagram) { %><a href="<%= t.instagram %>" target="_blank" rel="noopener">Instagram</a><% } %>
+        <% if (t.facebook) { %><a href="<%= t.facebook %>" target="_blank" rel="noopener">Facebook</a><% } %>
+        <% if (t.whatsapp) { %><a href="<%= t.whatsapp %>" target="_blank" rel="noopener">WhatsApp</a><% } %>
+      </div>
+    </div>
+    <div>
+      <b>La vinoteca</b>
+      <% cats.filter(c => c.cantidad).slice(0, 8).forEach(c => { %><a href="<%= c.url %>"><%= c.nombre %></a><% }) %>
+      <a href="/productos">Ver todo →</a>
+    </div>
+    <div>
+      <b>Ayuda</b>
+      <a href="/terminos#envios">Envíos</a>
+      <a href="/terminos#pagos">Medios de pago</a>
+      <a href="/cambios-y-devoluciones">Cambios y devoluciones</a>
+      <a href="/terminos">Términos y condiciones</a>
+      <a href="/privacidad">Privacidad</a>
+      <a href="/arrepentimiento" class="jw-footer__arrep">Botón de arrepentimiento</a>
+    </div>
+    <div>
+      <b>Contacto</b>
+      <% t.sucursales.forEach((s) => { %><a href="<%= s.mapa %>" target="_blank" rel="noopener"><%- ico("pin") %><%= s.direccion %></a><% }) %>
+      <span><%- ico("reloj2") %><%= t.horarios %></span>
+      <% if (t.whatsapp) { %><a href="<%= t.whatsapp %>" target="_blank" rel="noopener"><%- ico("chat") %>WhatsApp: consultá por tu pedido</a><% } %>
+    </div>
+  </div>
+  <p class="jw-footer__legal">Beber con moderación. Prohibida la venta de bebidas alcohólicas a menores de 18 años (Ley 24.788).</p>
+  <div class="jw-footer__copy">
+    © <%= new Date().getFullYear() %> Jardín Wines<% if (t.razonSocial) { %> · <%= t.razonSocial %><% if (t.cuit) { %> · CUIT <%= t.cuit %><% } %><% } %> · Todos los derechos reservados ·
+    <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los consumidores</a>
+    <% if (t.dataFiscal) { %> · <a href="<%= t.dataFiscal %>" target="_blank" rel="noopener">Data fiscal</a><% } %>
+  </div>
+</footer>
+
+<% if (t.whatsapp) { %>
+<a href="<%= t.whatsapp %>?text=<%= encodeURIComponent('¡Hola Jardín Wines! Quiero hacer una consulta') %>" class="whatsapp" aria-label="Escribinos por WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.3-2.3l.8-1-1-2L9.5 8z" fill="currentColor"/></svg>
+</a>
+<% } %>
+
+<div class="aviso-cookies" id="avisoCookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos solo las cookies necesarias para que la tienda funcione (tu sesión y tu carrito). <a href="/cookies">Más info</a></p>
+  <button type="button" class="btn btn--volt btn--chico" id="aceptarCookies">Entendido</button>
+</div>
+
+<%- include("aviso-edad") %>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<% if (locals.flash) { %><div id="flash" data-mensaje="<%= flash %>" hidden></div><% } %>
+
+<script src="/js/base.js"></script>
+<script src="/js/jardinwines.js"></script>
+<script src="/js/aviso-edad.js"></script>

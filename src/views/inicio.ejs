@@ -1,0 +1,70 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%
+  const t = locals.tienda || {};
+  // Banners de la portada (las imágenes ya traen el texto y los botones dibujados:
+  // cada una es un link completo a la sección que anuncia)
+  const banners = [
+    { img: '/img/inicio/banner-bienvenida.webp', alt: 'Bienvenido al Jardín: vinos, espumantes y experiencias. Vinoteca en el centro de Tucumán', link: '#promos' },
+    { img: '/img/inicio/banner-seleccion.webp', alt: 'Descubrí nuestra selección: etiquetas exclusivas y nacionales para cada ocasión', link: '/productos' },
+    { img: '/img/inicio/banner-experiencias.webp', alt: 'Experiencias: sabor y encuentros. Catas, eventos y momentos únicos en el jardín', link: (t.whatsapp || '') + '?text=' + encodeURIComponent('¡Hola Jardín Wines! Quiero reservar una cata'), externo: true },
+  ];
+%>
+
+<div class="jw-wrap jw-page">
+
+  <%# ─────── Carrusel de portada ─────── %>
+  <section class="jw-carrusel" id="inicio" aria-roledescription="carrusel" aria-label="Novedades de Jardín Wines" data-carrusel>
+    <h1 class="sr-only">Jardín Wines: vinoteca en San Miguel de Tucumán. Vinos, espumantes, destilados y experiencias</h1>
+    <div class="jw-carrusel__pista" data-pista>
+      <% banners.forEach((b, i) => { %>
+        <a class="jw-carrusel__slide" href="<%= b.link %>" <%- b.externo ? 'target="_blank" rel="noopener"' : '' %> role="group" aria-roledescription="diapositiva" aria-label="<%= i + 1 %> de <%= banners.length %>">
+          <img src="<%= b.img %>" alt="<%= b.alt %>" width="1642" height="656" <%- i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %>>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+  <%# ─────── Promos ─────── %>
+  <% if (promos.length) { %>
+  <section class="jw-sec" id="promos">
+    <div class="jw-head"><h2 class="titulo-jw">Promos de la semana</h2><span class="jw-head__nota">Por tiempo limitado o hasta agotar stock</span></div>
+    <div class="jw-grid">
+      <% promos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <%# ─────── Boxes de regalo ─────── %>
+  <% if (boxes.length) { %>
+  <section class="jw-sec jw-boxes" id="boxes">
+    <div class="jw-boxes__intro">
+      <span class="jw-boxes__script">Regalá algo distinto</span>
+      <h2>Boxes de regalo</h2>
+      <p>Elegí tus vinos favoritos, el tamaño de la caja y sumale copas, bombones, productos gourmet y accesorios. Bolsa de regalo y tarjeta con dedicatoria sin cargo.</p>
+      <div class="jw-boxes__btns">
+        <a class="jw-btn jw-btn--dorado" href="<%= boxes[0].categoriaSlug ? '/categoria/' + boxes[0].categoriaSlug : '/productos' %>">Ver todos los boxes <%- ico("flecha") %></a>
+        <a class="jw-btn jw-btn--borde" href="<%= t.whatsapp %>?text=<%= encodeURIComponent('¡Hola Jardín Wines! Quiero cotizar regalos empresariales') %>" target="_blank" rel="noopener"><%- ico("chat") %>Regalos empresariales</a>
+      </div>
+    </div>
+    <p class="jw-boxes__deslizar" aria-hidden="true">Deslizá para ver todos <%- ico("flecha") %></p>
+    <div class="jw-grid jw-grid--boxes">
+      <% boxes.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <%# ─────── Selección ─────── %>
+  <section class="jw-sec" id="catalogo">
+    <div class="jw-head"><h2 class="titulo-jw">Nuestra selección</h2><span class="jw-head__nota jw-head__nota--gris"><%= total %> productos en la tienda</span></div>
+    <div class="jw-grid">
+      <% seleccion.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
+    </div>
+    <div class="jw-center"><a class="jw-btn" href="/productos">Ver los <%= total %> productos <%- ico("flecha") %></a></div>
+  </section>
+</div>
+
+<%- include('partials/footer') %>
+<script src="/js/carrusel.js"></script>
+</body>
+</html>

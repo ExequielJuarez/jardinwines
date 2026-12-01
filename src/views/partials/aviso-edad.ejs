@@ -1,0 +1,15 @@
+<%# Aviso de mayoría de edad: se muestra una sola vez por navegador (lo maneja /js/aviso-edad.js) %>
+<div class="jw-edad" id="avisoEdad" role="dialog" aria-modal="true" aria-labelledby="avisoEdadTitulo" hidden>
+  <div class="jw-edad__caja">
+    <%- include("logo", { clase: "jw-edad__logo" }) %>
+    <p class="jw-edad__script">Bienvenido al Jardín</p>
+    <h2 id="avisoEdadTitulo">¿Sos mayor de 18 años?</h2>
+    <p>Para entrar a la tienda tenés que tener la edad legal para comprar bebidas alcohólicas.</p>
+    <div class="jw-edad__btns">
+      <button type="button" class="jw-btn" data-edad="si">Sí, soy mayor</button>
+      <button type="button" class="jw-btn jw-btn--linea" data-edad="no">No</button>
+    </div>
+    <p class="jw-edad__nota" data-edad-nota hidden>Lo sentimos, necesitás ser mayor de edad para ingresar. ¡Te esperamos pronto!</p>
+    <small>Beber con moderación. Prohibida su venta a menores de 18 años.</small>
+  </div>
+</div>

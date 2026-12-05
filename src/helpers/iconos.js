@@ -54,7 +54,7 @@ const ico = (nombre, clase = "") =>
   `<svg class="ico ${clase}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[nombre] || P.bolsa}</svg>`;
 
 const POR_CATEGORIA = [
-  ["tinto", "copa"], ["blanco", "uva"], ["rosado", "uva"], ["espumante", "burbujas"], ["champagne", "burbujas"],
+  ["cata", "copa"], ["tinto", "copa"], ["blanco", "uva"], ["rosado", "uva"], ["espumante", "burbujas"], ["champagne", "burbujas"],
   ["destilado", "botella"], ["gin", "botella"], ["whisky", "botella"], ["aperitivo", "coctel"], ["vermut", "coctel"],
   ["box", "regalo"], ["regalo", "regalo"], ["combo", "etiqueta"], ["promo", "etiqueta"], ["oferta", "etiqueta"],
   ["accesorio", "sacacorcho"], ["cerveza", "botella"], ["gourmet", "caja"], ["vino", "copa"],

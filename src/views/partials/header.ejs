@@ -70,11 +70,13 @@
   <nav class="jw-cats" aria-label="Atajos">
     <div class="jw-wrap">
       <button type="button" class="jw-cats__todas" data-abrir-cats aria-controls="jwSide" aria-expanded="false"><%- ico("menu") %>Todas las categorías</button>
-      <a href="/#ofertas" class="jw-cats__oferta"><%- ico("fuego") %>Promos</a>
+      <%# Accesos fijos; el resto de las categorías está en "Todas las categorías" %>
+      <% const boxes = cats.find(c => c.slug === 'boxes-de-regalo'); %>
       <a href="/productos" class="<%= locals.navActivo === 'productos' ? 'on' : '' %>">Todos los productos</a>
-      <% cats.filter(c => c.cantidad).slice(0, 6).forEach(c => { %>
-        <a href="<%= c.url %>" class="<%= locals.navActivo === c.slug ? 'on' : '' %>"><%= c.nombre %></a>
-      <% }) %>
+      <a href="/#promos"><%- ico("fuego") %>Promos</a>
+      <% if (boxes) { %><a href="<%= boxes.url %>" class="<%= locals.navActivo === boxes.slug ? 'on' : '' %>">Boxes de regalo</a><% } %>
+      <a href="/club" class="<%= locals.navActivo === 'club' ? 'on' : '' %>">Club</a>
+      <a href="/catas" class="<%= locals.navActivo === 'catas' ? 'on' : '' %>">Catas</a>
     </div>
   </nav>
 </header>

@@ -49,7 +49,7 @@ async function crear(datos, usuarioId = null) {
   // Aviso a los administradores (campanita del panel)
   try {
     await notificaciones.crear({
-      tipo: "pedido",
+      tipo: "arrepentimiento",
       titulo: `Arrepentimiento ${solicitud.codigo}`,
       mensaje: `${solicitud.nombre} · pedido #${solicitud.numeroPedido}${esSuyo ? "" : " (no coincide con su email: revisar)"}`,
       url: "/admin/arrepentimientos",

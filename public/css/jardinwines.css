@@ -628,7 +628,7 @@ html.edad-abierta, html.edad-abierta body { overflow: hidden; }
 /* ═══════════ Estilo minimalista: bordes rectos, menos sombras, líneas finas ═══════════
    Todo queda con esquinas cuadradas salvo lo que tiene que ser redondo
    (logo, contadores, botón de favoritos, WhatsApp, avatar y radios/checkbox). */
-*:not(.marca-img):not(.contador):not(.cuenta__inicial):not(.adm-usuario__inicial):not(.whatsapp):not(.jw-card__fav):not(input[type="radio"]):not(input[type="checkbox"]):not(.jw-footer__logo):not(.jw-footer__logo img):not(.jw-card):not(.jw-add):not(.jw-card__off) {
+*:not(.marca-img):not(.contador):not(.cuenta__inicial):not(.adm-usuario__inicial):not(.whatsapp):not(.jw-card__fav):not(input[type="radio"]):not(input[type="checkbox"]):not(.jw-footer__logo):not(.jw-footer__logo img):not(.jw-card):not(.jw-add):not(.jw-card__off):not([class*="club-"]):not([class*="cata-"]):not([class*="catas-"]):not([class*="reserva"]):not(.club-incluye__lista > li):not(.jw-carrusel-prod__flecha):not(.adm-nav__n):not(.reserva__campo > input):not(.reserva__campo > select):not(.club-beneficio > i) {
   border-radius: 0 !important;
 }
 :root { --radio: 0px; }
@@ -933,3 +933,45 @@ html.tema-bordo .resumen .btn--linea, html.tema-bordo .cp__fila button, html.tem
 /* Botón secundario (ej. "No" del aviso de edad): blanco con borde, para que no quede bordó sobre bordó */
 .jw-btn.jw-btn--linea { background: transparent; border: 1px solid var(--bordo); color: var(--bordo); }
 .jw-btn.jw-btn--linea:hover { background: var(--bordo); border-color: var(--bordo); color: #fff; }
+
+/* Buscador del inicio en el celular (fuera del header, sobre fondo claro) */
+.jw-buscador-inicio { display: none; }
+@media (max-width: 640px) {
+  .jw-buscador-inicio { display: block; margin: 22px 0 -10px; }
+  .jw-buscador-inicio .jw-search { order: 0; flex: none; width: 100%; max-width: none; background: #fff; border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(27, 21, 23, 0.06); }
+  .jw-buscador-inicio .jw-search input { color: var(--ink); }
+  .jw-buscador-inicio .jw-search input::placeholder { color: var(--mute); }
+  .jw-buscador-inicio .jw-search > button { background: var(--bordo, var(--pink)); color: #fff; }
+}
+
+/* ═══════════ Descuentos: precio de antes tachado en gris + precio nuevo ═══════════ */
+.jw-card__antes { display: block; min-height: 1.3em; font-size: 14px; font-weight: 500; color: #9a8f91; text-decoration: line-through; text-decoration-color: #9a8f91; font-variant-numeric: lining-nums; }
+span.jw-card__antes { text-decoration: none; }
+.jw-card__promo--off { background: var(--bordo, #7d1233) !important; color: #fff !important; font-weight: 700; }
+.ficha__antes { display: block; margin-bottom: 2px; font-size: 16px; font-weight: 500; color: #9a8f91; text-decoration: line-through; font-variant-numeric: lining-nums; }
+@media (max-width: 640px) { .jw-card__antes { font-size: 12.5px; } }
+
+/* Tarjetas más compactas: sin espacio vacío entre el nombre y el precio */
+.jw-card__cuerpo { gap: 4px; }
+.jw-card .tarjeta__nombre { min-height: 0; margin-bottom: 0; }
+.jw-card__pie { gap: 2px; padding-top: 8px; }
+.jw-card__antes { min-height: 0; line-height: 1.2; }
+.jw-card .jw-add { margin-top: 8px; }
+@media (max-width: 640px) {
+  .jw-card__cuerpo { padding-top: 10px; gap: 3px; }
+  .jw-card__pie { padding-top: 6px; }
+  .jw-card .jw-add { margin-top: 6px; }
+}
+
+/* Banda "Seguinos en Instagram": botones bien visibles */
+.jw-news .jw-btn.jw-btn--blanco { background: #fff; border-color: #fff; color: var(--bordo, #7d1233); }
+.jw-news .jw-btn.jw-btn--blanco:hover { background: var(--oro, #e3b04b); border-color: var(--oro, #e3b04b); color: #1b1517; }
+.jw-news .jw-btn.jw-btn--wa { background: #25a35a; border-color: #25a35a; color: #fff; }
+.jw-news .jw-btn.jw-btn--wa:hover { background: #1e8a4c; border-color: #1e8a4c; color: #fff; }
+.jw-news .jw-btn .ico { color: currentColor; }
+
+/* Numeritos del menú del panel: visibles y con un rebote cuando llega uno nuevo */
+.adm-nav__n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px !important; background: #c0392b; color: #fff; font-size: 11px; font-weight: 800; line-height: 1; }
+.adm-nav__n[hidden] { display: none; }
+.adm-nav__n.salta { animation: adm-salta 0.6s ease; }
+@keyframes adm-salta { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.45); } }

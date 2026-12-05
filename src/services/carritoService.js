@@ -127,7 +127,8 @@ async function resumen(session) {
   const items = carrito.items.map((i) => {
     const producto = porId.get(i.id);
     const precioMinorista = Number(producto.precio);
-    const precioUnitario = mayorista ? Number(producto.precioMayor) : precioMinorista;
+    // Con descuento: precioFinal (por unidad) o precioMayor (por caja), ambos ya descontados
+    const precioUnitario = mayorista ? Number(producto.precioMayor) : Number(producto.precioFinal);
     return { ...i, producto, precioMinorista, precioUnitario, subtotal: precioUnitario * i.cantidad };
   });
 

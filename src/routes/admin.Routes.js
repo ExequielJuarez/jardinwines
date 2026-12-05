@@ -29,6 +29,23 @@ router.use(async (req, res, next) => {
   next();
 });
 
+// Numeritos del menú: notificaciones sin ver de cada sección.
+// Al abrir una sección (página, no pedidos JSON) se dan por vistas las suyas.
+const notificacionService = require("../services/notificacionService");
+const SECCIONES_PANEL = ["pedidos", "productos", "catas", "club", "arrepentimientos"];
+router.use(async (req, res, next) => {
+  try {
+    const seccion = req.path.split("/")[1];
+    if (req.method === "GET" && SECCIONES_PANEL.includes(seccion) && !req.xhr && !String(req.get("accept") || "").includes("application/json")) {
+      await notificacionService.marcarSeccionLeida(seccion);
+    }
+    res.locals.notifSecciones = await notificacionService.porSeccion();
+  } catch (e) {
+    res.locals.notifSecciones = {};
+  }
+  next();
+});
+
 router.get("/", admin.dashboard);
 
 // ── Productos ──────────────────────────────────────────────
@@ -51,6 +68,22 @@ router.delete("/categorias/:id", categorias.borrarCategoria);
 router.post("/categorias/:id/subcategorias", categorias.crearSubcategoria);
 router.patch("/subcategorias/:id", categorias.renombrarSubcategoria);
 router.delete("/subcategorias/:id", categorias.borrarSubcategoria);
+
+// ── Catas: crear, editar y borrar (cada una con su entrada) ──
+const catas = require("../controllers/catasAdminController");
+router.get("/catas", catas.listar);
+router.get("/catas/nueva", catas.nueva);
+router.post("/catas", subirImagenes, catas.crear);
+router.get("/catas/:id/editar", catas.editar);
+router.put("/catas/:id", subirImagenes, catas.actualizar);
+router.delete("/catas/:id", catas.eliminar);
+router.get("/catas/:id/reservas", catas.reservas);
+router.patch("/reservas-catas/:id", catas.cambiarEstadoReserva);
+
+// ── Club Wines: suscriptos ─────────────────────────────────
+const clubController = require("../controllers/clubController");
+router.get("/club", clubController.verAdmin);
+router.patch("/club/:id", clubController.cambiarEstado);
 
 // ── Botón de arrepentimiento ───────────────────────────────
 router.get("/arrepentimientos", arrepentimientos.ver);

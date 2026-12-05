@@ -31,6 +31,7 @@
     <div>
       <b>La vinoteca</b>
       <% cats.filter(c => c.cantidad).slice(0, 8).forEach(c => { %><a href="<%= c.url %>"><%= c.nombre %></a><% }) %>
+      <a href="/club">Club Wines</a>
       <a href="/productos">Ver todo →</a>
     </div>
     <div>

@@ -4,11 +4,8 @@
   const editando = !!producto;
   const e = errores;
   const v = (k, def = '') => (datos[k] ?? def);
-  const coloresSel = [].concat(datos.colores || []);
-  const tallesSel = [].concat(datos.talles || []).flatMap((t) => String(t).split(','));
   const existentes = (producto && producto.imagenes) || [];
   const quitar = [].concat(datos.quitarImagenes || []).map(String);
-  const talleGrupos = [['Ropa', ['XS', 'S', 'M', 'L', 'XL', 'XXL']], ['Numérico (pantalones y bermudas)', ['38', '40', '42', '44', '46']]];
 %>
 <nav class="migas" style="padding:0"><a href="/admin/productos">Productos</a><span>/</span><span aria-current="page"><%= editando ? 'Editar' : 'Nuevo' %></span></nav>
 <div class="adm-cab"><div><p class="etiqueta-seccion"><%= editando ? '#' + producto.id : 'Alta' %></p><h1 class="adm-titulo titulo"><%= editando ? producto.nombre : 'Nuevo producto' %></h1></div></div>
@@ -37,27 +34,17 @@
     </section>
 
     <section class="panel">
-      <header class="panel__cab"><h2>Talles</h2><span class="apagado">Sin talle (ej. gorras): dejá todo sin marcar</span></header>
-      <% talleGrupos.forEach(([nombre, lista]) => { %>
-        <div class="pf__grupo"><p class="campo__label"><%= nombre %></p><div class="talles-filtro">
-          <% lista.forEach(t => { %><label class="talle"><input type="checkbox" name="talles" value="<%= t %>" <%= tallesSel.includes(t) ? 'checked' : '' %>><span><%= t %></span></label><% }) %>
-        </div></div>
-      <% }) %>
-      <% if (e.talles) { %><span class="campo__error"><%= e.talles.msg %></span><% } %>
-    </section>
-
-    <section class="panel">
-      <header class="panel__cab"><h2>Colores</h2><span class="apagado">El primero marcado es el principal</span></header>
-      <div class="pf__colores" id="listaColores">
-        <% colores.forEach(c => { %>
-          <label class="color-op" title="<%= c.nombre %>"><input type="checkbox" name="colores" value="<%= c.valor %>" <%= coloresSel.includes(c.valor) ? 'checked' : '' %>><span class="color-op__punto" style="background: <%= c.hex %>"></span><span class="color-op__nombre"><%= c.nombre %></span></label>
-        <% }) %>
-      </div>
-      <% if (e.colores) { %><span class="campo__error"><%= e.colores.msg %></span><% } %>
-      <div class="pf__nuevo-color">
-        <input type="text" id="nuevoColorNombre" placeholder="Nuevo color (ej: Verde militar)" maxlength="40" aria-label="Nombre del color nuevo">
-        <input type="color" id="nuevoColorHex" value="#888888" aria-label="Tono del color">
-        <button type="button" class="btn btn--linea btn--chico" id="agregarColor">Agregar color</button>
+      <header class="panel__cab"><h2>Descuento</h2><span class="apagado">Opcional</span></header>
+      <div class="pf__descuento">
+        <div class="campo <%= e.descuento ? 'campo--error' : '' %>">
+          <label for="f-descuento">Porcentaje de descuento</label>
+          <div class="pf__porcentaje"><input id="f-descuento" name="descuento" type="number" min="0" max="90" step="1" value="<%= Number(v('descuento')) || '' %>" placeholder="0"><span>%</span></div>
+          <% if (e.descuento) { %><span class="campo__error"><%= e.descuento.msg %></span><% } %>
+        </div>
+        <div class="pf__atajos" role="group" aria-label="Descuentos rápidos">
+          <% [0, 10, 15, 20, 25, 30, 50].forEach((n) => { %><button type="button" class="filtro-chip" data-descuento="<%= n %>"><%= n ? n + '%' : 'Sin descuento' %></button><% }) %>
+        </div>
+        <p class="campo__ayuda" id="descuentoTxt">Con descuento, en la tienda el precio sale tachado con el nuevo al lado, y el carrito cobra con descuento (también el precio por caja).</p>
       </div>
     </section>
 

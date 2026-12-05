@@ -19,24 +19,35 @@ const legal = require("../controllers/legalController");
 const perfilValidator = require("../validations/perfilValidator");
 const claveValidator = require("../validations/claveValidator");
 
+// Las entradas de las catas son productos de la categoría "Catas": tienen su propia página (/catas)
+const cataService = require("../services/cataService");
+const noEsCata = (p) => p.categoriaSlug !== "catas";
+
 // ── INICIO ─────────────────────────────────────────────────
-// Portada: promos (con etiqueta), boxes de regalo, categorías y la selección de vinos
+// Portada: boxes de regalo, promos (carrusel), próximas catas y el Club Wines
 router.get("/", async (req, res) => {
-  const [catalogo, menu] = await Promise.all([productoService.listar(), categoriaService.menu()]);
+  const [todos, menu] = await Promise.all([productoService.listar(), categoriaService.menu()]);
+  const catalogo = todos.filter(noEsCata);
   const conStock = catalogo.filter((p) => p.stock > 0);
   const conFoto = conStock.filter((p) => p.imagen);
   const esBox = (p) => /box|regalo/i.test(p.categoriaSlug || "");
   // Promos: las que tienen etiqueta (2da al 50%, 3x2, Cyber...) y foto, sin los boxes
-  const promos = conFoto.filter((p) => p.etiqueta && !esBox(p)).slice(0, 12);
+  const conDescuento = conStock.filter((p) => p.descuento > 0 && !esBox(p)).sort((a, b) => b.descuento - a.descuento);
+  const promos = [...conDescuento, ...conFoto.filter((p) => p.etiqueta && !p.descuento && !esBox(p))].slice(0, 12);
   const boxes = conStock.filter(esBox).slice(0, 4);
-  const seleccion = [...conStock].filter((p) => !esBox(p)).sort((a, b) => !!b.imagen - !!a.imagen || b.id - a.id).slice(0, 15);
+  // Catas: las 3 creadas más recientemente (de las que todavía no pasaron), ordenadas por fecha
+  const catas = (await cataService.listar({ soloProximas: true }))
+    .sort((a, b) => b.id - a.id)
+    .slice(0, 3)
+    .sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)) || a.hora.localeCompare(b.hora));
   res.render("inicio", {
     titulo: "Vinoteca en Tucumán",
-    estilo: "inicio-jw",
+    estilo: ["inicio-jw", "club", "catas"],
+    club: require("../data/club"),
     navActivo: "inicio",
     promos,
     boxes,
-    seleccion,
+    catas,
     total: catalogo.length,
   });
 });
@@ -53,6 +64,12 @@ async function coloresDe(productos) {
     .map((c) => ({ ...c, cantidad: productos.filter((p) => p.colores.some((x) => x.valor === c.valor)).length }))
     .filter((c) => c.cantidad > 0);
 }
+
+// ── CATAS: tarjetas con fecha, sommelier y bodegas (se cargan en Panel → Catas) ──
+const catasController = require("../controllers/catasController");
+router.get("/catas", catasController.ver);
+router.post("/catas/:id/reservar", catasController.reservar);
+router.get("/categoria/catas", (req, res) => res.redirect(301, "/catas"));
 
 router.get("/categoria/:slug", async (req, res, next) => {
   const categoria = await categoriaService.porSlug(req.params.slug);
@@ -91,7 +108,8 @@ router.get("/buscar", async (req, res) => {
   const busqueda = String(req.query.q || "").trim().slice(0, 60);
   if (!busqueda) return res.redirect("/");
 
-  const [productos, menu] = await Promise.all([productoService.listar({ q: busqueda }), categoriaService.menu()]);
+  const [encontrados, menu] = await Promise.all([productoService.listar({ q: busqueda }), categoriaService.menu()]);
+  const productos = encontrados.filter(noEsCata);
   res.render("catalogo", {
     titulo: `Resultados para “${busqueda}”`,
     estilo: "catalogo",
@@ -115,7 +133,8 @@ router.get("/buscar", async (req, res) => {
 // Todos los productos juntos, con filtro por categoría
 router.get("/insumos", (req, res) => res.redirect(301, "/productos"));
 router.get("/productos", async (req, res) => {
-  const [productos, menu] = await Promise.all([productoService.listar(), categoriaService.menu()]);
+  const [todos, menu] = await Promise.all([productoService.listar(), categoriaService.menu()]);
+  const productos = todos.filter(noEsCata);
   res.render("catalogo", {
     titulo: "Todos los productos",
     estilo: "catalogo",
@@ -153,7 +172,7 @@ router.get("/buscar/sugerencias", async (req, res) => {
   const q = String(req.query.q || "").trim().slice(0, 60);
   if (q.length < 2) return res.json({ ok: true, total: 0, productos: [] });
 
-  const encontrados = await productoService.listar({ q });
+  const encontrados = (await productoService.listar({ q })).filter(noEsCata);
   res.json({
     ok: true,
     total: encontrados.length,
@@ -161,7 +180,7 @@ router.get("/buscar/sugerencias", async (req, res) => {
       id: p.id,
       nombre: p.nombre,
       categoria: p.categoria,
-      precio: p.precio,
+      precio: p.precioFinal,
       imagen: p.imagen,
       sinStock: p.stock <= 0,
     })),
@@ -172,6 +191,8 @@ router.get("/buscar/sugerencias", async (req, res) => {
 router.get("/producto/:id", async (req, res) => {
   const producto = await productoService.obtener(req.params.id);
   if (!producto) return res.redirect("/catalogo");
+  // La entrada de una cata se ve en la página de catas (ahí no se muestran los cupos)
+  if (producto.categoriaSlug === "catas") return res.redirect("/catas");
 
   const [colores, relacionados] = await Promise.all([
     productoService.colores(),
@@ -231,6 +252,11 @@ router.get("/terminos", legal.pagina("terminos"));
 router.get("/privacidad", legal.pagina("privacidad"));
 router.get("/cookies", legal.pagina("cookies"));
 router.get("/cambios-y-devoluciones", legal.pagina("cambios"));
+// Club Wines: beneficios y formulario de suscripción (sin pago por ahora)
+const clubController = require("../controllers/clubController");
+router.get("/club", clubController.ver);
+router.post("/club", clubController.suscribir);
+
 // Botón de arrepentimiento (Res. 424/2020): sin necesidad de iniciar sesión
 router.get("/arrepentimiento", legal.verArrepentimiento);
 router.post("/arrepentimiento", legal.enviarArrepentimiento);

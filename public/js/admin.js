@@ -66,15 +66,49 @@
   $("#notifLeerTodas").addEventListener("click", async () => { await pedir("/admin/notificaciones/leidas", { metodo: "POST", datos: {} }); cargar(); });
   cargar();
 
-  // Aviso en vivo cuando entra una compra
-  if ("EventSource" in window) {
+  // ── Numeritos del menú (uno por sección) ─────────────────
+  const tituloBase = document.title.replace(/^\(\d+\)\s*/, "");
+  const ponerBadge = (seccion, n) => {
+    const b = document.querySelector(`[data-badge="${seccion}"]`);
+    if (!b) return;
+    b.textContent = n;
+    b.hidden = !n;
+  };
+  const sumarBadge = (seccion) => {
+    const b = document.querySelector(`[data-badge="${seccion}"]`);
+    if (!b) return;
+    ponerBadge(seccion, (Number(b.textContent) || 0) + 1);
+    b.classList.remove("salta"); void b.offsetWidth; b.classList.add("salta"); // pequeño rebote para que se note
+  };
+  const ponerTodos = (secciones = {}) => document.querySelectorAll("[data-badge]").forEach((b) => ponerBadge(b.dataset.badge, secciones[b.dataset.badge] || 0));
+  // El título de la pestaña también avisa: "(3) Panel | Jardín Wines"
+  const tituloConAvisos = (n) => { document.title = n ? `(${n}) ${tituloBase}` : tituloBase; };
+
+  // Aviso en vivo (sin recargar): compras, reservas de catas, socios del club, arrepentimientos, stock
+  // Si la conexión se corta (ej. se reinició el servidor) se vuelve a conectar sola
+  const conectar = () => {
     const es = new EventSource("/admin/notificaciones/stream");
+    es.onerror = () => {
+      if (es.readyState === EventSource.CLOSED) setTimeout(() => { conectar(); cargar(); }, 15000);
+    };
+    es.addEventListener("hola", (e) => {
+      const d = JSON.parse(e.data);
+      ponerTodos(d.secciones);
+      tituloConAvisos(d.noLeidas);
+    });
     es.addEventListener("notificacion", (e) => {
       const n = JSON.parse(e.data);
       toast(n.titulo + (n.mensaje ? " · " + n.mensaje : ""));
+      if (n.seccion) sumarBadge(n.seccion);
+      cargar().then(() => tituloConAvisos(Number(contador.textContent) || 0));
+    });
+    es.addEventListener("leidas", (e) => {
+      const d = JSON.parse(e.data || "{}");
+      if (d.secciones) ponerTodos(d.secciones);
+      tituloConAvisos(d.noLeidas || 0);
       cargar();
     });
-    es.addEventListener("leidas", cargar);
     window.addEventListener("beforeunload", () => es.close());
-  }
+  };
+  if ("EventSource" in window) conectar();
 })();

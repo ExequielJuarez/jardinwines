@@ -1,0 +1,44 @@
+/* Panel → Catas: listado (tarjetas como en la tienda + datos de cupos) y formulario */
+.adm-cab { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.adm-cab__acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.adm-catas__sub { margin: 28px 0 14px; font-size: 22px; }
+.adm-catas__sub small { margin-left: 6px; font-size: 14px; color: var(--apagado); }
+
+.adm-cata { display: grid; gap: 10px; align-content: start; }
+.adm-cata .cata-card:hover { transform: none; }
+.adm-cata__datos { display: flex; gap: 16px; flex-wrap: wrap; padding: 10px 14px; background: #fff; border-radius: 12px; font-size: 13.5px; color: var(--apagado); }
+.adm-cata__datos strong { color: var(--papel, #2b161c); font-size: 15px; }
+.adm-cata__acciones { display: flex; gap: 8px; }
+.adm-cata__acciones form { margin: 0; }
+
+.adm-cata-form__foto { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 12px; border-radius: 12px; background: #241318; }
+.adm-cata-form__foto[hidden] { display: none; }
+
+/* Reservas de una cata */
+.adm-res__resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.adm-res__resumen > div { display: grid; gap: 2px; padding: 16px 18px; background: #fff; border-radius: 14px; }
+.adm-res__resumen strong { font-size: 24px; color: var(--papel, #2b161c); }
+.adm-res__resumen span { font-size: 12.5px; color: var(--apagado); }
+.adm-res { padding: 0; overflow-x: auto; }
+.adm-res__tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.adm-res__tabla th { padding: 12px 14px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--apagado); border-bottom: 1px solid var(--linea); white-space: nowrap; }
+.adm-res__tabla td { padding: 12px 14px; border-bottom: 1px solid var(--linea); vertical-align: middle; }
+.adm-res__tabla tr:last-child td { border-bottom: 0; }
+.adm-res__cancelada td { color: var(--apagado); }
+.adm-res__cancelada td strong { text-decoration: line-through; }
+.adm-res__acciones { text-align: right; }
+.adm-res__acciones form { margin: 0; }
+@media (max-width: 760px) {
+  .adm-res__resumen { grid-template-columns: 1fr 1fr; }
+  .adm-res__tabla thead { display: none; }
+  .adm-res__tabla, .adm-res__tabla tbody, .adm-res__tabla tr, .adm-res__tabla td { display: block; width: 100%; }
+  .adm-res__tabla tr { padding: 12px 16px; border-bottom: 1px solid var(--linea); }
+  .adm-res__tabla td { padding: 3px 0; border: 0; }
+  .adm-res__tabla td[data-titulo]::before { content: attr(data-titulo) ": "; font-size: 12px; font-weight: 700; color: var(--apagado); }
+  .adm-res__acciones { text-align: left; padding-top: 8px !important; }
+}
+/* Al imprimir: solo la lista */
+@media print {
+  .adm-top, .adm-cab__acciones, .migas, .adm-res__acciones, .toast, .whatsapp { display: none !important; }
+  .adm-res__tabla th:last-child { display: none; }
+}

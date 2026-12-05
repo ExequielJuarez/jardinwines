@@ -24,8 +24,24 @@
   };
   precio.addEventListener("input", calcular); costo.addEventListener("input", calcular); calcular();
 
+  // Descuento: atajos (10%, 20%…) y precio final en vivo
+  const descuento = $("#f-descuento"), descuentoTxt = $("#descuentoTxt");
+  const textoDescuento = descuentoTxt ? descuentoTxt.textContent : "";
+  const mostrarDescuento = () => {
+    if (!descuento || !descuentoTxt) return;
+    const p = Number(precio.value), d = Math.min(90, Math.max(0, parseInt(descuento.value, 10) || 0));
+    descuentoTxt.innerHTML = p > 0 && d
+      ? "Precio final: <strong>" + window.ADM.peso(Math.round(p * (1 - d / 100))) + "</strong> (antes " + window.ADM.peso(p) + ", " + d + "% off). En la tienda sale tachado."
+      : textoDescuento;
+    $$("[data-descuento]").forEach((b) => b.classList.toggle("activo", Number(b.dataset.descuento) === d));
+  };
+  $$("[data-descuento]").forEach((b) => b.addEventListener("click", () => { descuento.value = b.dataset.descuento === "0" ? "" : b.dataset.descuento; mostrarDescuento(); }));
+  if (descuento) descuento.addEventListener("input", mostrarDescuento);
+  precio.addEventListener("input", mostrarDescuento);
+  mostrarDescuento();
+
   // Color nuevo
-  $("#agregarColor").addEventListener("click", async () => {
+  $("#agregarColor")?.addEventListener("click", async () => {
     const nombre = $("#nuevoColorNombre").value.trim();
     const r = await pedir("/admin/colores", { metodo: "POST", datos: { nombre, hex: $("#nuevoColorHex").value } });
     if (!r.ok) return toast(r.mensaje || "No se pudo crear el color", "error");
@@ -88,7 +104,6 @@
   // Validación mínima antes de enviar
   form.addEventListener("submit", (e) => {
     const faltan = ["#f-nombre", "#f-categoria", "#f-precio", "#f-costo"].filter((s) => !$(s).value.trim());
-    if (!$$('input[name="colores"]:checked', form).length) { e.preventDefault(); toast("Elegí al menos un color", "error"); return; }
     if (faltan.length) { e.preventDefault(); $(faltan[0]).focus(); toast("Completá los campos obligatorios", "error"); }
   });
 })();

@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-inicio') %>
+<%
+  const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const d = new Date(String(cata.fecha).slice(0, 10) + 'T12:00:00');
+  const cuando = `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]} · ${cata.hora} hs`;
+  // Link de WhatsApp a la persona (si escribió el número sin código de país, se asume Argentina)
+  const wsp = (n) => { let x = String(n).replace(/\D/g, ''); if (!x.startsWith('54')) x = '549' + x.replace(/^0/, ''); return 'https://wa.me/' + x; };
+%>
+<nav class="migas" style="padding:0"><a href="/admin/catas">Catas</a><span>/</span><span aria-current="page">Reservas</span></nav>
+<div class="adm-cab">
+  <div><p class="etiqueta-seccion"><%= cuando %></p><h1 class="adm-titulo titulo"><%= cata.titulo %></h1></div>
+  <div class="adm-cab__acciones">
+    <button type="button" class="btn btn--linea btn--chico" onclick="window.print()">Imprimir lista</button>
+    <a class="btn btn--linea btn--chico" href="/admin/catas/<%= cata.id %>/editar">Editar cata</a>
+  </div>
+</div>
+
+<div class="adm-res__resumen">
+  <div><strong><%= totales.lugares %></strong><span>lugares reservados</span></div>
+  <div><strong><%= cata.cupos %></strong><span>cupos libres</span></div>
+  <div><strong><%= totales.reservas %></strong><span><%= totales.reservas === 1 ? 'reserva' : 'reservas' %></span></div>
+  <div><strong><%= precioCorto(totales.lugares * cata.precio) %></strong><span>a cobrar (<%= precioCorto(cata.precio) %> c/u)</span></div>
+</div>
+
+<% if (!lista.length) { %>
+  <div class="panel"><p class="apagado" style="text-align:center;padding:30px">Todavía no hay reservas para esta cata.</p></div>
+<% } else { %>
+  <div class="panel adm-res">
+    <table class="adm-res__tabla">
+      <thead><tr><th>#</th><th>Nombre</th><th>DNI</th><th>WhatsApp</th><th>Lugares</th><th>Reservó</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+      <tbody>
+        <% lista.forEach((r) => { %>
+          <tr class="<%= r.estado === 'cancelada' ? 'adm-res__cancelada' : '' %>">
+            <td data-titulo="Reserva">#<%= r.id %></td>
+            <td data-titulo="Nombre"><strong><%= r.nombre %> <%= r.apellido %></strong></td>
+            <td data-titulo="DNI"><%= r.dni %></td>
+            <td data-titulo="WhatsApp"><a class="enlace" href="<%= wsp(r.whatsapp) %>" target="_blank" rel="noopener"><%= r.whatsapp %></a></td>
+            <td data-titulo="Lugares"><%= r.lugares %></td>
+            <td data-titulo="Reservó"><%= formatoFecha(r.fecha, true) %></td>
+            <td data-titulo="Estado"><span class="estado <%= r.estado === 'confirmada' ? 'estado--ok' : '' %>"><%= r.estado === 'confirmada' ? 'Confirmada' : 'Cancelada' %></span></td>
+            <td class="adm-res__acciones">
+              <form action="/admin/reservas-catas/<%= r.id %>?_method=PATCH" method="POST" <%- r.estado === 'confirmada' ? `onsubmit="return confirm('¿Cancelar la reserva de ${r.nombre.replace(/['"]/g, '')}? Se liberan ${r.lugares} ${r.lugares === 1 ? 'lugar' : 'lugares'}.')"` : '' %>>
+                <input type="hidden" name="estado" value="<%= r.estado === 'confirmada' ? 'cancelada' : 'confirmada' %>">
+                <input type="hidden" name="cata" value="<%= cata.id %>">
+                <button class="btn btn--chico <%= r.estado === 'confirmada' ? 'btn--peligro' : 'btn--linea' %>"><%= r.estado === 'confirmada' ? 'Cancelar' : 'Volver a confirmar' %></button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/admin-fin') %>
+</body>
+</html>

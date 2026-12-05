@@ -18,6 +18,9 @@ USE tienda_jardinwines;
 SET NAMES utf8mb4;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS cata_reservas;
+DROP TABLE IF EXISTS catas;
+DROP TABLE IF EXISTS club_suscripciones;
 DROP TABLE IF EXISTS contenido_inicio;
 DROP TABLE IF EXISTS arrepentimientos;
 DROP TABLE IF EXISTS notificaciones;
@@ -112,6 +115,7 @@ CREATE TABLE productos (
   color_id        SMALLINT UNSIGNED NOT NULL,
   precio          DECIMAL(12, 2)    NOT NULL COMMENT 'precio minorista',
   precio_mayor    DECIMAL(12, 2)    NULL COMMENT 'precio por mayor: todo el pedido desde 3 unidades (NULL: igual al minorista)',
+  descuento       TINYINT UNSIGNED  NOT NULL DEFAULT 0 COMMENT 'descuento en % (0 = sin descuento): el precio sale tachado y se cobra con descuento',
   costo           DECIMAL(12, 2)    NOT NULL DEFAULT 0,
   stock           INT UNSIGNED      NOT NULL DEFAULT 0,
   talles          VARCHAR(80)       NULL COMMENT 'talles en venta, ej: S,M,L,XL (NULL: sin talle)',
@@ -296,7 +300,7 @@ CREATE TABLE pedido_items (
 -- ----------------------------------------------------------
 CREATE TABLE notificaciones (
   id          INT UNSIGNED  NOT NULL AUTO_INCREMENT,
-  tipo        ENUM('pedido', 'stock') NOT NULL DEFAULT 'pedido',
+  tipo        ENUM('pedido', 'stock', 'reserva', 'club', 'arrepentimiento') NOT NULL DEFAULT 'pedido',
   titulo      VARCHAR(120)  NOT NULL,
   mensaje     VARCHAR(255)  NULL,
   url         VARCHAR(255)  NULL COMMENT 'a dónde lleva el aviso, ej: /admin/pedidos?q=1081',
@@ -349,4 +353,61 @@ CREATE TABLE arrepentimientos (
   PRIMARY KEY (id),
   UNIQUE KEY uq_arrepentimientos_codigo (codigo),
   KEY idx_arrepentimientos_estado (estado, creado_en)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------
+-- Club Wines: personas que se suscribieron desde /club.
+-- Por ahora sin pago (estado pendiente); el admin las ve en Panel → Club.
+-- ----------------------------------------------------------
+CREATE TABLE club_suscripciones (
+  id             INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+  usuario_id     INT UNSIGNED  NULL COMMENT 'si se suscribió con la sesión iniciada',
+  nombre         VARCHAR(40)   NOT NULL,
+  apellido       VARCHAR(40)   NOT NULL,
+  dni            VARCHAR(8)    NOT NULL,
+  direccion      VARCHAR(160)  NOT NULL,
+  estado         ENUM('pendiente', 'activa', 'baja') NOT NULL DEFAULT 'pendiente' COMMENT 'pendiente = todavía sin pago',
+  creado_en      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_club_dni (dni),
+  KEY idx_club_estado (estado, creado_en)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------
+-- Catas: se crean en Panel → Catas. Cada cata tiene su entrada
+-- (un producto de la categoría Catas: precio, foto y cupos = stock).
+-- ----------------------------------------------------------
+CREATE TABLE catas (
+  id           INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+  producto_id  INT UNSIGNED  NOT NULL COMMENT 'la entrada que se vende: nombre, precio, foto y cupos (stock)',
+  fecha        DATE          NOT NULL,
+  hora         CHAR(5)       NOT NULL COMMENT 'HH:MM',
+  sommelier    VARCHAR(80)   NULL,
+  bodegas      VARCHAR(200)  NULL,
+  cupos        SMALLINT UNSIGNED NOT NULL DEFAULT 0 COMMENT 'límite de cupos; los libres = cupos - lugares reservados',
+  creado_en    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_catas_producto (producto_id),
+  KEY idx_catas_fecha (fecha),
+  CONSTRAINT fk_catas_producto FOREIGN KEY (producto_id) REFERENCES productos (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Reservas de las catas: formulario "Reservar mi lugar" (se avisa por WhatsApp).
+-- Cada reserva confirmada descuenta sus lugares de los cupos (stock de la entrada).
+CREATE TABLE cata_reservas (
+  id          INT UNSIGNED      NOT NULL AUTO_INCREMENT,
+  cata_id     INT UNSIGNED      NOT NULL,
+  nombre      VARCHAR(40)       NOT NULL,
+  apellido    VARCHAR(40)       NOT NULL,
+  dni         VARCHAR(8)        NOT NULL,
+  whatsapp    VARCHAR(20)       NOT NULL,
+  lugares     TINYINT UNSIGNED  NOT NULL DEFAULT 1,
+  estado      ENUM('confirmada', 'cancelada') NOT NULL DEFAULT 'confirmada',
+  creado_en   DATETIME          NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_reservas_cata (cata_id, estado),
+  CONSTRAINT fk_reservas_cata FOREIGN KEY (cata_id) REFERENCES catas (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

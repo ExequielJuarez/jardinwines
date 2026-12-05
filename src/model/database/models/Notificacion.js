@@ -1,10 +1,11 @@
-// Aviso para los administradores (compra nueva, poco stock).
+// Aviso para los administradores (compra, poco stock, reserva de cata, socio del club, arrepentimiento).
 module.exports = (sequelize, DataTypes) => {
   const Notificacion = sequelize.define(
     "Notificacion",
     {
       id: { type: DataTypes.INTEGER.UNSIGNED, primaryKey: true, autoIncrement: true },
-      tipo: { type: DataTypes.ENUM("pedido", "stock"), allowNull: false, defaultValue: "pedido" },
+      // pedido · stock · reserva (de una cata) · club (socio nuevo) · arrepentimiento
+      tipo: { type: DataTypes.ENUM("pedido", "stock", "reserva", "club", "arrepentimiento"), allowNull: false, defaultValue: "pedido" },
       titulo: { type: DataTypes.STRING(120), allowNull: false },
       mensaje: DataTypes.STRING(255),
       url: DataTypes.STRING(255),

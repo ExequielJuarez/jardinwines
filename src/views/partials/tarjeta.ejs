@@ -3,12 +3,13 @@
 <%
   const esFav = (locals.favoritosIds || []).includes(p.id);
   const agotado = p.stock <= 0;
+  const conDescuento = p.descuento > 0 && p.precioFinal < p.precio;
   // "$15.900" + centavos en superíndice
   const entero = (n) => '$' + Math.floor(Number(n)).toLocaleString('es-AR');
   const centavos = (n) => String(Math.round((Number(n) % 1) * 100)).padStart(2, '0');
 %>
-<article class="tarjeta jw-card" data-id="<%= p.id %>" data-precio="<%= p.precio %>" data-grupo="<%= (locals.grupoCampo === 'categoria') ? p.categoria : p.subcategoriaSlug %>" data-colores="<%= p.colores.map(c => c.valor).join(',') %>" data-talles="<%= p.talles.join(',') %>" data-stock="<%= p.stock > 0 ? 1 : 0 %>">
-  <% if (p.etiqueta && !agotado) { %><span class="jw-card__promo"><%= p.etiqueta %></span><% } %>
+<article class="tarjeta jw-card" data-id="<%= p.id %>" data-precio="<%= p.precioFinal %>" data-grupo="<%= (locals.grupoCampo === 'categoria') ? p.categoria : p.subcategoriaSlug %>" data-colores="<%= p.colores.map(c => c.valor).join(',') %>" data-talles="<%= p.talles.join(',') %>" data-stock="<%= p.stock > 0 ? 1 : 0 %>">
+  <% if (conDescuento && !agotado) { %><span class="jw-card__promo jw-card__promo--off">-<%= p.descuento %>%</span><% } else if (p.etiqueta && !agotado) { %><span class="jw-card__promo"><%= p.etiqueta %></span><% } %>
 
   <button type="button" class="jw-card__fav" data-fav="<%= p.id %>" aria-pressed="<%= esFav %>" aria-label="Guardar en favoritos">
     <svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
@@ -23,8 +24,10 @@
     <h3 class="tarjeta__nombre"><a href="/producto/<%= p.id %>"><%= p.nombre %></a></h3>
 
     <div class="jw-card__pie">
+      <%# Con descuento: el precio de antes tachado en gris (sin descuento queda el lugar, así se alinean) %>
+      <% if (conDescuento) { %><s class="jw-card__antes"><%= precioCorto(p.precio) %></s><% } %>
       <div class="jw-card__precio">
-        <b><%= entero(p.precio) %><sup><%= centavos(p.precio) %></sup></b>
+        <b><%= entero(p.precioFinal) %><sup><%= centavos(p.precioFinal) %></sup></b>
       </div>
 
       <button type="button" class="jw-add" data-agregar="<%= p.id %>" <%= agotado ? 'disabled' : '' %>><%= agotado ? 'Sin stock' : 'Agregar al carrito' %></button>

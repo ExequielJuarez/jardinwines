@@ -34,3 +34,11 @@
   .acceso__frase { font-size: 40px; max-width: 12ch; }
   .acceso__dir { display: none; }
 }
+
+/* Celular: el logo entra en su caja y la frase va al lado sin pisarse */
+@media (max-width: 860px) {
+  .acceso__logo { flex: none; }
+  .acceso__logo .marca-img { --logo-w: 96px; }
+  .acceso__marca-contenido { align-items: center; gap: 18px; }
+  .acceso__frase { font-size: clamp(30px, 9vw, 40px); min-width: 0; }
+}

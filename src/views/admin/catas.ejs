@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-inicio') %>
+<div class="adm-cab">
+  <div><p class="etiqueta-seccion">Eventos</p><h1 class="adm-titulo titulo">Catas</h1></div>
+  <div class="adm-cab__acciones">
+    <a class="btn btn--linea btn--chico" href="/catas" target="_blank" rel="noopener">Ver página de catas</a>
+    <a class="btn btn--volt btn--chico" href="/admin/catas/nueva">+ Nueva cata</a>
+  </div>
+</div>
+<p class="apagado" style="max-width:68ch">Así se ven las catas en la tienda. Los cupos <strong>no</strong> se muestran al público (la tarjeta dice “Cupos limitados”). La gente reserva con un formulario (nombre, apellido, DNI y WhatsApp) que te llega por WhatsApp; cada reserva descuenta sus lugares y, cuando se llenan, la cata aparece como agotada. Las catas que ya pasaron se ocultan solas de la tienda.</p>
+
+<% const bloque = (titulo, lista, vacio) => { %>
+  <h2 class="adm-catas__sub titulo"><%= titulo %> <small><%= lista.length %></small></h2>
+  <% if (!lista.length) { %>
+    <div class="panel"><p class="apagado" style="text-align:center;padding:26px"><%= vacio %></p></div>
+  <% } else { %>
+    <div class="catas-grilla">
+      <% lista.forEach((c) => { %>
+        <div class="adm-cata">
+          <%- include('../partials/cata-tarjeta', { c, admin: true }) %>
+          <div class="adm-cata__datos">
+            <span><strong><%= c.cupos %></strong> cupos libres</span>
+            <span><strong><%= c.vendidas %></strong> reservados</span>
+          </div>
+          <div class="adm-cata__acciones">
+            <a class="btn btn--volt btn--chico" href="/admin/catas/<%= c.id %>/reservas">Ver reservas</a>
+            <a class="btn btn--linea btn--chico" href="/admin/catas/<%= c.id %>/editar">Editar</a>
+            <form action="/admin/catas/<%= c.id %>?_method=DELETE" method="POST" onsubmit="return confirm('¿Borrar la cata “<%= c.titulo.replace(/'/g, '') %>”? No se puede deshacer.')">
+              <button class="btn btn--chico btn--peligro">Borrar</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+<% } %>
+
+<% bloque('Próximas', proximas, 'No hay catas programadas. Creá la primera con “+ Nueva cata”.') %>
+<% if (pasadas.length) { bloque('Ya pasaron', pasadas, '') } %>
+
+<%- include('../partials/admin-fin') %>
+</body>
+</html>

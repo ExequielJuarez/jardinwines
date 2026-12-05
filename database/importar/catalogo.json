@@ -1,45 +1,386 @@
 {
   "fuente": "Instagram @jardinwinestuc (promos de octubre y noviembre 2026). Precios de referencia: revisalos antes de publicar.",
   "categorias": [
-    { "nombre": "Vinos tintos", "slug": "vinos-tintos" },
-    { "nombre": "Blancos y rosados", "slug": "blancos-y-rosados" },
-    { "nombre": "Espumantes", "slug": "espumantes" },
-    { "nombre": "Destilados", "slug": "destilados" },
-    { "nombre": "Aperitivos", "slug": "aperitivos" },
-    { "nombre": "Boxes de regalo", "slug": "boxes-de-regalo" },
-    { "nombre": "Combos y promos", "slug": "combos-y-promos" },
-    { "nombre": "Accesorios", "slug": "accesorios" }
+    {
+      "nombre": "Vinos tintos",
+      "slug": "vinos-tintos"
+    },
+    {
+      "nombre": "Blancos y rosados",
+      "slug": "blancos-y-rosados"
+    },
+    {
+      "nombre": "Espumantes",
+      "slug": "espumantes"
+    },
+    {
+      "nombre": "Destilados",
+      "slug": "destilados"
+    },
+    {
+      "nombre": "Aperitivos",
+      "slug": "aperitivos"
+    },
+    {
+      "nombre": "Boxes de regalo",
+      "slug": "boxes-de-regalo"
+    },
+    {
+      "nombre": "Combos y promos",
+      "slug": "combos-y-promos"
+    },
+    {
+      "nombre": "Accesorios",
+      "slug": "accesorios"
+    },
+    {
+      "nombre": "Catas",
+      "slug": "catas"
+    }
   ],
   "productos": [
-    { "id": 101, "nombre": "Argana Cabernet Sauvignon 750 ml", "categoria": "Vinos tintos", "precio": 15900, "precio_caja": 13500, "etiqueta": "2da al 50%", "imagenes": ["argana-cabernet.png"], "resumen": "Promo: llevando dos, la segunda unidad sale al 50%." },
-    { "id": 102, "nombre": "Sombrero Malbec 750 ml", "categoria": "Vinos tintos", "precio": 14500, "precio_caja": 12300, "etiqueta": "2da al 50%", "imagenes": ["sombrero-malbec.png"], "resumen": "Malbec frutado y amable. Promo: segunda unidad al 50%." },
-    { "id": 103, "nombre": "Tinto Negro Malbec 750 ml", "categoria": "Vinos tintos", "precio": 13900, "precio_caja": 11800, "etiqueta": "3x2", "imagenes": ["tinto-negro-malbec.png"], "resumen": "Promo 3x2: llevás 3 y pagás 2." },
-    { "id": 104, "nombre": "4000 Blue Malbec 750 ml", "categoria": "Vinos tintos", "precio": 14500, "precio_caja": 12300, "etiqueta": "Cyber Jardín", "imagenes": ["4000-blue-malbec.png"], "resumen": "Cyber Jardín: 2 unidades por $21.750." },
-    { "id": 105, "nombre": "La Flor Cabernet Sauvignon / Malbec 750 ml", "categoria": "Vinos tintos", "precio": 17200, "precio_caja": 14600, "etiqueta": "Cyber Jardín", "imagenes": ["la-flor.png"], "resumen": "Corte de Cabernet Sauvignon y Malbec. 2 unidades por $25.750." },
-    { "id": 106, "nombre": "Cayado Cabernet Sauvignon 750 ml", "categoria": "Vinos tintos", "precio": 18500, "precio_caja": 15700, "etiqueta": "3x2", "imagenes": ["cayado-cabernet.png"], "resumen": "\"Un vino sin risas, un vino perdido\". Promo 3x2." },
-    { "id": 107, "nombre": "Tucumen Malbec 750 ml", "categoria": "Vinos tintos", "precio": 11400, "precio_caja": 9700, "etiqueta": "Tucumano", "imagenes": ["tucumen-malbec.png"], "resumen": "Malbec de los Valles Calchaquíes tucumanos. 2 unidades por $17.050." },
-    { "id": 108, "nombre": "Saurus Pinot Noir 750 ml", "categoria": "Vinos tintos", "precio": 16900, "precio_caja": 14400, "etiqueta": null, "imagenes": [], "resumen": "Pinot Noir patagónico, fresco y elegante." },
-    { "id": 109, "nombre": "Siempre Tengo un Plan B Malbec 750 ml", "categoria": "Vinos tintos", "precio": 15800, "precio_caja": 13400, "etiqueta": null, "imagenes": [], "resumen": "El vino ideal para regalar: también viene en box con copa." },
-    { "id": 110, "nombre": "El Enemigo Malbec 750 ml", "categoria": "Vinos tintos", "precio": 39500, "precio_caja": 35500, "etiqueta": "Premium", "imagenes": [], "resumen": "Bodega Aleanna, de Alejandro Vigil. Un clásico de alta gama." },
-    { "id": 111, "nombre": "Zaha Malbec 750 ml", "categoria": "Vinos tintos", "precio": 24900, "precio_caja": 21900, "etiqueta": null, "imagenes": [], "resumen": "Malbec de altura de Valle de Uco." },
-    { "id": 201, "nombre": "Luna de Cuarzo Torrontés 750 ml", "categoria": "Blancos y rosados", "precio": 12900, "precio_caja": 10900, "etiqueta": "Tucumano", "imagenes": [], "resumen": "Torrontés de los Valles Calchaquíes, aromático y fresco." },
-    { "id": 202, "nombre": "Rosado de Malbec 750 ml", "categoria": "Blancos y rosados", "precio": 11900, "precio_caja": 9900, "etiqueta": null, "imagenes": [], "resumen": "Rosado fresco para el verano." },
-    { "id": 301, "nombre": "Espumante Extra Brut 750 ml", "categoria": "Espumantes", "precio": 13900, "precio_caja": 11800, "etiqueta": null, "imagenes": [], "resumen": "Burbujas finas para brindar en las fiestas." },
-    { "id": 401, "nombre": "Gin Beefeater Pink Strawberry 700 ml", "categoria": "Destilados", "precio": 32900, "precio_caja": 29600, "etiqueta": "10% OFF", "imagenes": ["beefeater-pink.png"], "resumen": "Gin London Dry con frutilla. Ideal con tónica y frutos rojos." },
-    { "id": 402, "nombre": "Vodka Absolut Saborizado 700 ml", "categoria": "Destilados", "precio": 21900, "precio_caja": 19700, "etiqueta": "10% OFF", "imagenes": ["absolut-sabores.png"], "resumen": "Sabores: Mango, Raspberri, Vanilia y Peach (consultá disponibilidad)." },
-    { "id": 403, "nombre": "Gin Heraclito 750 ml", "categoria": "Destilados", "precio": 16900, "precio_caja": 14900, "etiqueta": null, "imagenes": [], "resumen": "Gin nacional, seco y cítrico." },
-    { "id": 501, "nombre": "Carpano Rosso 950 ml", "categoria": "Aperitivos", "precio": 9900, "precio_caja": 8900, "etiqueta": "10% OFF", "imagenes": ["carpano.png"], "resumen": "Vermouth italiano clásico, para el aperitivo de siempre." },
-    { "id": 502, "nombre": "Carpano Bianco 950 ml", "categoria": "Aperitivos", "precio": 9900, "precio_caja": 8900, "etiqueta": "10% OFF", "imagenes": ["carpano.png"], "resumen": "Vermouth blanco, suave y floral. Ideal con soda y limón." },
-    { "id": 601, "nombre": "Box 1 · Vino en caja de cartón rígido", "categoria": "Boxes de regalo", "precio": 14900, "precio_caja": 14900, "etiqueta": "Regalo", "imagenes": ["box-1-2.png"], "resumen": "Un vino a elección en caja individual de cartón rígido: un detalle elegante y simple." },
-    { "id": 602, "nombre": "Box 2 · Vino + copa", "categoria": "Boxes de regalo", "precio": 20900, "precio_caja": 20900, "etiqueta": "Regalo", "imagenes": ["box-1-2.png", "box-plan-b.png"], "resumen": "Caja premium con viruta decorativa. La copa puede ir grabada con un logo o nombre." },
-    { "id": 603, "nombre": "Box 3 · Vino + espumante + gourmet", "categoria": "Boxes de regalo", "precio": 39900, "precio_caja": 39900, "etiqueta": "Regalo", "imagenes": ["box-3-4.png"], "resumen": "1 vino, 1 espumante, aceitunas rellenas y dulces regionales en caja rígida triple." },
-    { "id": 604, "nombre": "Box 4 · 3 vinos premium + espumante", "categoria": "Boxes de regalo", "precio": 59900, "precio_caja": 59900, "etiqueta": "Regalo", "imagenes": ["box-3-4.png"], "resumen": "3 vinos premium y 1 espumante Extra Brut en caja rígida de 4 unidades." },
-    { "id": 605, "nombre": "Box gourmet · Vino + copa + delicatessen", "categoria": "Boxes de regalo", "precio": 34900, "precio_caja": 34900, "etiqueta": null, "imagenes": ["box-gourmet.png", "box-equipo.png"], "resumen": "Vino, copa y productos gourmet. Ideal para regalos empresariales." },
-    { "id": 606, "nombre": "Box personalizado (armalo a tu gusto)", "categoria": "Boxes de regalo", "precio": 12900, "precio_caja": 12900, "etiqueta": "A medida", "imagenes": ["box-personalizado.png"], "resumen": "Elegí tus vinos, el tamaño de la caja y sumale copas, bombones o accesorios. Precio base de la caja." },
-    { "id": 607, "nombre": "Regalo empresarial · Box Plan B", "categoria": "Boxes de regalo", "precio": 20900, "precio_caja": 18900, "etiqueta": "Empresas", "imagenes": ["box-plan-b.png", "box-equipo.png"], "resumen": "Boxes para equipos y clientes. Bolsa de regalo y tarjeta personalizada sin cargo." },
-    { "id": 701, "nombre": "Combo Vodka Sernova saborizado + Cepita", "categoria": "Combos y promos", "precio": 11900, "precio_caja": 11900, "etiqueta": "Combo", "imagenes": ["combo-sernova-cepita.png"], "resumen": "Vodka Sernova saborizado + jugo Cepita de 1 litro." },
-    { "id": 702, "nombre": "Combo Gin Heraclito + tónica + frutos rojos", "categoria": "Combos y promos", "precio": 21900, "precio_caja": 21900, "etiqueta": "Combo", "imagenes": ["combo-gin-heraclito.png"], "resumen": "Gin Heraclito, agua tónica Paso de los Toros y frutos rojos congelados." },
-    { "id": 801, "nombre": "Copa de cristal para vino", "categoria": "Accesorios", "precio": 6900, "precio_caja": 5900, "etiqueta": null, "imagenes": [], "resumen": "Copa de cristal. Se puede grabar con nombre o logo." },
-    { "id": 802, "nombre": "Sacacorchos de dos tiempos", "categoria": "Accesorios", "precio": 8900, "precio_caja": 7900, "etiqueta": null, "imagenes": [], "resumen": "Sacacorchos profesional de mozo." }
+    {
+      "id": 101,
+      "nombre": "Argana Cabernet Sauvignon 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 15900,
+      "precio_caja": 13500,
+      "etiqueta": "2da al 50%",
+      "imagenes": [
+        "argana-cabernet.png"
+      ],
+      "resumen": "Promo: llevando dos, la segunda unidad sale al 50%."
+    },
+    {
+      "id": 102,
+      "nombre": "Sombrero Malbec 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 14500,
+      "precio_caja": 12300,
+      "etiqueta": "2da al 50%",
+      "imagenes": [
+        "sombrero-malbec.png"
+      ],
+      "resumen": "Malbec frutado y amable. Promo: segunda unidad al 50%."
+    },
+    {
+      "id": 103,
+      "nombre": "Tinto Negro Malbec 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 13900,
+      "precio_caja": 11800,
+      "etiqueta": "3x2",
+      "imagenes": [
+        "tinto-negro-malbec.png"
+      ],
+      "resumen": "Promo 3x2: llevás 3 y pagás 2."
+    },
+    {
+      "id": 104,
+      "nombre": "4000 Blue Malbec 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 14500,
+      "precio_caja": 12300,
+      "etiqueta": "Cyber Jardín",
+      "imagenes": [
+        "4000-blue-malbec.png"
+      ],
+      "resumen": "Cyber Jardín: 2 unidades por $21.750."
+    },
+    {
+      "id": 105,
+      "nombre": "La Flor Cabernet Sauvignon / Malbec 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 17200,
+      "precio_caja": 14600,
+      "etiqueta": "Cyber Jardín",
+      "imagenes": [
+        "la-flor.png"
+      ],
+      "resumen": "Corte de Cabernet Sauvignon y Malbec. 2 unidades por $25.750."
+    },
+    {
+      "id": 106,
+      "nombre": "Cayado Cabernet Sauvignon 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 18500,
+      "precio_caja": 15700,
+      "etiqueta": "3x2",
+      "imagenes": [
+        "cayado-cabernet.png"
+      ],
+      "resumen": "\"Un vino sin risas, un vino perdido\". Promo 3x2."
+    },
+    {
+      "id": 107,
+      "nombre": "Tucumen Malbec 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 11400,
+      "precio_caja": 9700,
+      "etiqueta": "Tucumano",
+      "imagenes": [
+        "tucumen-malbec.png"
+      ],
+      "resumen": "Malbec de los Valles Calchaquíes tucumanos. 2 unidades por $17.050."
+    },
+    {
+      "id": 108,
+      "nombre": "Saurus Pinot Noir 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 16900,
+      "precio_caja": 14400,
+      "etiqueta": null,
+      "imagenes": [],
+      "resumen": "Pinot Noir patagónico, fresco y elegante."
+    },
+    {
+      "id": 109,
+      "nombre": "Siempre Tengo un Plan B Malbec 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 15800,
+      "precio_caja": 13400,
+      "etiqueta": null,
+      "imagenes": [],
+      "resumen": "El vino ideal para regalar: también viene en box con copa."
+    },
+    {
+      "id": 110,
+      "nombre": "El Enemigo Malbec 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 39500,
+      "precio_caja": 35500,
+      "etiqueta": "Premium",
+      "imagenes": [],
+      "resumen": "Bodega Aleanna, de Alejandro Vigil. Un clásico de alta gama."
+    },
+    {
+      "id": 111,
+      "nombre": "Zaha Malbec 750 ml",
+      "categoria": "Vinos tintos",
+      "precio": 24900,
+      "precio_caja": 21900,
+      "etiqueta": null,
+      "imagenes": [],
+      "resumen": "Malbec de altura de Valle de Uco."
+    },
+    {
+      "id": 201,
+      "nombre": "Luna de Cuarzo Torrontés 750 ml",
+      "categoria": "Blancos y rosados",
+      "precio": 12900,
+      "precio_caja": 10900,
+      "etiqueta": "Tucumano",
+      "imagenes": [],
+      "resumen": "Torrontés de los Valles Calchaquíes, aromático y fresco."
+    },
+    {
+      "id": 202,
+      "nombre": "Rosado de Malbec 750 ml",
+      "categoria": "Blancos y rosados",
+      "precio": 11900,
+      "precio_caja": 9900,
+      "etiqueta": null,
+      "imagenes": [],
+      "resumen": "Rosado fresco para el verano."
+    },
+    {
+      "id": 301,
+      "nombre": "Espumante Extra Brut 750 ml",
+      "categoria": "Espumantes",
+      "precio": 13900,
+      "precio_caja": 11800,
+      "etiqueta": null,
+      "imagenes": [],
+      "resumen": "Burbujas finas para brindar en las fiestas."
+    },
+    {
+      "id": 401,
+      "nombre": "Gin Beefeater Pink Strawberry 700 ml",
+      "categoria": "Destilados",
+      "precio": 32900,
+      "precio_caja": 29600,
+      "etiqueta": "10% OFF",
+      "imagenes": [
+        "beefeater-pink.png"
+      ],
+      "resumen": "Gin London Dry con frutilla. Ideal con tónica y frutos rojos."
+    },
+    {
+      "id": 402,
+      "nombre": "Vodka Absolut Saborizado 700 ml",
+      "categoria": "Destilados",
+      "precio": 21900,
+      "precio_caja": 19700,
+      "etiqueta": "10% OFF",
+      "imagenes": [
+        "absolut-sabores.png"
+      ],
+      "resumen": "Sabores: Mango, Raspberri, Vanilia y Peach (consultá disponibilidad)."
+    },
+    {
+      "id": 403,
+      "nombre": "Gin Heraclito 750 ml",
+      "categoria": "Destilados",
+      "precio": 16900,
+      "precio_caja": 14900,
+      "etiqueta": null,
+      "imagenes": [],
+      "resumen": "Gin nacional, seco y cítrico."
+    },
+    {
+      "id": 501,
+      "nombre": "Carpano Rosso 950 ml",
+      "categoria": "Aperitivos",
+      "precio": 9900,
+      "precio_caja": 8900,
+      "etiqueta": "10% OFF",
+      "imagenes": [
+        "carpano.png"
+      ],
+      "resumen": "Vermouth italiano clásico, para el aperitivo de siempre."
+    },
+    {
+      "id": 502,
+      "nombre": "Carpano Bianco 950 ml",
+      "categoria": "Aperitivos",
+      "precio": 9900,
+      "precio_caja": 8900,
+      "etiqueta": "10% OFF",
+      "imagenes": [
+        "carpano.png"
+      ],
+      "resumen": "Vermouth blanco, suave y floral. Ideal con soda y limón."
+    },
+    {
+      "id": 601,
+      "nombre": "Box 1 · Vino en caja de cartón rígido",
+      "categoria": "Boxes de regalo",
+      "precio": 14900,
+      "precio_caja": 14900,
+      "etiqueta": "Regalo",
+      "imagenes": [
+        "box-1-2.png"
+      ],
+      "resumen": "Un vino a elección en caja individual de cartón rígido: un detalle elegante y simple."
+    },
+    {
+      "id": 602,
+      "nombre": "Box 2 · Vino + copa",
+      "categoria": "Boxes de regalo",
+      "precio": 20900,
+      "precio_caja": 20900,
+      "etiqueta": "Regalo",
+      "imagenes": [
+        "box-1-2.png",
+        "box-plan-b.png"
+      ],
+      "resumen": "Caja premium con viruta decorativa. La copa puede ir grabada con un logo o nombre."
+    },
+    {
+      "id": 603,
+      "nombre": "Box 3 · Vino + espumante + gourmet",
+      "categoria": "Boxes de regalo",
+      "precio": 39900,
+      "precio_caja": 39900,
+      "etiqueta": "Regalo",
+      "imagenes": [
+        "box-3-4.png"
+      ],
+      "resumen": "1 vino, 1 espumante, aceitunas rellenas y dulces regionales en caja rígida triple."
+    },
+    {
+      "id": 604,
+      "nombre": "Box 4 · 3 vinos premium + espumante",
+      "categoria": "Boxes de regalo",
+      "precio": 59900,
+      "precio_caja": 59900,
+      "etiqueta": "Regalo",
+      "imagenes": [
+        "box-3-4.png"
+      ],
+      "resumen": "3 vinos premium y 1 espumante Extra Brut en caja rígida de 4 unidades."
+    },
+    {
+      "id": 605,
+      "nombre": "Box gourmet · Vino + copa + delicatessen",
+      "categoria": "Boxes de regalo",
+      "precio": 34900,
+      "precio_caja": 34900,
+      "etiqueta": null,
+      "imagenes": [
+        "box-gourmet.png",
+        "box-equipo.png"
+      ],
+      "resumen": "Vino, copa y productos gourmet. Ideal para regalos empresariales."
+    },
+    {
+      "id": 606,
+      "nombre": "Box personalizado (armalo a tu gusto)",
+      "categoria": "Boxes de regalo",
+      "precio": 12900,
+      "precio_caja": 12900,
+      "etiqueta": "A medida",
+      "imagenes": [
+        "box-personalizado.png"
+      ],
+      "resumen": "Elegí tus vinos, el tamaño de la caja y sumale copas, bombones o accesorios. Precio base de la caja."
+    },
+    {
+      "id": 607,
+      "nombre": "Regalo empresarial · Box Plan B",
+      "categoria": "Boxes de regalo",
+      "precio": 20900,
+      "precio_caja": 18900,
+      "etiqueta": "Empresas",
+      "imagenes": [
+        "box-plan-b.png",
+        "box-equipo.png"
+      ],
+      "resumen": "Boxes para equipos y clientes. Bolsa de regalo y tarjeta personalizada sin cargo."
+    },
+    {
+      "id": 701,
+      "nombre": "Combo Vodka Sernova saborizado + Cepita",
+      "categoria": "Combos y promos",
+      "precio": 11900,
+      "precio_caja": 11900,
+      "etiqueta": "Combo",
+      "imagenes": [
+        "combo-sernova-cepita.png"
+      ],
+      "resumen": "Vodka Sernova saborizado + jugo Cepita de 1 litro."
+    },
+    {
+      "id": 702,
+      "nombre": "Combo Gin Heraclito + tónica + frutos rojos",
+      "categoria": "Combos y promos",
+      "precio": 21900,
+      "precio_caja": 21900,
+      "etiqueta": "Combo",
+      "imagenes": [
+        "combo-gin-heraclito.png"
+      ],
+      "resumen": "Gin Heraclito, agua tónica Paso de los Toros y frutos rojos congelados."
+    },
+    {
+      "id": 801,
+      "nombre": "Copa de cristal para vino",
+      "categoria": "Accesorios",
+      "precio": 6900,
+      "precio_caja": 5900,
+      "etiqueta": null,
+      "imagenes": [],
+      "resumen": "Copa de cristal. Se puede grabar con nombre o logo."
+    },
+    {
+      "id": 802,
+      "nombre": "Sacacorchos de dos tiempos",
+      "categoria": "Accesorios",
+      "precio": 8900,
+      "precio_caja": 7900,
+      "etiqueta": null,
+      "imagenes": [],
+      "resumen": "Sacacorchos profesional de mozo."
+    }
   ]
 }

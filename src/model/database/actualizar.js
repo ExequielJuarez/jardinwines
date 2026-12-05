@@ -25,6 +25,7 @@ const COLUMNAS = {
   productos: {
     talles: { type: DataTypes.STRING(80) },
     precio_mayor: { type: DataTypes.DECIMAL(12, 2) },
+    descuento: { type: DataTypes.TINYINT.UNSIGNED, allowNull: false, defaultValue: 0 },
   },
   pedido_items: {
     talle: { type: DataTypes.STRING(10) },
@@ -147,5 +148,88 @@ module.exports = async function actualizarBase() {
       "ALTER TABLE usuarios MODIFY rol ENUM('cliente', 'admin', 'superadmin') NOT NULL DEFAULT 'cliente'"
     );
     console.log("   + rol superadmin en usuarios");
+  }
+
+  // Categoría "Catas": ahí se cargan desde el panel las catas y eventos (como productos),
+  // y el botón "Reservar catas" de la portada lleva a esa página
+  const [[cata]] = await qi.sequelize.query("SELECT id FROM categorias WHERE slug = 'catas'");
+  if (!cata) {
+    const [[{ ultimo }]] = await qi.sequelize.query("SELECT COALESCE(MAX(orden), 0) AS ultimo FROM categorias");
+    await qi.sequelize.query("INSERT INTO categorias (nombre, slug, orden) VALUES ('Catas', 'catas', ?)", { replacements: [ultimo + 1] });
+    console.log("   + categoría Catas");
+  }
+
+  // Club Wines: suscripciones desde /club (se ven en Panel → Club)
+  if (!tablas.includes("club_suscripciones")) {
+    await qi.sequelize.query(`CREATE TABLE club_suscripciones (
+  id             INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+  usuario_id     INT UNSIGNED  NULL COMMENT 'si se suscribió con la sesión iniciada',
+  nombre         VARCHAR(40)   NOT NULL,
+  apellido       VARCHAR(40)   NOT NULL,
+  dni            VARCHAR(8)    NOT NULL,
+  direccion      VARCHAR(160)  NOT NULL,
+  estado         ENUM('pendiente', 'activa', 'baja') NOT NULL DEFAULT 'pendiente' COMMENT 'pendiente = todavía sin pago',
+  creado_en      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_club_dni (dni),
+  KEY idx_club_estado (estado, creado_en)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`.replace("CREATE TABLE", "CREATE TABLE IF NOT EXISTS"));
+    console.log("   + tabla club_suscripciones");
+  }
+
+  // Catas (Panel → Catas): datos de cada cata; la entrada es un producto de la categoría Catas
+  if (!tablas.includes("catas")) {
+    await qi.sequelize.query(`CREATE TABLE catas (
+  id           INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+  producto_id  INT UNSIGNED  NOT NULL COMMENT 'la entrada que se vende: nombre, precio, foto y cupos (stock)',
+  fecha        DATE          NOT NULL,
+  hora         CHAR(5)       NOT NULL COMMENT 'HH:MM',
+  sommelier    VARCHAR(80)   NULL,
+  bodegas      VARCHAR(200)  NULL,
+  creado_en    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_catas_producto (producto_id),
+  KEY idx_catas_fecha (fecha),
+  CONSTRAINT fk_catas_producto FOREIGN KEY (producto_id) REFERENCES productos (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`.replace("CREATE TABLE", "CREATE TABLE IF NOT EXISTS"));
+    console.log("   + tabla catas");
+  }
+
+  // Reservas de catas (formulario "Reservar mi lugar", aviso por WhatsApp)
+  if (!tablas.includes("cata_reservas")) {
+    await qi.sequelize.query(`CREATE TABLE cata_reservas (
+  id          INT UNSIGNED      NOT NULL AUTO_INCREMENT,
+  cata_id     INT UNSIGNED      NOT NULL,
+  nombre      VARCHAR(40)       NOT NULL,
+  apellido    VARCHAR(40)       NOT NULL,
+  dni         VARCHAR(8)        NOT NULL,
+  whatsapp    VARCHAR(20)       NOT NULL,
+  lugares     TINYINT UNSIGNED  NOT NULL DEFAULT 1,
+  estado      ENUM('confirmada', 'cancelada') NOT NULL DEFAULT 'confirmada',
+  creado_en   DATETIME          NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_reservas_cata (cata_id, estado),
+  CONSTRAINT fk_reservas_cata FOREIGN KEY (cata_id) REFERENCES catas (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`.replace("CREATE TABLE", "CREATE TABLE IF NOT EXISTS"));
+    console.log("   + tabla cata_reservas");
+  }
+
+  // catas.cupos: límite total (antes solo existía el stock de la entrada)
+  const columnasCatas = await qi.describeTable("catas");
+  if (!columnasCatas.cupos) {
+    await qi.addColumn("catas", "cupos", { type: DataTypes.SMALLINT.UNSIGNED, allowNull: false, defaultValue: 0 });
+    await qi.sequelize.query(`UPDATE catas c JOIN productos p ON p.id = c.producto_id
+      SET c.cupos = p.stock + COALESCE((SELECT SUM(r.lugares) FROM cata_reservas r WHERE r.cata_id = c.id AND r.estado = 'confirmada'), 0)`);
+    console.log("   + columna catas.cupos");
+  }
+
+  // Notificaciones: tipos nuevos (reservas de catas, socios del club y arrepentimientos)
+  const { tipo: tipoNotif } = await qi.describeTable("notificaciones");
+  if (tipoNotif && !/reserva/i.test(tipoNotif.type)) {
+    await qi.sequelize.query("ALTER TABLE notificaciones MODIFY tipo ENUM('pedido', 'stock', 'reserva', 'club', 'arrepentimiento') NOT NULL DEFAULT 'pedido'");
+    console.log("   + tipos nuevos en notificaciones");
   }
 };

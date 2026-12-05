@@ -18,3 +18,18 @@
 .menu-flotante__form { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; display: flex; gap: 8px; padding: 10px; background: var(--tinta-2); border: 2px solid var(--papel); box-shadow: 4px 4px 0 var(--volt); }
 .menu-flotante__form input { min-height: 36px; width: 200px; padding: 0 10px; background: var(--tinta); border: 2px solid var(--linea); outline: 0; }
 .enlace-suave:hover { color: var(--volt); }
+
+
+/* Celular: títulos más chicos y campos a lo ancho */
+@media (max-width: 600px) {
+  .cat__cab { gap: 10px; }
+  .cat__titulo { min-width: 0; flex-basis: calc(100% - 50px); }
+  .cat__titulo h2 { font-size: 26px; line-height: 1.05; overflow-wrap: anywhere; }
+  .cat__titulo small { overflow-wrap: anywhere; }
+  .cat__acciones { width: 100%; }
+  .cat-alta__fila { flex-wrap: wrap; }
+  .cat-alta__fila input { flex: 1 1 100%; }
+  .cat-alta__fila .btn { flex: 1; }
+  .menu-flotante__form { max-width: calc(100vw - 60px); }
+  .menu-flotante__form input { width: auto; flex: 1; min-width: 0; }
+}

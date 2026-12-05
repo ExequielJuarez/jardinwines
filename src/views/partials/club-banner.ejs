@@ -1,0 +1,19 @@
+<%# Banner del Club Wines (al final del inicio y arriba del formulario en /club).
+    Recibe: club (src/data/club.js), link (a dónde lleva el botón) y opcional h1 (true en /club). %>
+<section class="club-hero" id="club">
+  <div class="contenedor club-hero__txt">
+    <p class="club-hero__script">Sumate al</p>
+    <% if (locals.h1) { %><h1 class="club-hero__titulo"><%= club.titulo %></h1><% } else { %><h2 class="club-hero__titulo"><%= club.titulo %></h2><% } %>
+    <p class="club-hero__bajada"><%= club.bajada %></p>
+
+    <div class="club-incluye">
+      <p class="club-incluye__titulo">¿Qué incluye el <%= club.titulo %>?</p>
+      <ul class="club-incluye__lista">
+        <% club.incluye.forEach((item) => { %><li><span aria-hidden="true">✦</span><%= item %></li><% }) %>
+      </ul>
+    </div>
+
+    <%# Sin link (en /club, donde el formulario ya está abajo) no se muestra el botón %>
+    <% if (locals.link) { %><a class="club-hero__cta" href="<%= link %>"><%- ico("copa") %>Quiero ser socio</a><% } %>
+  </div>
+</section>

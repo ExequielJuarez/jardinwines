@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const e = errores; const v = (k) => datos[k] ?? ''; %>
+
+<%# ─────── Banner del club (el mismo del inicio; los textos se editan en src/data/club.js) ─────── %>
+<%- include('partials/club-banner', { club, link: '', h1: true }) %>
+
+<div class="contenedor club">
+  <%# ─────── Formulario / confirmación ─────── %>
+  <section class="club-sec club-form" id="suscribirse" aria-labelledby="club-suscribirse">
+    <% if (listo) { %>
+      <div class="club-listo" role="status">
+        <span class="club-listo__icono"><%- ico("copa") %></span>
+        <h2 class="titulo" id="club-suscribirse">¡Gracias, <%= listo.nombre %>!</h2>
+        <p>Ya estás anotado en el <strong>Club Wines</strong>. Te vamos a contactar para darte la bienvenida y contarte cómo sigue.</p>
+        <div class="club-listo__btns">
+          <a class="btn btn--volt" href="/productos">Ver productos</a>
+          <a class="btn btn--linea" href="/">Volver al inicio</a>
+        </div>
+      </div>
+    <% } else { %>
+      <h2 class="club-sec__titulo titulo" id="club-suscribirse">Suscribite</h2>
+      <p class="apagado">Completá tus datos y listo. Te contactamos para confirmar tu suscripción.</p>
+      <form action="/club#suscribirse" method="POST" class="club-form__campos" novalidate>
+        <% if (e.general) { %><div class="aviso aviso--error" role="alert"><%= e.general.msg %></div><% } %>
+        <div class="grilla-form">
+          <%- include('partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', valor: v('nombre'), errores: e, atributos: 'autocomplete="given-name" maxlength="40" required' }) %>
+          <%- include('partials/campo', { nombre: 'apellido', etiqueta: 'Apellido', valor: v('apellido'), errores: e, atributos: 'autocomplete="family-name" maxlength="40" required' }) %>
+          <%- include('partials/campo', { nombre: 'dni', etiqueta: 'DNI', valor: v('dni'), errores: e, atributos: 'inputmode="numeric" maxlength="10" placeholder="Sin puntos" required' }) %>
+          <%- include('partials/campo', { nombre: 'direccion', etiqueta: 'Dirección', valor: v('direccion'), errores: e, clase: 'completo', atributos: 'autocomplete="street-address" maxlength="160" placeholder="Calle, número, piso y ciudad" required' }) %>
+        </div>
+        <button type="submit" class="btn btn--volt club-form__btn">Suscribirse</button>
+      </form>
+    <% } %>
+  </section>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

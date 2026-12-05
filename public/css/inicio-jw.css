@@ -1,11 +1,17 @@
 /* Portada de Jardín Wines (se carga solo en el inicio) */
 
-/* Carrusel de banners */
-.jw-carrusel { position: relative; }
-.jw-carrusel__pista { display: flex; overflow: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.jw-carrusel__pista::-webkit-scrollbar { display: none; }
-.jw-carrusel__slide { flex: 0 0 100%; scroll-snap-align: start; display: block; }
-.jw-carrusel__slide img { display: block; width: 100%; height: auto; aspect-ratio: 1642 / 656; object-fit: cover; }
+/* Banner de portada (imagen con los botones dibujados + zonas para tocarlos) */
+.jw-portada-banner { position: relative; overflow: hidden; border-radius: 4px; }
+.jw-portada-banner picture, .jw-portada-banner img { display: block; width: 100%; height: auto; }
+.jw-portada-banner__zona { position: absolute; z-index: 1; border-radius: 4px; transition: background 0.2s; }
+.jw-portada-banner__zona:hover { background: rgba(255, 255, 255, 0.08); }
+.jw-portada-banner__zona:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.jw-portada-banner__zona--movil { display: none; }
+@media (max-width: 640px) {
+  .jw-portada-banner { margin-left: -16px; margin-right: -16px; border-radius: 0; }
+  .jw-portada-banner__zona--pc { display: none; }
+  .jw-portada-banner__zona--movil { display: block; }
+}
 
 /* Boxes */
 .jw-boxes { display: grid; grid-template-columns: minmax(260px, 0.8fr) 2fr; gap: 28px; align-items: center; padding: clamp(22px, 3vw, 40px); background: var(--navy); color: #fff; }
@@ -49,3 +55,23 @@
   .jw-grid--boxes .jw-card .jw-add { padding: 12px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .jw-boxes__deslizar .ico { animation: none; } }
+
+/* ── Promos de la semana en carrusel ── */
+.jw-carrusel-prod { position: relative; margin-top: 18px; }
+.jw-carrusel-prod__pista { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 22px) / 5); gap: 22px; overflow-x: auto; scroll-snap-type: none; scrollbar-width: none; padding: 6px 2px 14px; overscroll-behavior-x: contain; }
+.jw-carrusel-prod__pista::-webkit-scrollbar { display: none; }
+.jw-carrusel-prod__pista > .jw-card { scroll-snap-align: start; }
+.jw-carrusel-prod__flecha { position: absolute; top: 38%; z-index: 3; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line, #ecdfd3); border-radius: 50%; background: #fff; color: var(--bordo, #7d1233); box-shadow: 0 6px 18px rgba(27, 21, 23, 0.14); cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.2s; }
+.jw-carrusel-prod__flecha[hidden] { display: none; }
+.jw-carrusel-prod__flecha svg { width: 22px; height: 22px; }
+.jw-carrusel-prod__flecha:hover { background: var(--bordo, #7d1233); color: #fff; transform: scale(1.06); }
+.jw-carrusel-prod__flecha--ant { left: -22px; }
+.jw-carrusel-prod__flecha--sig { right: -22px; }
+@media (max-width: 1400px) { .jw-carrusel-prod__pista { grid-auto-columns: calc((100% - 3 * 22px) / 4); } }
+@media (max-width: 1100px) { .jw-carrusel-prod__pista { grid-auto-columns: calc((100% - 2 * 18px) / 3); gap: 18px; } }
+@media (max-width: 900px) {
+  /* En tablet y celular se desliza con el dedo; se asoma la tarjeta siguiente */
+  .jw-carrusel-prod__flecha { display: none; }
+  .jw-carrusel-prod__pista { grid-auto-columns: 42%; gap: 14px; scroll-snap-type: x mandatory; }
+}
+@media (max-width: 640px) { .jw-carrusel-prod__pista { grid-auto-columns: 46%; gap: 12px; } }

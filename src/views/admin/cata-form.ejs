@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-inicio') %>
+<%
+  const editando = !!cata;
+  const e = errores;
+  const v = (k, def = '') => (datos[k] ?? def);
+  const err = (k) => e[k] ? `<span class="campo__error">${e[k].msg}</span>` : '';
+%>
+<nav class="migas" style="padding:0"><a href="/admin/catas">Catas</a><span>/</span><span aria-current="page"><%= editando ? 'Editar' : 'Nueva' %></span></nav>
+<div class="adm-cab"><div><p class="etiqueta-seccion"><%= editando ? 'Editar' : 'Nueva' %></p><h1 class="adm-titulo titulo"><%= editando ? cata.titulo : 'Nueva cata' %></h1></div></div>
+
+<% if (Object.keys(e).length) { %><div class="aviso aviso--error" role="alert">Revisá los campos marcados para poder guardar.</div><% } %>
+
+<form action="<%= editando ? '/admin/catas/' + cata.id + '?_method=PUT' : '/admin/catas' %>" method="POST" enctype="multipart/form-data" class="pf adm-cata-form" novalidate>
+  <div class="pf__col">
+    <section class="panel">
+      <header class="panel__cab"><h2>La cata</h2></header>
+      <div class="grilla-form">
+        <div class="campo completo <%= e.titulo ? 'campo--error' : '' %>"><label for="f-titulo">Nombre de la cata</label><input id="f-titulo" name="titulo" value="<%= v('titulo') %>" maxlength="120" placeholder="Ej: Noche de Tintos de Altura: Valles Calchaquíes" required><%- err('titulo') %></div>
+        <div class="campo <%= e.fecha ? 'campo--error' : '' %>"><label for="f-fecha">Fecha</label><input id="f-fecha" name="fecha" type="date" value="<%= String(v('fecha')).slice(0, 10) %>" required><%- err('fecha') %></div>
+        <div class="campo <%= e.hora ? 'campo--error' : '' %>"><label for="f-hora">Hora</label><input id="f-hora" name="hora" type="time" value="<%= v('hora') %>" required><%- err('hora') %></div>
+        <div class="campo <%= e.sommelier ? 'campo--error' : '' %>"><label for="f-sommelier">Sommelier (opcional)</label><input id="f-sommelier" name="sommelier" value="<%= v('sommelier') %>" maxlength="80" placeholder="Ej: Facundo Morales"><%- err('sommelier') %></div>
+        <div class="campo <%= e.bodegas ? 'campo--error' : '' %>"><label for="f-bodegas">Bodegas (opcional)</label><input id="f-bodegas" name="bodegas" value="<%= v('bodegas') %>" maxlength="200" placeholder="Ej: Colomé, El Esteco & Piattelli"><%- err('bodegas') %></div>
+        <div class="campo completo <%= e.descripcion ? 'campo--error' : '' %>"><label for="f-desc">Descripción</label><textarea id="f-desc" name="descripcion" rows="4" maxlength="600" placeholder="De qué se trata, qué incluye (degustación, tabla, música…)" required><%= v('descripcion') %></textarea><%- err('descripcion') %></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel__cab"><h2>Precio y cupos</h2></header>
+      <div class="grilla-form">
+        <div class="campo <%= e.precio ? 'campo--error' : '' %>"><label for="f-precio">Precio por persona ($)</label><input id="f-precio" name="precio" type="number" min="1" step="any" value="<%= v('precio') %>" required><%- err('precio') %></div>
+        <div class="campo <%= e.cupos ? 'campo--error' : '' %>"><label for="f-cupos">Límite de cupos</label><input id="f-cupos" name="cupos" type="number" min="0" step="1" value="<%= v('cuposTotal', v('cupos', 20)) %>" required><% if (e.cupos) { %><%- err('cupos') %><% } else { %><span class="campo__ayuda">No se muestra en la tienda: la tarjeta dice “Cupos limitados”. Es el total de lugares: cada reserva descuenta los suyos<%- editando ? ' (ahora quedan <strong>' + cata.cupos + '</strong> libres)' : '' %>. Cuando se llenan, la cata queda agotada.</span><% } %></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="pf__col pf__lateral">
+    <section class="panel">
+      <header class="panel__cab"><h2>Foto de la tarjeta</h2></header>
+      <% if (editando && cata.imagen) { %><img class="adm-cata-form__foto" id="fotoVista" src="<%= cata.imagen %>" alt=""><% } else { %><img class="adm-cata-form__foto" id="fotoVista" src="" alt="" hidden><% } %>
+      <label class="subir">
+        <input type="file" name="imagenes" accept="image/jpeg,image/png,image/webp" id="fotoCata">
+        <strong><%= editando ? 'Cambiar foto' : '+ Elegir foto' %></strong><small>JPG, PNG o WEBP de hasta 2 MB · horizontal queda mejor</small>
+      </label>
+      <%- err('imagen') %>
+    </section>
+    <div class="pf__acciones">
+      <button type="submit" class="btn btn--volt btn--bloque"><%= editando ? 'Guardar cambios' : 'Crear cata' %></button>
+      <a href="/admin/catas" class="btn btn--linea btn--bloque">Cancelar</a>
+    </div>
+  </aside>
+</form>
+<%- include('../partials/admin-fin') %>
+<script src="/js/admin-cata-form.js"></script>
+</body>
+</html>

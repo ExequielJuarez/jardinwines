@@ -2,38 +2,34 @@
 <%- include('partials/header') %>
 <%
   const t = locals.tienda || {};
-  // Banners de la portada (las imágenes ya traen el texto y los botones dibujados:
-  // cada una es un link completo a la sección que anuncia)
-  const banners = [
-    { img: '/img/inicio/banner-bienvenida.webp', alt: 'Bienvenido al Jardín: vinos, espumantes y experiencias. Vinoteca en el centro de Tucumán', link: '#promos' },
-    { img: '/img/inicio/banner-seleccion.webp', alt: 'Descubrí nuestra selección: etiquetas exclusivas y nacionales para cada ocasión', link: '/productos' },
-    { img: '/img/inicio/banner-experiencias.webp', alt: 'Experiencias: sabor y encuentros. Catas, eventos y momentos únicos en el jardín', link: (t.whatsapp || '') + '?text=' + encodeURIComponent('¡Hola Jardín Wines! Quiero reservar una cata'), externo: true },
+  const wsp = (texto) => (t.whatsapp || "") + "?text=" + encodeURIComponent(texto);
+  // Botones dibujados en el banner: zonas que se pueden tocar (izquierda, arriba, ancho, alto en % de la imagen)
+  const accesos = [
+    { nombre: "Productos", link: "/productos", pc: [4.5, 72.2, 16.1, 9.6], movil: [9.6, 76.2, 38.4, 7.9] },
+    { nombre: "Unirme al club", link: "/club#suscribirse", pc: [21.5, 72.2, 17.5, 9.6], movil: [51.2, 76.2, 38.6, 7.9] },
+    { nombre: "Reservar catas", link: "/catas", pc: [39.9, 72.2, 18.2, 9.6], movil: [26, 86.4, 47.4, 7.9] },
   ];
+  const zona = ([x, y, w, h]) => `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
 %>
 
 <div class="jw-wrap jw-page">
 
-  <%# ─────── Carrusel de portada ─────── %>
-  <section class="jw-carrusel" id="inicio" aria-roledescription="carrusel" aria-label="Novedades de Jardín Wines" data-carrusel>
-    <h1 class="sr-only">Jardín Wines: vinoteca en San Miguel de Tucumán. Vinos, espumantes, destilados y experiencias</h1>
-    <div class="jw-carrusel__pista" data-pista>
-      <% banners.forEach((b, i) => { %>
-        <a class="jw-carrusel__slide" href="<%= b.link %>" <%- b.externo ? 'target="_blank" rel="noopener"' : '' %> role="group" aria-roledescription="diapositiva" aria-label="<%= i + 1 %> de <%= banners.length %>">
-          <img src="<%= b.img %>" alt="<%= b.alt %>" width="1642" height="656" <%- i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %>>
-        </a>
-      <% }) %>
-    </div>
+  <%# ─────── Banner de portada: una imagen para PC y otra para celular ─────── %>
+  <section class="jw-portada-banner" id="inicio">
+    <h1 class="sr-only">Jardín Wines: vinoteca en San Miguel de Tucumán. Catas, eventos y momentos únicos en el jardín</h1>
+    <picture>
+      <source media="(max-width: 640px)" srcset="/img/inicio/banner-movil.webp" width="523" height="580">
+      <img src="/img/inicio/banner-pc.webp?v=2" alt="Jardín Wines: disfrutá de nuestras catas, eventos y momentos únicos en el jardín. Junín 12, San Miguel de Tucumán" width="1680" height="640" fetchpriority="high">
+    </picture>
+    <%# Los botones están dibujados en la imagen: encima van links invisibles en el mismo lugar %>
+    <% accesos.forEach((a) => { %>
+      <a class="jw-portada-banner__zona jw-portada-banner__zona--pc" href="<%= a.link %>" style="<%= zona(a.pc) %>" <%- a.externo ? 'target="_blank" rel="noopener"' : '' %>><span class="sr-only"><%= a.nombre %></span></a>
+      <a class="jw-portada-banner__zona jw-portada-banner__zona--movil" href="<%= a.link %>" style="<%= zona(a.movil) %>" <%- a.externo ? 'target="_blank" rel="noopener"' : '' %>><span class="sr-only"><%= a.nombre %></span></a>
+    <% }) %>
   </section>
 
-  <%# ─────── Promos ─────── %>
-  <% if (promos.length) { %>
-  <section class="jw-sec" id="promos">
-    <div class="jw-head"><h2 class="titulo-jw">Promos de la semana</h2><span class="jw-head__nota">Por tiempo limitado o hasta agotar stock</span></div>
-    <div class="jw-grid">
-      <% promos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
-    </div>
-  </section>
-  <% } %>
+  <%# En el celular el buscador del header se muda acá, arriba de los productos (lo hace /js/jardinwines.js) %>
+  <div class="jw-buscador-inicio" id="buscadorInicio"></div>
 
   <%# ─────── Boxes de regalo ─────── %>
   <% if (boxes.length) { %>
@@ -54,17 +50,60 @@
   </section>
   <% } %>
 
-  <%# ─────── Selección ─────── %>
-  <section class="jw-sec" id="catalogo">
-    <div class="jw-head"><h2 class="titulo-jw">Nuestra selección</h2><span class="jw-head__nota jw-head__nota--gris"><%= total %> productos en la tienda</span></div>
-    <div class="jw-grid">
-      <% seleccion.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
+
+  <%# ─────── Promos (carrusel: flechas en PC, deslizar con el dedo en el celular) ─────── %>
+  <% if (promos.length) { %>
+  <section class="jw-sec" id="promos">
+    <div class="jw-head"><h2 class="titulo-jw">Promos de la semana</h2><a class="jw-head__link" href="/productos">Ver todos los productos</a></div>
+    <div class="jw-carrusel-prod" data-carrusel-prod>
+      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--ant" data-prod-ant aria-label="Ver promos anteriores" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="jw-carrusel-prod__pista" data-prod-pista>
+        <% promos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
+      </div>
+      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--sig" data-prod-sig aria-label="Ver más promos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
-    <div class="jw-center"><a class="jw-btn" href="/productos">Ver los <%= total %> productos <%- ico("flecha") %></a></div>
   </section>
+  <% } %>
 </div>
 
+<%# ─────── Próximas catas (las creadas más recientemente). Al tocar una se va a /catas ─────── %>
+<% if (catas.length) { %>
+<%
+  const DIAS_C = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const MESES_C = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const fechaCata = (f) => { const d = new Date(String(f).slice(0, 10) + 'T12:00:00'); return `${DIAS_C[d.getDay()]} ${String(d.getDate()).padStart(2, '0')} ${MESES_C[d.getMonth()]}`; };
+  // Nombre corto para la barra: lo que va después de ":" o el título entero
+  const corto = (t) => (t.includes(':') ? t.split(':').pop() : t).trim();
+%>
+<section class="catas-home" id="catas">
+  <div class="jw-wrap">
+    <div class="catas-pag__cab">
+      <div>
+        <p class="catas-pag__pre">✦ Agenda en el Jardín • Junín 12</p>
+        <h2 class="catas-pag__titulo">Próximas Catas &amp; Degustaciones</h2>
+      </div>
+      <p class="catas-pag__intro">Encuentros íntimos guiados por nuestros sommeliers, bodegas invitadas y gastronomía artesanal. Cupos limitados.</p>
+    </div>
+
+    <%# Barra con las fechas: cada una lleva a su cata %>
+    <nav class="catas-agenda" aria-label="Fechas de las próximas catas">
+      <% catas.forEach((c, i) => { %>
+        <% if (i) { %><span class="catas-agenda__linea" aria-hidden="true"></span><% } %>
+        <a href="/catas#cata-<%= c.id %>"><span aria-hidden="true">•</span> <%= fechaCata(c.fecha) %> <span aria-hidden="true">•</span> <%= corto(c.titulo) %></a>
+      <% }) %>
+    </nav>
+
+    <div class="catas-grilla catas-home__pista">
+      <% catas.forEach((c) => { %><%- include('partials/cata-tarjeta', { c, enlace: true }) %><% }) %>
+    </div>
+    <div class="jw-center"><a class="jw-btn" href="/catas">Ver todas las catas</a></div>
+  </div>
+</section>
+<% } %>
+
+<%# ─────── Club Wines (al final): el botón lleva al formulario de /club ─────── %>
+<%- include('partials/club-banner', { club, link: '/club#suscribirse' }) %>
+
 <%- include('partials/footer') %>
-<script src="/js/carrusel.js"></script>
 </body>
 </html>

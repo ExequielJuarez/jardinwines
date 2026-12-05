@@ -1,0 +1,66 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="contenedor catas-pag">
+  <nav class="migas" aria-label="Migas de pan"><a href="/">Inicio</a><span>/</span><span aria-current="page">Catas</span></nav>
+  <div class="catas-pag__cab">
+    <div>
+      <p class="catas-pag__pre">Agenda en el Jardín • Junín 12</p>
+      <h1 class="catas-pag__titulo">Próximas Catas &amp; Degustaciones</h1>
+    </div>
+    <p class="catas-pag__intro">Encuentros guiados por nuestros sommeliers, bodegas invitadas y gastronomía artesanal. Reservá tu lugar: los cupos son limitados.</p>
+  </div>
+
+  <% if (catas.length) { %>
+    <div class="catas-grilla">
+      <% catas.forEach((c) => { %><%- include('partials/cata-tarjeta', { c }) %><% }) %>
+    </div>
+  <% } else { %>
+    <div class="catas-vacio">
+      <b>Muy pronto, nuevas catas</b>
+      Estamos armando la próxima agenda. Seguinos en Instagram o escribinos por WhatsApp para enterarte primero.
+    </div>
+  <% } %>
+</section>
+
+<%# ─────── Formulario de reserva (se abre con "Reservar mi lugar") ─────── %>
+<div class="reserva" id="reserva" role="dialog" aria-modal="true" aria-labelledby="reservaTitulo" hidden>
+  <div class="reserva__fondo" data-cerrar-reserva></div>
+  <div class="reserva__caja">
+    <button type="button" class="reserva__cerrar" data-cerrar-reserva aria-label="Cerrar">✕</button>
+
+    <form class="reserva__form" id="reservaForm" novalidate>
+      <p class="reserva__pre">Reservar lugar</p>
+      <h2 class="reserva__titulo" id="reservaTitulo" data-r-titulo></h2>
+      <p class="reserva__cuando"><span data-r-cuando></span> · <span data-r-precio></span> por persona</p>
+
+      <div class="reserva__campos">
+        <label class="reserva__campo"><span>Nombre</span><input name="nombre" autocomplete="given-name" maxlength="40" required><small data-error="nombre"></small></label>
+        <label class="reserva__campo"><span>Apellido</span><input name="apellido" autocomplete="family-name" maxlength="40" required><small data-error="apellido"></small></label>
+        <label class="reserva__campo"><span>DNI</span><input name="dni" inputmode="numeric" maxlength="10" placeholder="Sin puntos" required><small data-error="dni"></small></label>
+        <label class="reserva__campo"><span>Número de WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 381 555 1234" required><small data-error="whatsapp"></small></label>
+        <label class="reserva__campo reserva__campo--chico"><span>Lugares</span>
+          <select name="lugares"><% for (let i = 1; i <= MAX_LUGARES; i++) { %><option value="<%= i %>"><%= i %> <%= i === 1 ? 'persona' : 'personas' %></option><% } %></select>
+          <small data-error="lugares"></small>
+        </label>
+      </div>
+
+      <p class="reserva__aviso" data-r-error role="alert" hidden></p>
+      <button type="submit" class="reserva__enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/></svg><span>Enviar reserva</span></button>
+      <p class="reserva__nota">Al enviar se abre WhatsApp con tu reserva para confirmarla con nosotros.</p>
+    </form>
+
+    <div class="reserva__listo" data-r-listo hidden>
+      <span class="reserva__ok">✓</span>
+      <h2 class="reserva__titulo">¡Reserva guardada!</h2>
+      <p>Te guardamos <strong data-r-lugares></strong>. Si WhatsApp no se abrió solo, tocá el botón para enviarnos tu reserva.</p>
+      <a class="reserva__enviar" data-r-wsp href="#" target="_blank" rel="noopener"><span>Enviar por WhatsApp</span></a>
+      <button type="button" class="reserva__otra" data-cerrar-reserva>Listo</button>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+<script src="/js/catas.js"></script>
+</body>
+</html>

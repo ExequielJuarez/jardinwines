@@ -10,6 +10,8 @@ module.exports = (sequelize, DataTypes) => {
       precio: { type: DataTypes.DECIMAL(12, 2), allowNull: false, validate: { min: 0.01 } },
       // Precio por caja: se aplica a todo el pedido desde 6 botellas (iguales o surtidas)
       precioMayor: { type: DataTypes.DECIMAL(12, 2), allowNull: true, field: "precio_mayor" },
+      // Descuento en % (0 = sin descuento). Se aplica al precio por unidad y al precio por caja
+      descuento: { type: DataTypes.TINYINT.UNSIGNED, allowNull: false, defaultValue: 0 },
       costo: { type: DataTypes.DECIMAL(12, 2), allowNull: false, defaultValue: 0, validate: { min: 0 } },
       stock: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 },
       talles: DataTypes.STRING(80), // "S,M,L,XL" (vacío: prenda sin talle, ej. una gorra)

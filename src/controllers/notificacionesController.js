@@ -24,7 +24,7 @@ module.exports = {
     res.flushHeaders();
 
     const enviar = (evento, datos) => res.write(`event: ${evento}\ndata: ${JSON.stringify(datos)}\n\n`);
-    enviar("hola", { noLeidas: await notificaciones.noLeidas() });
+    enviar("hola", { noLeidas: await notificaciones.noLeidas(), secciones: await notificaciones.porSeccion() });
 
     const alCrear = (n) => enviar("notificacion", n);
     const alLeer = (d) => enviar("leidas", d);

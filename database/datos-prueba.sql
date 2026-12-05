@@ -4,7 +4,7 @@
 -- Cargar DESPUÉS de schema.sql (borra y vuelve a cargar todo).
 --
 -- Catálogo armado con los productos y promos del Instagram @jardinwinestuc:
--- 8 categorías, 30 productos y 23 fotos (en public/img/productos).
+-- 9 categorías, 31 productos y 23 fotos (en public/img/productos).
 -- Cada producto tiene precio por unidad (precio) y precio por caja (precio_mayor):
 -- desde 6 botellas, iguales o surtidas, todo el pedido va a precio por caja.
 -- Precios de referencia: revisalos desde el panel antes de publicar.
@@ -22,6 +22,9 @@ SET NAMES utf8mb4;
 SET time_zone = '-03:00';
 
 SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE cata_reservas;
+TRUNCATE TABLE catas;
+TRUNCATE TABLE club_suscripciones;
 TRUNCATE TABLE notificaciones;
 TRUNCATE TABLE arrepentimientos;
 TRUNCATE TABLE pedido_items;
@@ -55,7 +58,8 @@ INSERT INTO categorias (id, nombre, slug, orden) VALUES
   (5, 'Aperitivos', 'aperitivos', 5),
   (6, 'Boxes de regalo', 'boxes-de-regalo', 6),
   (7, 'Combos y promos', 'combos-y-promos', 7),
-  (8, 'Accesorios', 'accesorios', 8);
+  (8, 'Accesorios', 'accesorios', 8),
+  (9, 'Catas', 'catas', 9);
 
 -- ── Colores (los productos se venden en una sola presentación) ───
 INSERT INTO colores (id, valor, nombre, hex, orden) VALUES

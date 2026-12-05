@@ -1,0 +1,33 @@
+<%# Tarjeta de una cata. Recibe c (cata) y opcional admin (true en el panel: sin botón de reservar).
+    Los cupos NO se muestran: dice "Cupos limitados" (o "Agotada" si no quedan). %>
+<%
+  const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const d = new Date(String(c.fecha).slice(0, 10) + 'T12:00:00');
+  const fechaCorta = `${DIAS[d.getDay()]} ${String(d.getDate()).padStart(2, '0')} ${MESES[d.getMonth()]}`;
+%>
+<article class="cata-card <%= c.agotada ? 'cata-card--agotada' : '' %> <%= locals.enlace ? 'cata-card--enlace' : '' %>" id="cata-<%= c.id %>">
+  <%# En el inicio (enlace = true) toda la tarjeta lleva a la página de catas %>
+  <% if (locals.enlace) { %><a class="cata-card__link" href="/catas#cata-<%= c.id %>" aria-label="Ver la cata <%= c.titulo %>"></a><% } %>
+  <div class="cata-card__foto">
+    <img src="<%= c.imagen || '/img/sin-foto.svg' %>" alt="" loading="lazy">
+    <span class="cata-card__fecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><%= fechaCorta %> • <%= c.hora %> hs</span>
+    <span class="cata-card__cupos"><%= c.agotada ? 'Agotada' : '✦ Cupos limitados' %></span>
+  </div>
+  <div class="cata-card__cuerpo">
+    <% if (c.sommelier) { %><p class="cata-card__sommelier">Sommelier <%= c.sommelier %></p><% } %>
+    <h3 class="cata-card__titulo"><%= c.titulo %></h3>
+    <% if (c.bodegas) { %><p class="cata-card__bodegas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h10l-.6 5.2A4.4 4.4 0 0112 12a4.4 4.4 0 01-4.4-3.8z"/><path d="M12 12v8M8 21h8"/></svg>Bodegas: <%= c.bodegas %></p><% } %>
+    <p class="cata-card__desc"><%= c.descripcion %></p>
+  </div>
+  <div class="cata-card__pie">
+    <div><small>Por persona</small><b><%= precioCorto(c.precio) %></b></div>
+    <% if (locals.enlace) { %>
+      <%# Desde el inicio: va a la página de catas y abre el formulario de esta cata %>
+      <% if (c.agotada) { %><span class="cata-card__reservar cata-card__reservar--off">Agotada</span><% } else { %><a class="cata-card__reservar" href="/catas?reservar=<%= c.id %>#cata-<%= c.id %>">Reservar mi lugar</a><% } %>
+    <% } else if (!locals.admin) { %>
+      <%# Abre el formulario de reserva (public/js/catas.js) %>
+      <button type="button" class="cata-card__reservar" data-reservar="<%= c.id %>" data-titulo="<%= c.titulo %>" data-cuando="<%= fechaCorta %> • <%= c.hora %> hs" data-precio="<%= precioCorto(c.precio) %>" <%= c.agotada ? 'disabled' : '' %>><%= c.agotada ? 'Agotada' : 'Reservar mi lugar' %></button>
+    <% } %>
+  </div>
+</article>

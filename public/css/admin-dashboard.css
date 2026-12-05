@@ -1,1 +1,12 @@
 /* Estilos del resumen: viven en admin.css */
+
+/* Resumen simplificado: dos indicadores y el gráfico a todo el ancho */
+.kpis.kpis--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.adm-grafico { margin-top: 16px; }
+.grafico { position: relative; }
+.grafico__vacio { position: absolute; inset: 0 0 24px; z-index: 1; display: grid; place-items: center; margin: 0; font-size: 14px; color: var(--apagado); pointer-events: none; }
+@media (max-width: 640px) { .kpis.kpis--2 { grid-template-columns: 1fr; } }
+
+/* Gráfico: solo ingresos, en bordó */
+.barra__ing { background: var(--bordo, #7d1233); opacity: 0.85; }
+.barra:hover .barra__ing, .barra:focus .barra__ing { opacity: 1; }

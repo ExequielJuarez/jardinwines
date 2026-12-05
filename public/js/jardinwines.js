@@ -102,3 +102,56 @@
   input.addEventListener("focus", abrir);
   input.addEventListener("input", abrir);
 })();
+
+// Inicio en el celular: el buscador baja del header a arriba de los productos.
+// Se mueve el mismo formulario (no se copia), así las sugerencias siguen funcionando.
+(() => {
+  const destino = document.getElementById("buscadorInicio");
+  const form = document.getElementById("busqueda");
+  if (!destino || !form) return;
+  const lugarOriginal = form.parentElement;
+  const siguiente = form.nextElementSibling;
+  const celular = matchMedia("(max-width: 640px)");
+  const ubicar = () => {
+    if (celular.matches) { if (form.parentElement !== destino) destino.appendChild(form); }
+    else if (form.parentElement !== lugarOriginal) lugarOriginal.insertBefore(form, siguiente);
+    destino.hidden = !celular.matches;
+    // El alto del header cambia (ya no tiene la fila del buscador)
+    dispatchEvent(new Event("resize"));
+  };
+  celular.addEventListener("change", ubicar);
+  ubicar();
+})();
+
+// Inicio: carrusel de "Promos de la semana". Las flechas avanzan de a una pantalla
+// y se ocultan al llegar a un extremo. En el celular se desliza con el dedo.
+(() => {
+  document.querySelectorAll("[data-carrusel-prod]").forEach((carrusel) => {
+    const pista = carrusel.querySelector("[data-prod-pista]");
+    const ant = carrusel.querySelector("[data-prod-ant]");
+    const sig = carrusel.querySelector("[data-prod-sig]");
+    if (!pista || !ant || !sig) return;
+    const actualizar = () => {
+      const max = pista.scrollWidth - pista.clientWidth - 2;
+      ant.hidden = pista.scrollLeft <= 2;
+      sig.hidden = pista.scrollLeft >= max;
+    };
+    // Avanza (o retrocede) tantas tarjetas como entran en pantalla, alineando con una tarjeta
+    const mover = (dir) => {
+      const tarjetas = [...pista.children];
+      if (!tarjetas.length) return;
+      const inicio = (el) => el.offsetLeft - pista.offsetLeft;
+      const ancho = tarjetas[1] ? inicio(tarjetas[1]) - inicio(tarjetas[0]) : tarjetas[0].offsetWidth;
+      const visibles = Math.max(1, Math.round(pista.clientWidth / ancho));
+      const actual = Math.round(pista.scrollLeft / ancho);
+      const destino = Math.min(tarjetas.length - 1, Math.max(0, actual + dir * visibles));
+      const max = pista.scrollWidth - pista.clientWidth;
+      pista.scrollTo({ left: Math.min(max, inicio(tarjetas[destino]) - inicio(tarjetas[0])), behavior: "smooth" });
+    };
+    ant.addEventListener("click", () => mover(-1));
+    sig.addEventListener("click", () => mover(1));
+    pista.addEventListener("scroll", actualizar, { passive: true });
+    addEventListener("resize", actualizar);
+    actualizar();
+  });
+})();

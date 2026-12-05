@@ -33,7 +33,7 @@
                 <% if (i.talle && i.color) { %> · <% } %>
                 <% if (i.color) { %><%= i.color %><% } %>
               </p>
-              <span class="item__unitario" data-unitario><% if (r.mayorista && i.precioUnitario < i.precioMinorista) { %><s><%= precio(i.precioMinorista) %></s> <% } %><%= precio(i.precioUnitario) %> c/u<% if (r.mayorista) { %> · por caja<% } %></span>
+              <span class="item__unitario" data-unitario><% if (i.precioUnitario < i.precioMinorista) { %><s><%= precio(i.precioMinorista) %></s> <% } %><%= precio(i.precioUnitario) %> c/u<% if (r.mayorista) { %> · por caja<% } %></span>
               <div class="item__acciones">
                 <div class="cantidad cantidad--chica">
                   <button type="button" data-menos aria-label="Menos">−</button>

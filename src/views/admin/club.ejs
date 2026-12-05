@@ -1,0 +1,55 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-inicio') %>
+<%
+  const nombres = { pendiente: 'Pendientes', activa: 'Activas', baja: 'Bajas' };
+  const pestañas = [['', 'Todas', conteo.total], ['pendiente', 'Pendientes', conteo.pendiente], ['activa', 'Activas', conteo.activa], ['baja', 'Bajas', conteo.baja]];
+  const textoEstado = { pendiente: 'Pendiente de pago', activa: 'Activa', baja: 'Dada de baja' };
+  const claseEstado = { pendiente: 'estado--alerta', activa: 'estado--ok', baja: '' };
+  const volver = new URLSearchParams({ estado: filtro.estado, q: filtro.q }).toString();
+%>
+<div class="adm-cab">
+  <div><p class="etiqueta-seccion">Socios</p><h1 class="adm-titulo titulo">Club Wines</h1></div>
+  <a class="btn btn--linea btn--chico" href="/club" target="_blank" rel="noopener">Ver página del club</a>
+</div>
+<p class="apagado" style="max-width:66ch">Personas que se suscribieron desde la página del club. Por ahora no hay pago online: entran como <strong>pendientes</strong>. Cuando confirmes el pago, marcalas como <strong>activas</strong>.</p>
+
+<form method="GET" class="adm-filtros">
+  <input type="hidden" name="estado" value="<%= filtro.estado %>">
+  <label class="adm-buscar"><span class="sr-only">Buscar</span><input type="search" name="q" value="<%= filtro.q %>" placeholder="Buscar por nombre, apellido, DNI o dirección…"></label>
+</form>
+<div class="adm-rango" role="tablist" aria-label="Estado">
+  <% pestañas.forEach(([k, n, c]) => { %><a href="/admin/club?estado=<%= k %><%= filtro.q ? '&q=' + encodeURIComponent(filtro.q) : '' %>" class="filtro-chip <%= filtro.estado === k ? 'activo' : '' %>"><%= n %> <small><%= c %></small></a><% }) %>
+</div>
+
+<% if (!lista.length) { %>
+  <div class="panel"><p class="apagado" style="text-align:center;padding:30px"><%= conteo.total ? 'No hay suscripciones con esos filtros.' : 'Todavía no hay suscriptos al club.' %></p></div>
+<% } else { %>
+  <div class="panel club-adm">
+    <table class="club-adm__tabla">
+      <thead><tr><th>Socio</th><th>DNI</th><th>Dirección</th><th>Fecha</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+      <tbody>
+        <% lista.forEach((s) => { %>
+          <tr>
+            <td data-titulo="Socio"><strong><%= s.nombre %> <%= s.apellido %></strong></td>
+            <td data-titulo="DNI"><%= s.dni %></td>
+            <td data-titulo="Dirección"><%= s.direccion %></td>
+            <td data-titulo="Fecha"><%= formatoFecha(s.fecha, true) %></td>
+            <td data-titulo="Estado"><span class="estado <%= claseEstado[s.estado] %>"><%= textoEstado[s.estado] %></span></td>
+            <td class="club-adm__acciones">
+              <% [['activa', 'Activar'], ['pendiente', 'Pendiente'], ['baja', 'Dar de baja']].filter(([k]) => k !== s.estado).forEach(([k, txt]) => { %>
+                <form action="/admin/club/<%= s.id %>?_method=PATCH" method="POST">
+                  <input type="hidden" name="estado" value="<%= k %>">
+                  <input type="hidden" name="volver" value="<%= volver %>">
+                  <button class="btn btn--chico <%= k === 'activa' ? 'btn--volt' : 'btn--linea' %>"><%= txt %></button>
+                </form>
+              <% }) %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/admin-fin') %>
+</body>
+</html>

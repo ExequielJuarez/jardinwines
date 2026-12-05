@@ -1,0 +1,116 @@
+/* Tarjetas de catas (página /catas y panel) */
+.catas-grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.cata-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: 22px; box-shadow: 0 2px 8px rgba(27, 21, 23, 0.07); transition: box-shadow 0.25s, transform 0.25s; }
+.cata-card:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(27, 21, 23, 0.12); }
+.cata-card__foto { position: relative; aspect-ratio: 16 / 9; background: #241318; }
+.cata-card__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cata-card__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), transparent 40%, rgba(0, 0, 0, 0.32)); }
+.cata-card__fecha { position: absolute; top: 14px; left: 14px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: rgba(27, 21, 23, 0.88); border: 1px solid rgba(227, 176, 75, 0.5); border-radius: 999px; color: #f3d9a0; font-size: 12.5px; font-weight: 700; }
+.cata-card__fecha svg { width: 14px; height: 14px; color: #e3b04b; }
+.cata-card__cupos { position: absolute; left: 14px; bottom: 14px; z-index: 1; padding: 5px 11px; background: #7d1233; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 700; }
+.cata-card--agotada .cata-card__cupos { background: #5d5356; }
+.cata-card__cuerpo { flex: 1; display: grid; align-content: start; gap: 8px; padding: 22px 24px 18px; }
+.cata-card__sommelier { margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7d1233; }
+.cata-card__titulo { margin: 0; font-family: var(--ff-titulo); font-size: 23px; font-weight: 700; line-height: 1.25; color: #1b1517; }
+.cata-card__bodegas { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 600; color: #4d4245; }
+.cata-card__bodegas svg { flex: none; width: 15px; height: 15px; color: #7d1233; }
+.cata-card__desc { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #6f6467; white-space: pre-line; }
+.cata-card__pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px 20px; border-top: 1px solid #efe6dc; }
+.cata-card__pie small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8a7e81; }
+.cata-card__pie b { font-family: var(--ff-titulo); font-size: 24px; font-weight: 700; color: #7d1233; font-variant-numeric: lining-nums; }
+.cata-card__reservar { padding: 12px 20px; background: #1b1517; border: 1px solid rgba(227, 176, 75, 0.5); border-radius: 10px; color: #e3b04b; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.cata-card__reservar:hover { background: #e3b04b; color: #1b1517; }
+.cata-card__reservar[disabled] { background: #eee6e0; border-color: transparent; color: #8a7e81; cursor: not-allowed; }
+
+/* Página /catas */
+.catas-pag { padding-top: 40px; padding-bottom: 64px; }
+.catas-pag__cab { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px 40px; margin-bottom: 30px; }
+.catas-pag__pre { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7d1233; }
+.catas-pag__titulo { margin: 0; font-family: var(--ff-titulo); font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; line-height: 1.1; color: #1b1517; }
+.catas-pag__intro { max-width: 430px; margin: 0; font-size: 15px; line-height: 1.6; color: #6f6467; }
+.catas-vacio { padding: 50px 20px; background: #fff; border-radius: 22px; text-align: center; color: #6f6467; }
+.catas-vacio b { display: block; margin-bottom: 6px; font-family: var(--ff-titulo); font-size: 24px; color: #1b1517; }
+
+@media (max-width: 1100px) { .catas-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .catas-grilla { grid-template-columns: 1fr; gap: 18px; }
+  .cata-card__cuerpo { padding: 18px 18px 14px; }
+  .cata-card__titulo { font-size: 21px; }
+  .cata-card__pie { padding: 14px 18px 18px; }
+  .catas-pag { padding-top: 28px; }
+}
+
+/* ── Formulario de reserva (ventana) ── */
+.reserva { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 16px; }
+.reserva[hidden] { display: none; }
+html.reserva-abierta, html.reserva-abierta body { overflow: hidden; }
+.reserva__fondo { position: absolute; inset: 0; background: rgba(20, 10, 14, 0.7); backdrop-filter: blur(4px); }
+.reserva__caja { position: relative; width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 30px 28px 24px; background: #fff; border-radius: 22px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3); }
+.reserva__cerrar { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: #f4ece4; color: #4d4245; font-size: 15px; cursor: pointer; }
+.reserva__cerrar:hover { background: #ead9cc; }
+.reserva__pre { margin: 0 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7d1233; }
+.reserva__titulo { margin: 0 36px 6px 0; font-family: var(--ff-titulo); font-size: 25px; font-weight: 700; line-height: 1.2; color: #1b1517; }
+.reserva__cuando { margin: 0 0 18px; font-size: 14px; font-weight: 600; color: #6f6467; }
+.reserva__campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.reserva__campo { display: grid; gap: 5px; }
+.reserva__campo span { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4d4245; }
+.reserva__campo input, .reserva__campo select { width: 100%; padding: 12px 14px; border: 1px solid #e3d6ca; border-radius: 12px; background: #fbf8f4; color: #1b1517; font-size: 15px; outline: 0; }
+.reserva__campo input:focus, .reserva__campo select:focus { border-color: #7d1233; background: #fff; box-shadow: 0 0 0 3px rgba(125, 18, 51, 0.12); }
+.reserva__campo .con-error { border-color: #b3261e; }
+.reserva__campo small { min-height: 0; font-size: 12px; font-weight: 600; color: #b3261e; }
+.reserva__campo--chico { grid-column: 1 / -1; max-width: 50%; }
+.reserva__aviso { margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: #fdecea; color: #8c1d18; font-size: 14px; font-weight: 600; }
+.reserva__enviar { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 18px; padding: 15px; border: 0; border-radius: 999px; background: #25a35a; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+.reserva__enviar:hover { background: #1e8a4c; }
+.reserva__enviar[disabled] { opacity: 0.6; cursor: wait; }
+.reserva__enviar svg { width: 20px; height: 20px; }
+.reserva__enviar[hidden] { display: none; }
+.reserva__nota { margin: 10px 0 0; font-size: 12.5px; text-align: center; color: #8a7e81; }
+.reserva__listo { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.reserva__listo[hidden], .reserva__form[hidden] { display: none; }
+.reserva__listo .reserva__titulo { margin: 0; }
+.reserva__listo p { margin: 0; line-height: 1.6; color: #4d4245; }
+.reserva__ok { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #e3f4ea; color: #1e8a4c; font-size: 28px; font-weight: 800; }
+.reserva__otra { padding: 10px 20px; border: 0; background: none; color: #6f6467; font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+@media (max-width: 520px) {
+  .reserva { align-items: end; padding: 0; }
+  .reserva__caja { width: 100%; max-height: 92vh; padding: 26px 18px 20px; border-radius: 22px 22px 0 0; }
+  .reserva__campos { grid-template-columns: 1fr; }
+  .reserva__campo--chico { max-width: none; }
+}
+
+/* ── Próximas catas en el inicio ── */
+.catas-home { margin-top: 64px; padding: clamp(40px, 5vw, 64px) 0; background: #efe5d8; }
+.catas-home .catas-pag__pre { color: #8a6a2a; }
+.catas-agenda { display: flex; align-items: center; gap: 18px; margin: 0 0 28px; padding: 16px 30px; border: 1px solid #e0d2c0; border-radius: 999px; background: #f8f2ea; overflow-x: auto; scrollbar-width: none; }
+.catas-agenda::-webkit-scrollbar { display: none; }
+.catas-agenda a { flex: none; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5e0c25; white-space: nowrap; }
+.catas-agenda a:hover { color: #b8862b; }
+.catas-agenda__linea { flex: 1; min-width: 30px; height: 1px; background: #d9c8b4; }
+.cata-card--enlace { position: relative; cursor: pointer; }
+.cata-card__link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.cata-card--enlace .cata-card__reservar { position: relative; z-index: 2; display: inline-flex; }
+.cata-card__reservar--off { background: #eee6e0; border-color: transparent; color: #8a7e81; cursor: default; }
+.catas-home .jw-center { margin-top: 28px; }
+
+@media (max-width: 900px) {
+  /* En tablet y celular: carrusel que se desliza con el dedo */
+  .catas-home__pista { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; overscroll-behavior-x: contain; }
+  .catas-home__pista::-webkit-scrollbar { display: none; }
+  .catas-home__pista > .cata-card { scroll-snap-align: start; }
+  .catas-agenda { padding: 12px 18px; border-radius: 16px; }
+}
+@media (max-width: 640px) {
+  .catas-home { margin-top: 44px; }
+  .catas-home__pista { grid-auto-columns: 86%; }
+}
+.catas-home > .jw-wrap { padding-left: clamp(16px, 3.5vw, 64px); padding-right: clamp(16px, 3.5vw, 64px); }
+
+/* Pie de la tarjeta de cata en el celular: precio arriba y botón a todo el ancho (no se sale) */
+.cata-card__pie small { white-space: nowrap; }
+@media (max-width: 640px) {
+  .cata-card__pie { flex-wrap: wrap; }
+  .cata-card__pie > div { flex: 1 1 auto; }
+  .cata-card__reservar { flex: 1 1 100%; justify-content: center; text-align: center; white-space: normal; }
+}

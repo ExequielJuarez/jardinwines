@@ -1,0 +1,57 @@
+/* Club Wines (/club): encabezado, beneficios y formulario de suscripción */
+
+/* Encabezado */
+.club-hero { position: relative; overflow: hidden; padding: clamp(48px, 8vw, 96px) 0; text-align: center; color: #fff; background: radial-gradient(ellipse at 50% 0%, rgba(227, 176, 75, 0.18), transparent 60%), linear-gradient(135deg, #3a0a1b 0%, #6b0f2a 55%, #4a0a1d 100%); }
+.club-hero::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(227, 176, 75, 0.35); pointer-events: none; }
+.club-hero__txt { position: relative; display: grid; justify-items: center; gap: 12px; }
+.club-hero__script { margin: 0; font-family: var(--ff-script); font-size: clamp(30px, 4vw, 44px); line-height: 1; color: var(--oro, #e3b04b); }
+.club-hero__titulo { margin: 0; font-family: var(--ff-titulo); font-size: clamp(42px, 7vw, 84px); font-weight: 700; line-height: 1; color: #fff; }
+.club-hero__bajada { max-width: 600px; margin: 6px 0 0; font-size: 16px; line-height: 1.7; color: #f1dfe4; }
+.club-hero__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 14px 30px; border-radius: 999px; background: var(--oro, #e3b04b); color: #2b161c; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; transition: transform 0.2s, background 0.2s; }
+.club-hero__cta:hover { transform: translateY(-2px); background: #f0c46a; }
+.club-hero__cta .ico { width: 18px; height: 18px; }
+
+/* Secciones */
+.club { display: grid; gap: 48px; padding-top: 48px; padding-bottom: 64px; }
+.club-sec__titulo { margin-bottom: 8px; font-size: clamp(26px, 3vw, 36px); text-align: center; }
+
+/* Beneficios */
+.club-beneficios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 22px 0 0; padding: 0; list-style: none; }
+.club-beneficio { display: flex; gap: 14px; align-items: flex-start; padding: 22px; background: #fff; border-radius: 16px; box-shadow: 0 1px 3px rgba(27, 21, 23, 0.06); }
+.club-beneficio i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #f6e7ea; color: var(--pink, #7d1233); font-size: 22px; }
+.club-beneficio h3 { margin: 0 0 4px; font-family: var(--ff-titulo); font-size: 19px; font-weight: 700; color: var(--navy, #4a0a1d); }
+.club-beneficio p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--mute, #7d6a6f); }
+
+/* Formulario */
+.club-form { width: 100%; max-width: 720px; margin: 0 auto; padding: clamp(22px, 4vw, 40px); background: #fff; border-radius: 20px; box-shadow: 0 1px 3px rgba(27, 21, 23, 0.06); text-align: center; }
+.club-form .apagado { margin: 0 0 22px; }
+.club-form__campos { display: grid; gap: 22px; text-align: left; }
+.club-form__btn { justify-self: center; min-width: 240px; border-radius: 999px; }
+
+/* Confirmación */
+.club-listo { display: grid; justify-items: center; gap: 12px; padding: 10px 0; }
+.club-listo__icono { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #f6e7ea; color: var(--pink, #7d1233); font-size: 30px; }
+.club-listo p { max-width: 460px; margin: 0; line-height: 1.6; }
+.club-listo__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+
+@media (max-width: 1000px) { .club-beneficios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .club-beneficios { grid-template-columns: 1fr; }
+  .club-beneficio { padding: 18px; }
+  .club-form__btn { width: 100%; min-width: 0; }
+  .club { gap: 36px; padding-top: 36px; }
+}
+
+/* "¿Qué incluye el Club Wines?" dentro del banner */
+.club-incluye { display: grid; justify-items: center; gap: 12px; width: 100%; max-width: 1000px; margin-top: 18px; }
+.club-incluye__titulo { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #f3d9a0; }
+.club-incluye__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.club-incluye__lista li { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border: 1px solid rgba(227, 176, 75, 0.35); border-radius: 999px; background: rgba(27, 8, 14, 0.45); color: #fff; font-size: 14.5px; font-weight: 600; text-align: center; backdrop-filter: blur(4px); }
+.club-incluye__lista li span { color: #e3b04b; font-size: 14px; }
+.club-hero__cta { margin-top: 22px; }
+@media (max-width: 900px) { .club-incluye__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .club-incluye__lista { grid-template-columns: 1fr; }
+  .club-incluye__lista li { font-size: 14px; padding: 11px 14px; }
+  .club-hero { padding-left: 4px; padding-right: 4px; }
+}

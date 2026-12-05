@@ -17,6 +17,12 @@ const POR_DEFECTO = {
   destacados: ["Precio por caja desde 6 botellas surtidas", "Envíos a domicilio en San Miguel de Tucumán", "Retiro en Junín 12, San Miguel de Tucumán"],
 };
 
+// Precio con el descuento aplicado (redondeado a pesos)
+function conDescuento(precio, descuento) {
+  const d = Math.min(90, Math.max(0, Number(descuento) || 0));
+  return d ? Math.round(Number(precio) * (1 - d / 100)) : Number(precio);
+}
+
 // Talles que se ofrecen en el panel (el orden es el de la ficha)
 const TALLES = ["XS", "S", "M", "L", "XL", "XXL", "38", "40", "42", "44", "46"];
 const listaDeTalles = (v) => {
@@ -60,9 +66,12 @@ function plano(p) {
     color: x.color?.valor || "",
     colorInfo: x.color || null,
     colores,
-    precio: x.precio,
-    // Precio por caja (desde 6 botellas). Si no se cargó, es el mismo precio
-    precioMayor: x.precioMayor && Number(x.precioMayor) > 0 ? Number(x.precioMayor) : Number(x.precio),
+    precio: x.precio, // precio de lista (sin descuento)
+    // Descuento en % y precio final por unidad (el que se cobra)
+    descuento: Number(x.descuento) || 0,
+    precioFinal: conDescuento(x.precio, x.descuento),
+    // Precio por caja (desde 6 botellas), también con el descuento. Si no se cargó, es el precio por unidad
+    precioMayor: conDescuento(x.precioMayor && Number(x.precioMayor) > 0 ? Math.min(Number(x.precioMayor), Number(x.precio)) : Number(x.precio), x.descuento),
     costo: x.costo,
     stock: x.stock,
     etiqueta: x.etiqueta,
@@ -72,7 +81,7 @@ function plano(p) {
     imagen: (x.imagenes || []).sort((a, b) => a.orden - b.orden || a.id - b.id)[0]?.ruta || null,
     cuotas: POR_DEFECTO.cuotas,
     // Lo que está guardado tal cual (el formulario del panel no muestra los textos de relleno)
-    crudo: { resumen: x.resumen || "", descripcion: x.descripcion || "", destacados: x.destacados || "" },
+    crudo: { resumen: x.resumen || "", descripcion: x.descripcion || "", destacados: x.destacados || "", precioMayor: x.precioMayor ? Number(x.precioMayor) : "" },
     resumen: x.resumen || POR_DEFECTO.resumen,
     descripcion: parrafos(x.descripcion) || POR_DEFECTO.descripcion,
     destacados: lineas(x.destacados) || POR_DEFECTO.destacados,
@@ -221,12 +230,13 @@ async function total() {
 // datos.categoria es el nombre y datos.colores los valores ("negro"), como en el formulario
 // datos.colores: lista de valores ("negro", "rojo"); el primero es el principal
 async function datosParaGuardar(datos) {
+  // El formulario ya no tiene colores: si no vienen, va el primero ("Único")
   const valores = listaDeColores(datos.colores);
   const [categoria, filasColor] = await Promise.all([
     db.Categoria.findOne({ where: { nombre: datos.categoria } }),
-    db.Color.findAll({ where: { valor: valores } }),
+    valores.length ? db.Color.findAll({ where: { valor: valores } }) : db.Color.findAll({ order: [["orden", "ASC"]], limit: 1 }),
   ]);
-  const colorIds = valores.map((v) => filasColor.find((c) => c.valor === v)?.id).filter(Boolean);
+  const colorIds = (valores.length ? valores.map((v) => filasColor.find((c) => c.valor === v)?.id) : filasColor.map((c) => c.id)).filter(Boolean);
   // Subcategoría opcional: solo vale si es de la categoría elegida
   const subcategoria = datos.subcategoria
     ? await db.Subcategoria.findOne({ where: { id: Number(datos.subcategoria) || 0, categoriaId: categoria.id } })
@@ -239,9 +249,10 @@ async function datosParaGuardar(datos) {
     colorId: colorIds[0],
     precio: Number(datos.precio),
     precioMayor: Number(datos.precioMayor) > 0 ? Math.min(Number(datos.precioMayor), Number(datos.precio)) : null,
+    descuento: Math.min(90, Math.max(0, parseInt(datos.descuento, 10) || 0)),
     costo: Number(datos.costo),
     stock: Math.max(0, parseInt(datos.stock, 10) || 0),
-    talles: listaDeTalles(datos.talles).join(",") || null,
+    talles: null, // los vinos no tienen talles
     etiqueta: String(datos.etiqueta || "").trim() || null,
     resumen: String(datos.resumen || "").trim().slice(0, 255) || null,
     descripcion: String(datos.descripcion || "").replace(/\r\n?/g, "\n").trim().slice(0, 4000) || null,

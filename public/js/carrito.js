@@ -33,7 +33,7 @@
       fila.querySelector("input").value = i.cantidad;
       fila.querySelector("[data-subtotal]").textContent = peso(i.subtotal);
       const u = fila.querySelector("[data-unitario]");
-      if (u) u.innerHTML = (r.mayorista && i.precioUnitario < i.precioMinorista ? `<s>${peso(i.precioMinorista)}</s> ` : "") + `${peso(i.precioUnitario)} c/u` + (r.mayorista ? " · por caja" : "");
+      if (u) u.innerHTML = (i.precioUnitario < i.precioMinorista ? `<s>${peso(i.precioMinorista)}</s> ` : "") + `${peso(i.precioUnitario)} c/u` + (r.mayorista ? " · por caja" : "");
     });
     // Filas que ya no están
     const claves = new Set(r.items.map((i) => i.clave));

@@ -1,5 +1,5 @@
 // Solo deja pasar a administradores (admin o superadmin).
-// Si no inició sesión lo manda al login (y después vuelve acá).
+// Sin sesión responde "página no encontrada" (el login del panel no se publica).
 // El rol se vuelve a leer de la base en cada pedido: si a alguien le sacan el permiso
 // o le borran la cuenta, deja de entrar al panel en el acto (no espera a que venza la sesión).
 const { esAdmin } = require("../helpers/roles");
@@ -13,7 +13,7 @@ module.exports = async (req, res, next) => {
   const usuario = req.session.usuarioLogueado;
   if (!usuario) {
     if (pideJson(req)) return res.status(401).json({ ok: false, mensaje: "Tu sesión venció. Volvé a iniciar sesión." });
-    return res.redirect(`/login?volver=${encodeURIComponent(req.originalUrl)}`);
+    return require("../helpers/noEncontrado")(req, res);
   }
 
   const actual = await db.Usuario.findByPk(usuario.id, { attributes: ["id", "rol"], raw: true });

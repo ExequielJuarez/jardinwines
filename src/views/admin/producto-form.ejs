@@ -42,6 +42,14 @@
     </section>
 
     <section class="panel">
+      <header class="panel__cab"><h2>Ingreso</h2><span class="apagado">Opcional</span></header>
+      <label class="tilde pf__limitada">
+        <input type="checkbox" name="ingreso" value="1" <%= [true, 'true', '1', 'on'].includes(v('ingreso')) ? 'checked' : '' %>>
+        <span>Es un <strong>ingreso</strong> (llegó hace poco). Sale en la sección <strong>Ingresos</strong> del inicio, abajo de Vinos tintos. La sección aparece sola cuando hay al menos un ingreso con stock y foto; destildalo cuando ya no sea novedad.</span>
+      </label>
+    </section>
+
+    <section class="panel">
       <header class="panel__cab"><h2>Descuento</h2><span class="apagado">Opcional</span></header>
       <div class="pf__descuento">
         <div class="campo <%= e.descuento ? 'campo--error' : '' %>">

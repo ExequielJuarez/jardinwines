@@ -4,6 +4,7 @@ const usuarios = require("../services/usuarioService");
 const correo = require("../services/correoService");
 const codigos = require("../services/codigoService");
 const { destinoSeguro, iniciarSesion } = require("../helpers/sesion");
+const { esAdmin } = require("../helpers/roles");
 
 const MAX_INTENTOS = 5;
 const BLOQUEO_MS = 60 * 1000;
@@ -103,7 +104,9 @@ module.exports = {
       return renderLogin(res, { req, datos, errores: resultado.mapped(), status: 422 });
     }
 
-    const usuario = await usuarios.verificar(req.body.email, req.body.password);
+    const encontrado = await usuarios.verificar(req.body.email, req.body.password);
+    // Solo entran administradores: a cualquier otra cuenta se le responde igual que a una clave mal puesta
+    const usuario = encontrado && esAdmin(encontrado) ? encontrado : null;
 
     if (!usuario) {
       intentos.cantidad += 1;
@@ -118,7 +121,8 @@ module.exports = {
       });
     }
 
-    iniciarSesion(req, res, usuario, { recordar: datos.recordar, volver: req.body.volver });
+    const volver = destinoSeguro(req.body.volver);
+    iniciarSesion(req, res, usuario, { recordar: datos.recordar, volver: volver === "/" ? "/admin" : volver });
   },
 
   logout(req, res) {
@@ -199,12 +203,12 @@ module.exports = {
   },
 
   verVerificar(req, res) {
-    if (!req.session.codigo) return res.redirect("/login");
+    if (!req.session.codigo) return res.redirect("/");
     renderVerificar(res, { req });
   },
 
   async confirmarCodigo(req, res) {
-    if (!req.session.codigo) return res.redirect("/login");
+    if (!req.session.codigo) return res.redirect("/");
     const motivoAntes = req.session.codigo.motivo;
     const resultado = codigos.verificar(req.session, req.body.codigo);
 
@@ -221,7 +225,7 @@ module.exports = {
       // Pudo haberse creado la cuenta mientras tanto (por ejemplo con Google)
       if (await usuarios.buscarPorEmail(email)) {
         req.session.flash = "Ya existe una cuenta con ese email: entrá con tu contraseña o con un código.";
-        return res.redirect("/login");
+        return res.redirect("/");
       }
       const usuario = await usuarios.crear(datos);
       return iniciarSesion(req, res, usuario, {
@@ -233,7 +237,7 @@ module.exports = {
     const usuario = await usuarios.buscarPorEmail(email);
     if (!usuario) {
       req.session.flash = "No encontramos esa cuenta.";
-      return res.redirect("/login");
+      return res.redirect("/");
     }
     if (motivo === "recuperar") {
       // Puede elegir una contraseña nueva sin escribir la anterior (por 30 minutos)
@@ -247,7 +251,7 @@ module.exports = {
   },
 
   async reenviarCodigo(req, res) {
-    if (!req.session.codigo) return res.redirect("/login");
+    if (!req.session.codigo) return res.redirect("/");
     const envio = await codigos.reenviar(req.session);
     if (!envio.ok) return renderVerificar(res, { req, errorGeneral: envio.mensaje, status: 429 });
     req.session.flash = "Te mandamos un código nuevo.";
@@ -260,7 +264,7 @@ module.exports = {
     if (!googleConfigurado()) {
       if (enProduccion()) {
         req.session.flash = "El inicio de sesión con Google todavía no está disponible. Entrá con tu email.";
-        return res.redirect("/login");
+        return res.redirect("/");
       }
       return res.redirect(`/auth/google/demo?volver=${encodeURIComponent(volver)}`);
     }
@@ -287,7 +291,7 @@ module.exports = {
 
     if (!esperado || req.query.state !== esperado.state || !req.query.code) {
       req.session.flash = "No pudimos iniciar sesión con Google. Probá de nuevo.";
-      return res.redirect("/login");
+      return res.redirect("/");
     }
 
     try {
@@ -323,7 +327,7 @@ module.exports = {
     } catch (error) {
       console.error("Error en el login con Google:", error.message);
       req.session.flash = "No pudimos iniciar sesión con Google. Probá de nuevo.";
-      res.redirect("/login");
+      res.redirect("/");
     }
   },
 

@@ -2,6 +2,9 @@
 // email y con Google.
 const favoritoService = require("../services/favoritoService");
 
+// Única entrada al panel (no se publica en ningún enlace de la tienda)
+const RUTA_LOGIN = "/sesion/admin";
+
 const RECORDAR_MS = 30 * 24 * 60 * 60 * 1000;
 
 // Solo permitimos volver a rutas internas (evita redirecciones a otros sitios)
@@ -17,7 +20,7 @@ function iniciarSesion(req, res, usuario, { recordar = false, volver = "/", mens
   req.session.regenerate(async (err) => {
     if (err) {
       req.session.flash = "No pudimos iniciar sesión, probá de nuevo.";
-      return res.redirect("/login");
+      return res.redirect(RUTA_LOGIN);
     }
     Object.assign(req.session, { carrito, checkout, favoritos, usuarioLogueado: usuario, ...extra });
     try {
@@ -31,4 +34,4 @@ function iniciarSesion(req, res, usuario, { recordar = false, volver = "/", mens
   });
 }
 
-module.exports = { destinoSeguro, iniciarSesion };
+module.exports = { RUTA_LOGIN, destinoSeguro, iniciarSesion };

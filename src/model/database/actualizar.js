@@ -28,6 +28,8 @@ const COLUMNAS = {
     descuento: { type: DataTypes.TINYINT.UNSIGNED, allowNull: false, defaultValue: 0 },
     // Partidas limitadas: vinos de producción chica (página /partidas-limitadas)
     limitada: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+    // Ingreso: lo marca el admin y sale en la sección "Ingresos" del inicio
+    ingreso: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
   },
   pedido_items: {
     talle: { type: DataTypes.STRING(10) },

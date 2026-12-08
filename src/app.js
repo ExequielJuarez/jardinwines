@@ -115,15 +115,7 @@ app.use("/admin", adminRouter);
 app.use("/", indexRouter);
 
 // Página que no existe
-app.use((req, res) => {
-  if (req.accepts(["html", "json"]) === "json") return res.status(404).json({ ok: false, mensaje: "No encontrado" });
-  res.status(404).render("error-cuenta", {
-    titulo: "Página no encontrada",
-    estilo: "error-cuenta",
-    mensaje: "La página que buscás no existe o cambió de lugar.",
-    general: true,
-  });
-});
+app.use(require("./helpers/noEncontrado"));
 
 // Error inesperado (por ejemplo, se cayó la base de datos)
 app.use((err, req, res, next) => {

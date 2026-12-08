@@ -1,6 +1,6 @@
 // Solo para usuarios que iniciaron sesión (Mi cuenta).
-// Si no inició sesión lo manda al login y después vuelve acá.
+// Sin sesión: "página no encontrada" (los clientes no tienen cuenta).
 module.exports = (req, res, next) => {
-  if (!req.session.usuarioLogueado) return res.redirect(`/login?volver=${encodeURIComponent(req.originalUrl)}`);
+  if (!req.session.usuarioLogueado) return require("../helpers/noEncontrado")(req, res);
   next();
 };

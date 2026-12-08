@@ -14,6 +14,8 @@ module.exports = (sequelize, DataTypes) => {
       descuento: { type: DataTypes.TINYINT.UNSIGNED, allowNull: false, defaultValue: 0 },
       // Partida limitada: vino de producción chica (sale en /partidas-limitadas)
       limitada: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+      // Ingreso: lo marca el admin; sale en la sección "Ingresos" del inicio
+      ingreso: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
       costo: { type: DataTypes.DECIMAL(12, 2), allowNull: false, defaultValue: 0, validate: { min: 0 } },
       stock: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 },
       talles: DataTypes.STRING(80), // "S,M,L,XL" (vacío: prenda sin talle, ej. una gorra)

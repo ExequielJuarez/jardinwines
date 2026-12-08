@@ -40,11 +40,11 @@ router.get("/", async (req, res) => {
   const conDescuento = conStock.filter((p) => p.descuento > 0 && !esBox(p)).sort((a, b) => b.descuento - a.descuento);
   const promos = [...conDescuento, ...conFoto.filter((p) => p.etiqueta && !p.descuento && !esBox(p))].slice(0, 12);
   const boxes = conStock.filter(esBox).slice(0, 4);
-  // Ingresos: los últimos productos cargados (con stock y foto), sin boxes
-  const ingresos = conFoto
-    .filter((p) => !esBox(p))
-    .sort((a, b) => new Date(b.creadoEn || 0) - new Date(a.creadoEn || 0) || b.id - a.id)
-    .slice(0, 12);
+  // Vinos tintos (con stock y foto): los más nuevos primero
+  const masNuevo = (a, b) => new Date(b.creadoEn || 0) - new Date(a.creadoEn || 0) || b.id - a.id;
+  const tintos = conFoto.filter((p) => p.categoriaSlug === "vinos-tintos").sort(masNuevo).slice(0, 12);
+  // Ingresos: solo los que el admin marcó como "Ingreso" (si no hay ninguno, la sección no sale)
+  const ingresos = conFoto.filter((p) => p.ingreso).sort(masNuevo).slice(0, 12);
   // Catas: las 3 creadas más recientemente (de las que todavía no pasaron), ordenadas por fecha
   const catas = (await cataService.listar({ soloProximas: true }))
     .sort((a, b) => b.id - a.id)
@@ -56,6 +56,7 @@ router.get("/", async (req, res) => {
     club: require("../data/club"),
     navActivo: "inicio",
     promos,
+    tintos,
     ingresos,
     boxes,
     catas,
@@ -307,24 +308,15 @@ router.post("/club", frenoFormularios, clubController.suscribir);
 router.get("/arrepentimiento", legal.verArrepentimiento);
 router.post("/arrepentimiento", frenoFormularios, legal.enviarArrepentimiento);
 
-// ── USUARIOS ───────────────────────────────────────────────
-router.get("/login", soloInvitados, usuarioController.verLogin);
-router.post("/login", frenoLogin, soloInvitados, loginValidator, usuarioController.login);
+// ── ACCESO AL PANEL ────────────────────────────────────────
+// Los clientes no tienen cuenta: compran como invitados. El único login es el del panel,
+// en una dirección que no aparece en ningún lado. Solo responde a la ruta exacta, en minúsculas:
+// "/Sesion/Admin", "/sesion/admin/" o "/secion/admin" dan "página no encontrada" (no se corrige solo).
+// Registro, login con código por email y con Google quedan desactivados.
+const { RUTA_LOGIN } = require("../helpers/sesion");
+const rutaExacta = (req, res, next) => (req.originalUrl.split("?")[0] === RUTA_LOGIN ? next() : next("route"));
+router.get(RUTA_LOGIN, rutaExacta, soloInvitados, usuarioController.verLogin);
+router.post(RUTA_LOGIN, rutaExacta, frenoLogin, soloInvitados, loginValidator, usuarioController.login);
 router.post("/logout", usuarioController.logout);
-router.get("/registro", soloInvitados, usuarioController.verRegistro);
-router.post("/registro", frenoFormularios, soloInvitados, registroValidator, usuarioController.registrar);
-
-// Código por email: entrar sin contraseña, recuperar la cuenta y confirmar el registro
-router.get("/login/codigo", soloInvitados, usuarioController.verPedirCodigo);
-router.post("/login/codigo", frenoCodigos, soloInvitados, usuarioController.pedirCodigo);
-router.get("/verificar", soloInvitados, usuarioController.verVerificar);
-router.post("/verificar", frenoCodigos, soloInvitados, usuarioController.confirmarCodigo);
-router.post("/verificar/reenviar", frenoCodigos, soloInvitados, usuarioController.reenviarCodigo);
-
-// Google (real si está configurado en .env, demo si no)
-router.get("/auth/google", soloInvitados, usuarioController.googleInicio);
-router.get("/auth/google/callback", usuarioController.googleCallback);
-router.get("/auth/google/demo", soloInvitados, usuarioController.googleDemo);
-router.post("/auth/google/demo", soloInvitados, usuarioController.googleDemoConfirmar);
 
 module.exports = router;

@@ -66,8 +66,7 @@
 
       <fieldset class="resumen__bloque">
         <legend>Cómo pagás</legend>
-        <label class="opcion"><input type="radio" name="medio" value="tarjeta" <%= r.medioPago === 'tarjeta' ? 'checked' : '' %>><span><strong>Tarjeta</strong><small>Hasta <%= r.cuotas %> cuotas · Mercado Pago</small></span></label>
-        <label class="opcion"><input type="radio" name="medio" value="transferencia" <%= r.medioPago === 'transferencia' ? 'checked' : '' %>><span><strong>Transferencia</strong><small>10% de descuento</small></span></label>
+        <label class="opcion"><input type="radio" name="medio" value="transferencia" checked><span><strong>Transferencia bancaria</strong><small>Al finalizar te mostramos los datos de la cuenta</small></span></label>
       </fieldset>
 
       <div class="resumen__bloque">
@@ -86,11 +85,9 @@
         <div id="filaMinorista" <%= r.ahorroMayorista ? '' : 'hidden' %>><dt>Precio por unidad</dt><dd><s data-r="subtotalMinorista"><%= precio(r.subtotalMinorista) %></s></dd></div>
         <div><dt>Subtotal<%= r.mayorista ? ' por caja' : '' %></dt><dd data-r="subtotal"><%= precio(r.subtotal) %></dd></div>
         <div id="filaCupon" <%= r.descuentoCupon ? '' : 'hidden' %>><dt>Cupón</dt><dd class="resaltado">−<span data-r="descuentoCupon"><%= precio(r.descuentoCupon) %></span></dd></div>
-        <div id="filaPago" <%= r.descuentoPago ? '' : 'hidden' %>><dt>Transferencia (10%)</dt><dd class="resaltado">−<span data-r="descuentoPago"><%= precio(r.descuentoPago) %></span></dd></div>
         <div><dt>Envío</dt><dd data-r="envio"><%= r.envio === null ? 'A calcular' : (r.envio === 0 ? 'Gratis' : precio(r.envio)) %></dd></div>
         <div class="totales__total"><dt>Total</dt><dd class="precio precio--grande" data-r="total"><%= precio(r.total) %></dd></div>
       </dl>
-      <p class="resumen__cuotas" id="textoCuotas">Hasta <%= r.cuotas %> cuotas de <%= precio(r.total / r.cuotas) %> con tarjeta</p>
 
       <a href="/checkout/datos" class="btn btn--volt btn--bloque" id="irCheckout">Finalizar compra</a>
       <a href="<%= urlProductos %>" class="resumen__seguir">← Seguir comprando</a>

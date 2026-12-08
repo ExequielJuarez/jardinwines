@@ -31,6 +31,34 @@
   <%# En el celular el buscador del header se muda acá, arriba de los productos (lo hace /js/jardinwines.js) %>
   <div class="jw-buscador-inicio" id="buscadorInicio"></div>
 
+  <%# ─────── Vinos tintos (carrusel como Promos) ─────── %>
+  <% if (locals.tintos && tintos.length) { %>
+  <section class="jw-sec" id="tintos">
+    <div class="jw-head"><h2 class="titulo-jw">Vinos tintos</h2><a class="jw-head__link" href="/categoria/vinos-tintos">Ver todos los tintos</a></div>
+    <div class="jw-carrusel-prod" data-carrusel-prod>
+      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--ant" data-prod-ant aria-label="Ver tintos anteriores" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="jw-carrusel-prod__pista" data-prod-pista>
+        <% tintos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
+      </div>
+      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--sig" data-prod-sig aria-label="Ver más tintos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <% } %>
+
+  <%# ─────── Ingresos: los productos que el admin marca como "Ingreso" (si no hay, no sale) ─────── %>
+  <% if (locals.ingresos && ingresos.length) { %>
+  <section class="jw-sec" id="ingresos">
+    <div class="jw-head"><h2 class="titulo-jw">Ingresos</h2><a class="jw-head__link" href="/productos">Ver todos los productos</a></div>
+    <div class="jw-carrusel-prod" data-carrusel-prod>
+      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--ant" data-prod-ant aria-label="Ver ingresos anteriores" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="jw-carrusel-prod__pista" data-prod-pista>
+        <% ingresos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
+      </div>
+      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--sig" data-prod-sig aria-label="Ver más ingresos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <% } %>
+
   <%# ─────── Regalos empresariales (boxes del PDF "Regalos Empresariales 2026") ─────── %>
   <% if (boxes.length) { %>
   <section class="jw-sec regalos-sec" id="boxes" aria-labelledby="regalos-titulo">
@@ -74,34 +102,6 @@
         <% promos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
       </div>
       <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--sig" data-prod-sig aria-label="Ver más promos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-  </section>
-  <% } %>
-
-  <%# ─────── Vinos tintos (carrusel como Promos) ─────── %>
-  <% if (locals.tintos && tintos.length) { %>
-  <section class="jw-sec" id="tintos">
-    <div class="jw-head"><h2 class="titulo-jw">Vinos tintos</h2><a class="jw-head__link" href="/categoria/vinos-tintos">Ver todos los tintos</a></div>
-    <div class="jw-carrusel-prod" data-carrusel-prod>
-      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--ant" data-prod-ant aria-label="Ver tintos anteriores" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <div class="jw-carrusel-prod__pista" data-prod-pista>
-        <% tintos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
-      </div>
-      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--sig" data-prod-sig aria-label="Ver más tintos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-  </section>
-  <% } %>
-
-  <%# ─────── Ingresos: los productos que el admin marca como "Ingreso" (si no hay, no sale) ─────── %>
-  <% if (locals.ingresos && ingresos.length) { %>
-  <section class="jw-sec" id="ingresos">
-    <div class="jw-head"><h2 class="titulo-jw">Ingresos</h2><a class="jw-head__link" href="/productos">Ver todos los productos</a></div>
-    <div class="jw-carrusel-prod" data-carrusel-prod>
-      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--ant" data-prod-ant aria-label="Ver ingresos anteriores" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <div class="jw-carrusel-prod__pista" data-prod-pista>
-        <% ingresos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
-      </div>
-      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--sig" data-prod-sig aria-label="Ver más ingresos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </section>
   <% } %>

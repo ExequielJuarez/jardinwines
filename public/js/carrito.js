@@ -11,12 +11,9 @@
     fijar('[data-r="cantidad"]', r.cantidad);
     fijar('[data-r="subtotal"]', peso(r.subtotal));
     fijar('[data-r="descuentoCupon"]', peso(r.descuentoCupon));
-    fijar('[data-r="descuentoPago"]', peso(r.descuentoPago));
     fijar('[data-r="envio"]', r.envio === null ? "A calcular" : r.envio === 0 ? "Gratis" : peso(r.envio));
     fijar('[data-r="total"]', peso(r.total));
     $("#filaCupon").hidden = !r.descuentoCupon;
-    $("#filaPago").hidden = !r.descuentoPago;
-    $("#textoCuotas").textContent = `Hasta ${r.cuotas} cuotas de ${peso(r.total / r.cuotas)} con tarjeta`;
     // Precio por caja desde 6 botellas
     $("#envioProgreso").style.width = Math.min(100, (r.cantidad / r.mayoristaDesde) * 100) + "%";
     $("#envioBarra").classList.toggle("envio-barra--ok", r.mayorista);

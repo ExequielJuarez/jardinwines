@@ -41,6 +41,10 @@ if [ -d "$CARPETA/.git" ] && [ -f "$CARPETA/.env" ]; then
   cd "$CARPETA"
   git pull --ff-only
   npm ci --omit=dev --no-audit --no-fund
+  # Fotos de hasta 25 MB: Nginx tiene que dejar pasar formularios grandes
+  if grep -q "client_max_body_size 20M" "$SITIO" 2>/dev/null; then
+    sed -i "s/client_max_body_size 20M;/client_max_body_size 100M;/" "$SITIO" && nginx -t && systemctl reload nginx
+  fi
   pm2 restart "$APP" --update-env
   pm2 save
   ok "Actualizada"
@@ -170,7 +174,7 @@ server {
     listen 80 default_server;
     listen [::]:80 default_server;
     server_name ${DOMINIO:-_};
-    client_max_body_size 20M;
+    client_max_body_size 100M;
 
     location /admin/notificaciones/stream {
         proxy_pass http://127.0.0.1:$PUERTO;

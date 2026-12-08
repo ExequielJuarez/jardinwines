@@ -39,7 +39,9 @@
         <% serie.forEach((d, i) => { const f = new Date(d.fecha); %>
           <div class="barra" tabindex="0">
             <div class="barra__pila"><span class="barra__ing" style="height: <%= (d.ingresos / tope) * 100 %>%"></span></div>
-            <small><%= serie.length > 14 ? (i % 2 ? '' : f.getDate()) : formatoFecha(d.fecha) %></small>
+            <%# En el celular solo se ven ~6 fechas (día/mes) para que no se pisen %>
+            <% const pasoMovil = Math.max(1, Math.ceil(serie.length / 6)); const enMovil = i % pasoMovil === 0; %>
+            <small class="<%= enMovil ? 'barra__eti--movil' : '' %>" data-corta="<%= f.getDate() + '/' + (f.getMonth() + 1) %>"><%= serie.length > 14 ? (i % 2 ? '' : f.getDate()) : formatoFecha(d.fecha) %></small>
             <span class="barra__tip"><strong><%= formatoFecha(d.fecha) %></strong><%= precio(d.ingresos) %> · <%= d.pedidos %> <%= d.pedidos === 1 ? 'pedido' : 'pedidos' %></span>
           </div>
         <% }) %>

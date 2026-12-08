@@ -24,7 +24,7 @@ async function renderFormulario(res, req, { producto = null, datos, errores = {}
   const [categorias, colores, categoriasCompletas] = await Promise.all([
     productoService.categorias(),
     productoService.colores(),
-    categoriaService.listarCompletas(),
+    categoriaService.listarCompletas().then((l) => l.filter((c) => c.slug !== "catas")),
   ]);
   res.status(status).render(
     "admin/producto-form",
@@ -95,7 +95,8 @@ module.exports = {
   async productos(req, res) {
     const { q = "", categoria = "", stock = "", orden = "nombre" } = req.query;
     const [lista, categorias, stockResumen] = await Promise.all([
-      productoService.listar({ q, categoria, stock, orden }),
+      // Las catas no se listan acá: tienen su sección (Admin → Catas)
+      productoService.listar({ q, categoria, stock, orden }).then((l) => l.filter((p) => p.categoriaSlug !== "catas")),
       productoService.categorias(),
       productoService.resumenStock(),
     ]);

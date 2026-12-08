@@ -20,7 +20,8 @@ function responder(req, res, resultado, mensajeOk, ancla = "") {
 module.exports = {
   async ver(req, res) {
     const [lista, totalProductos, pedidosPendientes] = await Promise.all([
-      categorias.listarCompletas(),
+      // "Catas" no se muestra: las catas se manejan desde Admin → Catas
+      categorias.listarCompletas().then((l) => l.filter((c) => c.slug !== "catas")),
       productoService.total(),
       pedidoService.pendientes(),
     ]);

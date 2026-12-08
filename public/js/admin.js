@@ -119,3 +119,9 @@ document.addEventListener("submit", (e) => {
   const form = e.target.closest("form[data-confirmar]");
   if (form && !window.confirm(form.dataset.confirmar)) e.preventDefault();
 }, true);
+
+// Casillas de números (precio, stock, cupos…): la ruedita del mouse NO cambia el valor.
+// Sin esto, al bajar la página con el cursor sobre un precio de 25000 quedaba 24999.
+document.addEventListener("wheel", (e) => {
+  if (e.target.matches?.('input[type="number"]') && document.activeElement === e.target) e.target.blur();
+}, { passive: true });

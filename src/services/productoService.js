@@ -162,8 +162,9 @@ async function relacionados(id, cantidad = 4) {
   return filas.map(plano).slice(0, cantidad);
 }
 
+// Categorías que se pueden elegir para un producto. "Catas" no: las catas se cargan desde Admin → Catas
 async function categorias() {
-  const filas = await db.Categoria.findAll({ order: [["orden", "ASC"]] });
+  const filas = await db.Categoria.findAll({ where: { slug: { [Op.ne]: "catas" } }, order: [["orden", "ASC"]] });
   return filas.map((c) => c.nombre);
 }
 

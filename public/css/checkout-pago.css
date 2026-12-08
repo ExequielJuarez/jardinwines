@@ -16,3 +16,9 @@
 .transf__archivo small { color: #7a6a6e; }
 .transf__nota { margin: 12px 0 0; font-size: 13px; }
 @media (max-width: 560px) { .transf__datos > div { grid-template-columns: 80px minmax(0, 1fr) auto; } }
+
+/* Nombre largo del comprobante (ej. "503043979_1801065577774824…jpg"): se corta en varias
+   líneas y no ensancha la página. Los fieldset por defecto no se achican: min-width 0. */
+#formPago fieldset, .checkout__form, .checkout__grilla > * { min-width: 0; }
+.transf__archivo, .transf__archivo > * { min-width: 0; }
+.transf__elegir { overflow-wrap: anywhere; word-break: break-word; }

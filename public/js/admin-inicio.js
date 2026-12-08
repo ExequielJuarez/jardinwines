@@ -29,7 +29,7 @@
     archivo.addEventListener("change", () => {
       const f = archivo.files[0];
       if (!f) return;
-      if (f.size > 3 * 1024 * 1024) { archivo.value = ""; return toast("Cada foto puede pesar hasta 3 MB", "error"); }
+      if (f.size > 25 * 1024 * 1024) { archivo.value = ""; return toast("Cada foto puede pesar hasta 25 MB", "error"); }
       img.src = URL.createObjectURL(f);
       nueva.hidden = false; deshacer.hidden = false;
     });

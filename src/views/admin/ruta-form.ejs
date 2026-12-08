@@ -95,8 +95,8 @@
       <header class="panel__cab"><h2>Foto</h2></header>
       <img class="ruta-form__foto" id="fotoVista" src="<%= foto || '' %>" alt="" <%= foto ? '' : 'hidden' %>>
       <label class="subir">
-        <input type="file" name="imagenes" accept="image/jpeg,image/png,image/webp" id="fotoRuta">
-        <strong><%= foto ? 'Cambiar foto' : '+ Elegir foto' %></strong><small>JPG, PNG o WEBP de hasta 2 MB · horizontal queda mejor</small>
+        <input type="file" name="imagenes" accept="image/*" id="fotoRuta">
+        <strong><%= foto ? 'Cambiar foto' : '+ Elegir foto' %></strong><small>Cualquier foto (hasta 25 MB) · horizontal queda mejor</small>
       </label>
       <% if (foto) { %><label class="tilde"><input type="checkbox" name="quitarImagen" value="1"> <span>Quitar la foto</span></label><% } %>
       <%- err('imagen') %>

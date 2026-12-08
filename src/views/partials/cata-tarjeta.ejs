@@ -15,9 +15,9 @@
     <span class="cata-card__cupos"><%= c.agotada ? 'Agotada' : '✦ Cupos limitados' %></span>
   </div>
   <div class="cata-card__cuerpo">
-    <% if (c.sommelier) { %><p class="cata-card__sommelier">Sommelier <%= c.sommelier %></p><% } %>
     <h3 class="cata-card__titulo"><%= c.titulo %></h3>
     <% if (c.bodegas) { %><p class="cata-card__bodegas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h10l-.6 5.2A4.4 4.4 0 0112 12a4.4 4.4 0 01-4.4-3.8z"/><path d="M12 12v8M8 21h8"/></svg>Bodegas: <%= c.bodegas %></p><% } %>
+    <% if (c.sommelier) { %><p class="cata-card__sommelier">Sommelier: <%= c.sommelier %></p><% } %>
     <p class="cata-card__desc"><%= c.descripcion %></p>
   </div>
   <div class="cata-card__pie">

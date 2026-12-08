@@ -64,7 +64,7 @@ app.use(
 // Helpers disponibles en todas las vistas
 app.locals.formatoPrecio = (n) =>
   "$" + n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-app.locals.descuentoTransferencia = 0.1;
+app.locals.descuentoTransferencia = 0; // sin descuento por transferencia
 // Precio sin ",00": $12.825
 app.locals.precioCorto = (n) => "$" + Math.round(Number(n)).toLocaleString("es-AR");
 app.locals.iconoCategoria = require("./helpers/iconos");

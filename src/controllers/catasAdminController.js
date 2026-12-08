@@ -25,7 +25,7 @@ function leer(body) {
     sommelier: String(body.sommelier || "").trim().replace(/\s+/g, " "),
     bodegas: String(body.bodegas || "").trim().replace(/\s+/g, " "),
     descripcion: String(body.descripcion || "").replace(/\r\n?/g, "\n").trim(),
-    precio: Number(body.precio),
+    precio: Math.round(Number(String(body.precio || "").replace(/[$\s]/g, ""))),
     cupos: Number(body.cupos),
   };
   const e = {};

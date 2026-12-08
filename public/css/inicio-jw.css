@@ -178,3 +178,8 @@
   .local-sec::before { top: auto; bottom: -60px; right: -30%; width: 160%; height: 340px; }
   .local-sec::after { display: none; }
 }
+
+/* Celular: el banner de portada va pegado al encabezado (sin la franja clara de arriba) */
+@media (max-width: 768px) {
+  main > .jw-page:has(> .jw-portada-banner:first-child) { margin-top: 0; }
+}

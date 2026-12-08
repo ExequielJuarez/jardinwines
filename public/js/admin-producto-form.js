@@ -72,8 +72,8 @@
   }
   function agregar(archivos) {
     for (const f of archivos) {
-      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { toast("Solo JPG, PNG o WEBP", "error"); continue; }
-      if (f.size > 2 * 1024 * 1024) { toast(`${f.name} pesa más de 2 MB`, "error"); continue; }
+      if (!/^image\//.test(f.type)) { toast(`${f.name} no es una foto`, "error"); continue; }
+      if (f.size > 25 * 1024 * 1024) { toast(`${f.name} pesa más de 25 MB`, "error"); continue; }
       if ($$("[data-existente]:not(.quitada)", lista).length + dt.files.length >= MAX) { toast(`Máximo ${MAX} fotos`, "error"); break; }
       dt.items.add(f);
     }

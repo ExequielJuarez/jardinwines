@@ -7,7 +7,8 @@ const productoService = require("./productoService");
 
 const ENVIO_GRATIS_DESDE = 150000;
 const COSTO_ENVIO = 6500;
-const DESCUENTO_TRANSFERENCIA = 0.1;
+// Por ahora se paga solo por transferencia y al precio de lista (sin descuento)
+const DESCUENTO_TRANSFERENCIA = 0;
 const MAX_POR_ITEM = 20;
 const CUOTAS = 6;
 // Desde esta cantidad de unidades (iguales o surtidas) todo el pedido va a precio por caja
@@ -15,7 +16,7 @@ const MAYORISTA_DESDE = 6;
 
 function obtener(session) {
   if (!session.carrito) {
-    session.carrito = { items: [], cupon: null, medioPago: "tarjeta", entrega: "domicilio", codigoPostal: null };
+    session.carrito = { items: [], cupon: null, medioPago: "transferencia", entrega: "domicilio", codigoPostal: null };
   }
   return session.carrito;
 }
@@ -102,7 +103,7 @@ function quitarCupon(session) {
 }
 
 function fijarMedioPago(session, medio) {
-  if (["tarjeta", "transferencia"].includes(medio)) obtener(session).medioPago = medio;
+  if (medio === "transferencia") obtener(session).medioPago = medio;
 }
 
 function fijarEntrega(session, entrega) {
@@ -161,7 +162,7 @@ async function resumen(session) {
     ahorroMayorista: subtotalMinorista - subtotal,
     cupon,
     descuentoCupon,
-    medioPago: carrito.medioPago,
+    medioPago: "transferencia",
     descuentoPago,
     codigoPostal: carrito.codigoPostal,
     entrega,

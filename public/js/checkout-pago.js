@@ -19,9 +19,9 @@
   // Nombre del archivo elegido (y aviso si es muy pesado antes de mandarlo)
   archivo?.addEventListener("change", () => {
     const f = archivo.files[0];
-    if (f && f.size > 5 * 1024 * 1024) {
+    if (f && f.size > 25 * 1024 * 1024) {
       archivo.value = "";
-      nombre.textContent = "Ese archivo pesa más de 5 MB: elegí otro";
+      nombre.textContent = "Ese archivo pesa más de 25 MB: elegí otro";
       return;
     }
     nombre.textContent = f ? `✓ ${f.name}` : "Elegí la captura o el PDF del comprobante";

@@ -28,7 +28,7 @@
     <section class="panel">
       <header class="panel__cab"><h2>Precio y cupos</h2></header>
       <div class="grilla-form">
-        <div class="campo <%= e.precio ? 'campo--error' : '' %>"><label for="f-precio">Precio por persona ($)</label><input id="f-precio" name="precio" type="number" min="1" step="any" value="<%= v('precio') %>" required><%- err('precio') %></div>
+        <div class="campo <%= e.precio ? 'campo--error' : '' %>"><label for="f-precio">Precio por persona ($)</label><input id="f-precio" name="precio" type="number" min="1" step="1" value="<%= v('precio') %>" required><%- err('precio') %></div>
         <div class="campo <%= e.cupos ? 'campo--error' : '' %>"><label for="f-cupos">Límite de cupos</label><input id="f-cupos" name="cupos" type="number" min="0" step="1" value="<%= v('cuposTotal', v('cupos', 20)) %>" required><% if (e.cupos) { %><%- err('cupos') %><% } else { %><span class="campo__ayuda">No se muestra en la tienda: la tarjeta dice “Cupos limitados”. Es el total de lugares: cada reserva descuenta los suyos<%- editando ? ' (ahora quedan <strong>' + cata.cupos + '</strong> libres)' : '' %>. Cuando se llenan, la cata queda agotada.</span><% } %></div>
       </div>
     </section>
@@ -39,8 +39,8 @@
       <header class="panel__cab"><h2>Foto de la tarjeta</h2></header>
       <% if (editando && cata.imagen) { %><img class="adm-cata-form__foto" id="fotoVista" src="<%= cata.imagen %>" alt=""><% } else { %><img class="adm-cata-form__foto" id="fotoVista" src="" alt="" hidden><% } %>
       <label class="subir">
-        <input type="file" name="imagenes" accept="image/jpeg,image/png,image/webp" id="fotoCata">
-        <strong><%= editando ? 'Cambiar foto' : '+ Elegir foto' %></strong><small>JPG, PNG o WEBP de hasta 2 MB · horizontal queda mejor</small>
+        <input type="file" name="imagenes" accept="image/*" id="fotoCata">
+        <strong><%= editando ? 'Cambiar foto' : '+ Elegir foto' %></strong><small>Cualquier foto (hasta 25 MB) · se recorta al tamaño de la tarjeta</small>
       </label>
       <%- err('imagen') %>
     </section>

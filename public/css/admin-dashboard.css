@@ -12,3 +12,14 @@
 .barra:hover .barra__ing, .barra:focus .barra__ing { opacity: 1; }
 .alertas-stock__mas { display: block; width: 100%; margin-top: 14px; }
 .alertas-stock li[hidden] { display: none; }
+
+/* Celular: el gráfico de "Ingresos por día" muestra pocas fechas, cortas (día/mes), sin pisarse */
+@media (max-width: 640px) {
+  .grafico__barras { gap: 2px; }
+  .barra small { font-size: 0; }
+  .barra small.barra__eti--movil::after { content: attr(data-corta); font-size: 10px; }
+  .barra small.barra__eti--movil { left: 50%; transform: translateX(-50%); }
+  .grafico__ejes span { font-size: 10px; }
+  .grafico__ejes span::after { left: 40px; }
+  .barra__tip { min-width: 120px; font-size: 11px; }
+}

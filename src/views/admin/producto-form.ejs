@@ -77,7 +77,7 @@
   <aside class="pf__col pf__lateral">
     <section class="panel">
       <header class="panel__cab"><h2>Fotos</h2><span class="apagado"><span id="cuentaFotos">0</span>/<%= MAX_IMAGENES %></span></header>
-      <p class="apagado" style="font-size:13px">JPG, PNG o WEBP de hasta 2 MB. Elegí cuál es la principal (sale en las tarjetas).</p>
+      <p class="apagado" style="font-size:13px">Cualquier foto de hasta 25 MB (se achica sola). Elegí cuál es la principal (sale en las tarjetas).</p>
       <% if (e.imagenes) { %><span class="campo__error"><%= e.imagenes.msg %></span><% } %>
       <ul class="fotos-editor" id="fotosEditor">
         <% existentes.forEach((img) => { %>
@@ -89,7 +89,7 @@
         <% }) %>
       </ul>
       <label class="subir" id="zonaSubir">
-        <input type="file" id="archivosFotos" name="imagenes" accept="image/jpeg,image/png,image/webp" multiple>
+        <input type="file" id="archivosFotos" name="imagenes" accept="image/*" multiple>
         <strong>+ Agregar fotos</strong><small>o arrastralas acá</small>
       </label>
     </section>

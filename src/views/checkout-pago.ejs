@@ -1,6 +1,6 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
-<% const precio = (n) => formatoPrecio(n).replace(',00', ''); const r = resumen; const tarjetaOk = modoPago !== 'desactivado'; %>
+<% const precio = (n) => formatoPrecio(n).replace(',00', ''); const r = resumen; const tarjetaOk = false; /* solo transferencia */ %>
 
 <section class="contenedor pagina checkout">
   <%- include('partials/pasos', { paso: 3 }) %>
@@ -19,11 +19,9 @@
           <% } %>
           <label class="opcion">
             <input type="radio" name="medio" value="transferencia" <%= r.medioPago === 'transferencia' || !tarjetaOk ? 'checked' : '' %>>
-            <span><strong>Transferencia bancaria</strong><small>10% de descuento · Transferí a la cuenta de abajo y adjuntá el comprobante</small></span>
-            <span class="opcion__extra">−10%</span>
+            <span><strong>Transferencia bancaria</strong><small>Transferí el total a la cuenta de abajo y adjuntá el comprobante</small></span>
           </label>
         </div>
-        <% if (!tarjetaOk) { %><p class="aviso">Por ahora aceptamos solo transferencia. Pronto sumamos tarjetas.</p><% } %>
       </fieldset>
 
       <%# Transferencia: datos de la cuenta + comprobante obligatorio. El pedido queda
@@ -41,9 +39,9 @@
         </div>
         <label class="transf__archivo <%= locals.errorComprobante ? 'transf__archivo--error' : '' %>">
           <span class="campo__label">Comprobante de la transferencia</span>
-          <input type="file" name="comprobante" id="comprobante" accept="image/jpeg,image/png,image/webp,application/pdf" <%= tarjetaOk ? '' : 'required' %>>
+          <input type="file" name="comprobante" id="comprobante" accept="image/*,application/pdf" <%= tarjetaOk ? '' : 'required' %>>
           <span class="transf__elegir" id="comprobanteNombre">Elegí la captura o el PDF del comprobante</span>
-          <small>Foto (JPG, PNG) o PDF, hasta 5 MB.</small>
+          <small>Foto o PDF, hasta 25 MB.</small>
         </label>
         <% if (locals.errorComprobante) { %><p class="campo__error" role="alert"><%= errorComprobante %></p><% } %>
         <p class="apagado transf__nota">Tu pedido queda <strong>pendiente</strong> hasta que verifiquemos el pago. Te avisamos cuando esté confirmado.</p>

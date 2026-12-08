@@ -15,6 +15,11 @@ const favoritosController = require("../controllers/favoritosController");
 const pagosController = require("../controllers/pagosController");
 const cuentaController = require("../controllers/cuentaController");
 const soloLogueados = require("../middlewares/soloLogueados");
+const limitarIntentos = require("../middlewares/limitarIntentos");
+// Freno por IP contra la fuerza bruta (además del freno por sesión del login)
+const frenoLogin = limitarIntentos({ nombre: "login", max: 15, ventanaMs: 15 * 60 * 1000 });
+const frenoCodigos = limitarIntentos({ nombre: "codigos", max: 12, ventanaMs: 15 * 60 * 1000 });
+const frenoFormularios = limitarIntentos({ nombre: "formularios", max: 20, ventanaMs: 60 * 60 * 1000 });
 const legal = require("../controllers/legalController");
 const perfilValidator = require("../validations/perfilValidator");
 const claveValidator = require("../validations/claveValidator");
@@ -35,6 +40,11 @@ router.get("/", async (req, res) => {
   const conDescuento = conStock.filter((p) => p.descuento > 0 && !esBox(p)).sort((a, b) => b.descuento - a.descuento);
   const promos = [...conDescuento, ...conFoto.filter((p) => p.etiqueta && !p.descuento && !esBox(p))].slice(0, 12);
   const boxes = conStock.filter(esBox).slice(0, 4);
+  // Ingresos: los últimos productos cargados (con stock y foto), sin boxes
+  const ingresos = conFoto
+    .filter((p) => !esBox(p))
+    .sort((a, b) => new Date(b.creadoEn || 0) - new Date(a.creadoEn || 0) || b.id - a.id)
+    .slice(0, 12);
   // Catas: las 3 creadas más recientemente (de las que todavía no pasaron), ordenadas por fecha
   const catas = (await cataService.listar({ soloProximas: true }))
     .sort((a, b) => b.id - a.id)
@@ -46,6 +56,7 @@ router.get("/", async (req, res) => {
     club: require("../data/club"),
     navActivo: "inicio",
     promos,
+    ingresos,
     boxes,
     catas,
     total: catalogo.length,
@@ -68,8 +79,11 @@ async function coloresDe(productos) {
 // ── CATAS: tarjetas con fecha, sommelier y bodegas (se cargan en Panel → Catas) ──
 const catasController = require("../controllers/catasController");
 router.get("/catas", catasController.ver);
-router.post("/catas/:id/reservar", catasController.reservar);
+router.post("/catas/:id/reservar", frenoFormularios, catasController.reservar);
 router.get("/categoria/catas", (req, res) => res.redirect(301, "/catas"));
+// Categorías renombradas: los enlaces viejos siguen andando
+router.get("/categoria/ron-y-cachaca", (req, res) => res.redirect(301, "/categoria/ron"));
+router.get("/categoria/fernet-y-amargos", (req, res) => res.redirect(301, "/categoria/fernet"));
 
 router.get("/categoria/:slug", async (req, res, next) => {
   const categoria = await categoriaService.porSlug(req.params.slug);
@@ -142,6 +156,38 @@ router.get("/productos", async (req, res) => {
     modo: "categoria",
     busqueda: "",
     categoria: { nombre: "Todos los productos" },
+    productos,
+    colores: await coloresDe(productos),
+    grupo: {
+      titulo: "Categoría",
+      campo: "categoria",
+      opciones: menu
+        .map((c) => ({ valor: c.nombre, nombre: c.nombre, cantidad: productos.filter((p) => p.categoria === c.nombre).length }))
+        .filter((o) => o.cantidad > 0),
+    },
+    subElegida: null,
+  });
+});
+
+// ── RUTA DEL VINO DE ALTURA: novedades y actividades (se publican en Panel → Ruta del Vino) ──
+const rutaController = require("../controllers/rutaController");
+router.get("/ruta-del-vino", rutaController.ver);
+router.get("/ruta-del-vino/:slug", rutaController.verUna);
+
+// ── PARTIDAS LIMITADAS: vinos marcados como "partida limitada" en el panel ──
+router.get("/partidas-limitadas", async (req, res) => {
+  const [todos, menu] = await Promise.all([productoService.listar(), categoriaService.menu()]);
+  const productos = todos.filter((p) => p.limitada && noEsCata(p));
+  res.render("catalogo", {
+    titulo: "Partidas limitadas",
+    descripcion: "Vinos de producción chica y pocas botellas: cuando se terminan, no vuelven.",
+    estilo: "catalogo",
+    navActivo: "limitadas",
+    modo: "categoria",
+    busqueda: "",
+    categoria: { nombre: "Partidas limitadas", slug: "partidas-limitadas" },
+    sinAvisoCaja: true, // sin el aviso de "precio por caja"
+    bajada: "Vinos de producción chica, con pocas botellas en el mundo. Cuando se terminan, no vuelven.",
     productos,
     colores: await coloresDe(productos),
     grupo: {
@@ -229,7 +275,7 @@ router.delete("/favoritos", favoritosController.vaciar);
 router.get("/checkout/datos", checkoutController.ver);
 router.post("/checkout/datos", checkoutValidator, checkoutController.guardar);
 router.get("/checkout/pago", checkoutController.verPago);
-router.post("/checkout/confirmar", checkoutController.confirmar);
+router.post("/checkout/confirmar", frenoFormularios, require("../middlewares/subirComprobante"), checkoutController.confirmar);
 
 // ── PAGOS (Mercado Pago) Y DETALLE DE UN PEDIDO ────────────
 router.get("/pedido/:numero", pagosController.detalle);
@@ -245,7 +291,7 @@ router.get("/mi-cuenta", soloLogueados, (req, res) => res.redirect("/mi-cuenta/p
 router.get("/mi-cuenta/pedidos", soloLogueados, cuentaController.pedidos);
 router.get("/mi-cuenta/datos", soloLogueados, cuentaController.verDatos);
 router.post("/mi-cuenta/datos", soloLogueados, perfilValidator, cuentaController.guardarDatos);
-router.post("/mi-cuenta/clave", soloLogueados, claveValidator, cuentaController.cambiarClave);
+router.post("/mi-cuenta/clave", frenoLogin, soloLogueados, claveValidator, cuentaController.cambiarClave);
 
 // ── LEGALES ────────────────────────────────────────────────
 router.get("/terminos", legal.pagina("terminos"));
@@ -255,25 +301,25 @@ router.get("/cambios-y-devoluciones", legal.pagina("cambios"));
 // Club Wines: beneficios y formulario de suscripción (sin pago por ahora)
 const clubController = require("../controllers/clubController");
 router.get("/club", clubController.ver);
-router.post("/club", clubController.suscribir);
+router.post("/club", frenoFormularios, clubController.suscribir);
 
 // Botón de arrepentimiento (Res. 424/2020): sin necesidad de iniciar sesión
 router.get("/arrepentimiento", legal.verArrepentimiento);
-router.post("/arrepentimiento", legal.enviarArrepentimiento);
+router.post("/arrepentimiento", frenoFormularios, legal.enviarArrepentimiento);
 
 // ── USUARIOS ───────────────────────────────────────────────
 router.get("/login", soloInvitados, usuarioController.verLogin);
-router.post("/login", soloInvitados, loginValidator, usuarioController.login);
+router.post("/login", frenoLogin, soloInvitados, loginValidator, usuarioController.login);
 router.post("/logout", usuarioController.logout);
 router.get("/registro", soloInvitados, usuarioController.verRegistro);
-router.post("/registro", soloInvitados, registroValidator, usuarioController.registrar);
+router.post("/registro", frenoFormularios, soloInvitados, registroValidator, usuarioController.registrar);
 
 // Código por email: entrar sin contraseña, recuperar la cuenta y confirmar el registro
 router.get("/login/codigo", soloInvitados, usuarioController.verPedirCodigo);
-router.post("/login/codigo", soloInvitados, usuarioController.pedirCodigo);
+router.post("/login/codigo", frenoCodigos, soloInvitados, usuarioController.pedirCodigo);
 router.get("/verificar", soloInvitados, usuarioController.verVerificar);
-router.post("/verificar", soloInvitados, usuarioController.confirmarCodigo);
-router.post("/verificar/reenviar", soloInvitados, usuarioController.reenviarCodigo);
+router.post("/verificar", frenoCodigos, soloInvitados, usuarioController.confirmarCodigo);
+router.post("/verificar/reenviar", frenoCodigos, soloInvitados, usuarioController.reenviarCodigo);
 
 // Google (real si está configurado en .env, demo si no)
 router.get("/auth/google", soloInvitados, usuarioController.googleInicio);

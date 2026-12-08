@@ -17,6 +17,7 @@
 
   <a href="/producto/<%= p.id %>" class="jw-card__img" tabindex="-1" aria-hidden="true">
     <img src="<%= p.imagen || '/img/sin-foto.svg' %>" alt="" loading="lazy" decoding="async">
+    <% if (p.limitada) { %><span class="jw-card__limitada">✦ Partida limitada</span><% } %>
   </a>
 
   <div class="jw-card__cuerpo">

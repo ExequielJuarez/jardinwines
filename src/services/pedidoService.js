@@ -17,8 +17,10 @@ function plano(p) {
 }
 
 // ── Consultas ───────────────────────────────────────────────
-async function listar({ estado = "", q = "", limite } = {}) {
+async function listar({ estado = "", q = "", limite, rango } = {}) {
   const where = {};
+  const enRango = require("../helpers/rangoFechas").condicion(rango);
+  if (enRango) where.creado_en = enRango;
   if (estado === "sin_pagar") Object.assign(where, SIN_PAGAR);
   else {
     Object.assign(where, NO_SIN_PAGAR);
@@ -37,15 +39,18 @@ async function listar({ estado = "", q = "", limite } = {}) {
   return filas.map(plano);
 }
 
-async function conteoPorEstado() {
+async function conteoPorEstado(rango) {
+  const enRango = require("../helpers/rangoFechas").condicion(rango);
+  const base = enRango ? { creado_en: enRango } : {};
   const filas = await db.Pedido.findAll({
+    where: base,
     attributes: ["estado", [db.sequelize.fn("COUNT", db.sequelize.col("id")), "cantidad"]],
     group: ["estado"],
     raw: true,
   });
   const conteo = Object.fromEntries(ESTADOS.map((e) => [e, 0]));
   filas.forEach((f) => (conteo[f.estado] = Number(f.cantidad)));
-  conteo.sin_pagar = await db.Pedido.count({ where: SIN_PAGAR });
+  conteo.sin_pagar = await db.Pedido.count({ where: { ...SIN_PAGAR, ...base } });
   conteo.pendiente -= conteo.sin_pagar;
   return conteo;
 }
@@ -159,6 +164,8 @@ async function crearDesdeCarrito(resumen, datos, usuario) {
         razonSocial: datos.facturacion === "facturaA" ? datos.razonSocial : null,
         medioPago: resumen.medioPago,
         cuponCodigo: resumen.cupon?.codigo || null,
+        comprobante: datos.comprobante || null,
+        pagoDetalle: datos.comprobante ? "Comprobante de transferencia adjunto" : null,
         // Queda pendiente hasta que se acredita el pago (Mercado Pago o transferencia)
         estado: "pendiente",
         pagoEstado: "pendiente",
@@ -181,6 +188,48 @@ async function crearDesdeCarrito(resumen, datos, usuario) {
       { include: [{ association: "items" }], transaction: t }
     );
     return plano(pedido);
+  });
+}
+
+// ── Venta en el local ───────────────────────────────────────
+// Se carga desde el panel para que el stock de la web quede igual al del negocio.
+// items: [{ id, cantidad }]. Si falta stock de alguno no se guarda nada.
+async function ventaLocal({ items, medioPago, cliente, notas }) {
+  return db.sequelize.transaction(async (t) => {
+    const lineas = [];
+    for (const { id, cantidad } of items) {
+      const producto = await db.Producto.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
+      if (!producto) throw Object.assign(new Error("Producto inexistente"), { mensaje: "Uno de los productos ya no existe" });
+      if (producto.stock < cantidad) {
+        throw Object.assign(new Error("Sin stock"), { mensaje: `No hay stock suficiente de "${producto.nombre}" (quedan ${producto.stock})` });
+      }
+      await producto.decrement("stock", { by: cantidad, transaction: t });
+      lineas.push({ producto, cantidad, precio: Number(producto.precio), costo: Number(producto.costo || 0) });
+    }
+    const subtotal = lineas.reduce((a, l) => a + l.precio * l.cantidad, 0);
+    const costo = lineas.reduce((a, l) => a + l.costo * l.cantidad, 0);
+    const pedido = await db.Pedido.create(
+      {
+        cliente: cliente || "Venta en el local",
+        entrega: "retiro",
+        notas: notas || null,
+        medioPago,
+        origen: "local",
+        estado: "entregado",
+        pagoEstado: "aprobado",
+        pagoDetalle: "Venta en el local",
+        pagadoEn: new Date(),
+        subtotal,
+        descuento: 0,
+        envio: 0,
+        total: subtotal,
+        costo,
+        ganancia: subtotal - costo,
+        items: lineas.map((l) => ({ productoId: l.producto.id, nombre: l.producto.nombre, precio: l.precio, costo: l.costo, cantidad: l.cantidad })),
+      },
+      { include: [{ association: "items" }], transaction: t }
+    );
+    return { numero: pedido.id, total: subtotal, unidades: lineas.reduce((a, l) => a + l.cantidad, 0) };
   });
 }
 
@@ -387,6 +436,7 @@ module.exports = {
   pendientes,
   cambiarEstado,
   crearDesdeCarrito,
+  ventaLocal,
   obtener,
   delUsuario,
   registrarPago,

@@ -1,0 +1,117 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-inicio') %>
+<%
+  const editando = !!publicacion;
+  const e = errores;
+  const v = (k, def = '') => (datos[k] ?? def);
+  const err = (k) => e[k] ? `<span class="campo__error">${e[k].msg}</span>` : '';
+  const esActividad = v('tipo') === 'actividad';
+  const foto = editando ? publicacion.imagen : null;
+%>
+<nav class="migas" style="padding:0"><a href="/admin/ruta">Ruta del Vino</a><span>/</span><span aria-current="page"><%= editando ? 'Editar' : 'Nueva' %></span></nav>
+<div class="adm-cab"><div><p class="etiqueta-seccion"><%= editando ? 'Editar' : 'Nueva publicación' %></p><h1 class="adm-titulo titulo"><%= editando ? publicacion.titulo : (esActividad ? 'Nueva actividad' : 'Nueva novedad') %></h1></div></div>
+
+<% if (Object.keys(e).length) { %><div class="aviso aviso--error" role="alert">Revisá los campos marcados para poder guardar.</div><% } %>
+
+<form action="<%= editando ? '/admin/ruta/' + publicacion.id + '?_method=PUT' : '/admin/ruta' %>" method="POST" enctype="multipart/form-data" class="pf ruta-form" novalidate>
+  <div class="pf__col">
+    <section class="panel">
+      <header class="panel__cab"><h2>Qué es</h2></header>
+      <div class="ruta-form__tipos" role="radiogroup" aria-label="Tipo de publicación">
+        <label class="ruta-form__tipo"><input type="radio" name="tipo" value="novedad" <%= esActividad ? '' : 'checked' %>><span><strong>Novedad o info</strong><small>Una nota: guía de terroir, vendimia, bodega nueva…</small></span></label>
+        <label class="ruta-form__tipo"><input type="radio" name="tipo" value="actividad" <%= esActividad ? 'checked' : '' %>><span><strong>Actividad</strong><small>Tiene día: salida enoturística, visita a bodega, feria…</small></span></label>
+      </div>
+      <div class="grilla-form">
+        <div class="campo completo"><label for="f-categoria">Etiqueta</label><input id="f-categoria" name="categoria" value="<%= v('categoria') %>" maxlength="60" placeholder="Ej: Salida enoturística · Cultura del vino"><span class="campo__ayuda">Sale arriba de la foto, al lado de “Actividad” o “Novedad”.</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel__cab"><h2>Título y resumen</h2></header>
+      <div class="grilla-form">
+        <div class="campo completo <%= e.titulo ? 'campo--error' : '' %>"><label for="f-titulo">Título</label><input id="f-titulo" name="titulo" value="<%= v('titulo') %>" maxlength="120" placeholder="Ej: Salida Enoturística: Bodegas de Altura de Tucumán" required><%- err('titulo') %></div>
+        <div class="campo completo <%= e.resumen ? 'campo--error' : '' %>"><label for="f-resumen">Resumen de la tarjeta</label><textarea id="f-resumen" name="resumen" rows="3" maxlength="400" placeholder="Lo que se lee en el listado. Podés marcar **negritas**."><%= v('resumen') %></textarea><%- err('resumen') %></div>
+        <div class="campo completo <%= e.copete ? 'campo--error' : '' %>"><label for="f-copete">Bajada de la página (opcional)</label><textarea id="f-copete" name="copete" rows="2" maxlength="300" placeholder="Sale debajo del título, en la franja bordó. Vacío: usa el resumen."><%= v('copete') %></textarea><%- err('copete') %></div>
+      </div>
+    </section>
+
+    <section class="panel" id="datosActividad" <%= esActividad ? '' : 'hidden' %>>
+      <header class="panel__cab"><h2>Día y lugar</h2></header>
+      <div class="grilla-form">
+        <div class="campo <%= e.fecha ? 'campo--error' : '' %>"><label for="f-fecha">Día</label><input id="f-fecha" name="fecha" type="date" value="<%= String(v('fecha') || '').slice(0, 10) %>"><%- err('fecha') %></div>
+        <div class="campo <%= e.hora ? 'campo--error' : '' %>"><label for="f-hora">Hora (opcional)</label><input id="f-hora" name="hora" type="time" value="<%= v('hora') %>"><%- err('hora') %></div>
+        <div class="campo completo <%= e.lugar ? 'campo--error' : '' %>"><label for="f-lugar">Lugar (opcional)</label><input id="f-lugar" name="lugar" value="<%= v('lugar') %>" maxlength="120" placeholder="Ej: Amaicha y Colalao del Valle"><%- err('lugar') %></div>
+      </div>
+      <p class="campo__ayuda">Cuando pasa el día, deja de mostrarse en la tienda.</p>
+    </section>
+
+    <section class="panel">
+      <header class="panel__cab"><h2>Tarjeta del listado</h2></header>
+      <div class="grilla-form">
+        <div class="campo completo"><label for="f-textoFoto">Texto sobre la foto</label><input id="f-textoFoto" name="textoFoto" value="<%= v('textoFoto') %>" maxlength="140" placeholder="Actividad: Salida desde S.M. de Tucumán · Novedad: Guía de terroir · Lectura de 4 min"><span class="campo__ayuda">En las actividades, la fecha se agrega sola adelante.</span></div>
+        <div class="campo"><label for="f-chips">Chips (uno por línea, hasta 6)</label><textarea id="f-chips" name="chips" rows="4" placeholder="Amaicha y Colalao del Valle&#10;1.850 a 2.150 m.s.n.m.&#10;Grupo reducido · 14 cupos"><%= v('chips') %></textarea><span class="campo__ayuda">El ícono se elige solo (altura, cupos, clima, zona).</span></div>
+        <div class="campo"><label for="f-datos">Recuadro de datos (2 líneas)</label><textarea id="f-datos" name="datos" rows="4" placeholder="Incluye: Traslado, 3 catas y almuerzo&#10;Varietales protagonistas: Torrontés, Malbec y Criolla"><%= v('datos') %></textarea><span class="campo__ayuda">Formato <strong>Título: valor</strong>.</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel__cab"><h2>Texto de la página</h2></header>
+      <div class="ruta-form__barra" role="toolbar" aria-label="Agregar al texto">
+        <button type="button" class="filtro-chip" data-insertar="titulo">+ Título</button>
+        <button type="button" class="filtro-chip" data-insertar="negrita">+ Negrita</button>
+        <button type="button" class="filtro-chip" data-insertar="paso">+ Paso de itinerario</button>
+        <button type="button" class="filtro-chip" data-insertar="incluye">+ Ítem “incluye”</button>
+        <button type="button" class="filtro-chip" data-insertar="recuadro">+ Recuadro</button>
+      </div>
+      <div class="campo completo <%= e.contenido ? 'campo--error' : '' %>">
+        <label for="f-contenido" class="sr-only">Texto completo</label>
+        <textarea id="f-contenido" name="contenido" rows="16" maxlength="8000" class="ruta-form__texto" placeholder="Separá los párrafos con una línea en blanco."><%= v('contenido') %></textarea><%- err('contenido') %>
+      </div>
+      <details class="ruta-form__ayuda">
+        <summary>Cómo escribir títulos, itinerario, listas y recuadros</summary>
+        <ul>
+          <li><code>## Itinerario paso a paso</code> → un título de sección.</li>
+          <li><code>**Malbec**</code> → palabra en negrita.</li>
+          <li><code>07:30 | Punto de encuentro | Nos reunimos en Junín 12…</code> → un paso del itinerario (hora, título y detalle).</li>
+          <li><code>- Traslado ida y vuelta</code> → ítem con tilde (¿qué incluye?).</li>
+          <li><code>&gt; Malbec Calchaquí | Perfil más salvaje…</code> → recuadro destacado.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="panel">
+      <header class="panel__cab"><h2>Columna de la página</h2><span class="apagado">Ficha y cuadro de contacto</span></header>
+      <div class="grilla-form">
+        <div class="campo completo"><label for="f-fichaTitulo">Título de la ficha</label><input id="f-fichaTitulo" name="fichaTitulo" value="<%= v('fichaTitulo') %>" maxlength="80" placeholder="Ej: Ficha de la salida · Claves del terroir de altura"></div>
+        <div class="campo completo"><label for="f-ficha">Datos de la ficha (uno por línea, hasta 10)</label><textarea id="f-ficha" name="ficha" rows="5" placeholder="Fecha y horario: Sábado 21 de Marzo · 07:30 a 20:30 hs&#10;Punto de salida: Jardín Wines (Junín 12)&#10;Modalidad: Cupos limitados con reserva previa"><%= v('ficha') %></textarea><span class="campo__ayuda">Formato <strong>Título: valor</strong>. Vacío: no se muestra la ficha.</span></div>
+        <div class="campo"><label for="f-ctaTitulo">Título del cuadro de contacto</label><input id="f-ctaTitulo" name="ctaTitulo" value="<%= v('ctaTitulo') %>" maxlength="80" placeholder="Reservá tu lugar"></div>
+        <div class="campo"><label for="f-ctaTexto">Texto del cuadro</label><input id="f-ctaTexto" name="ctaTexto" value="<%= v('ctaTexto') %>" maxlength="255" placeholder="Escribinos por WhatsApp para conocer el valor…"></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="pf__col pf__lateral">
+    <section class="panel">
+      <header class="panel__cab"><h2>Foto</h2></header>
+      <img class="ruta-form__foto" id="fotoVista" src="<%= foto || '' %>" alt="" <%= foto ? '' : 'hidden' %>>
+      <label class="subir">
+        <input type="file" name="imagenes" accept="image/jpeg,image/png,image/webp" id="fotoRuta">
+        <strong><%= foto ? 'Cambiar foto' : '+ Elegir foto' %></strong><small>JPG, PNG o WEBP de hasta 2 MB · horizontal queda mejor</small>
+      </label>
+      <% if (foto) { %><label class="tilde"><input type="checkbox" name="quitarImagen" value="1"> <span>Quitar la foto</span></label><% } %>
+      <%- err('imagen') %>
+    </section>
+    <section class="panel">
+      <label class="tilde"><input type="checkbox" name="publicada" value="1" <%= v('publicada', true) ? 'checked' : '' %>> <span><strong>Publicada</strong> (se ve en la tienda). Sin tildar queda como borrador.</span></label>
+    </section>
+    <div class="pf__acciones">
+      <button type="submit" class="btn btn--volt btn--bloque"><%= editando ? 'Guardar cambios' : 'Publicar' %></button>
+      <% if (editando && publicacion.publicada) { %><a href="<%= publicacion.url %>" target="_blank" rel="noopener" class="btn btn--linea btn--bloque">Ver en la tienda ↗</a><% } %>
+      <a href="/admin/ruta" class="btn btn--linea btn--bloque">Cancelar</a>
+    </div>
+  </aside>
+</form>
+<%- include('../partials/admin-fin') %>
+<script src="/js/admin-ruta-form.js"></script>
+</body>
+</html>

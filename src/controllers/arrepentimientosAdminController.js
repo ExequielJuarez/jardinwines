@@ -6,8 +6,9 @@ const pedidoService = require("../services/pedidoService");
 
 module.exports = {
   async ver(req, res) {
+    const rango = require("../helpers/rangoFechas").leer(req.query);
     const [lista, totalProductos, pedidosPendientes] = await Promise.all([
-      arrepentimientos.listar(),
+      arrepentimientos.listar(rango),
       productoService.total(),
       pedidoService.pendientes(),
     ]);
@@ -19,6 +20,7 @@ module.exports = {
       totalProductos,
       pedidosPendientes,
       lista,
+      filtros: rango,
     });
   },
 

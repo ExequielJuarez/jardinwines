@@ -19,7 +19,10 @@
       <h1 class="titulo-jw titulo-jw--grande"><% if (categoria && categoria.slug) { %><span class="jw-h-ico"><%- iconoCategoria(categoria.slug) %></span><% } %><%= nombreSeccion %></h1>
       <span class="jw-head__nota jw-head__nota--gris"><strong id="catCantidad"><%= productos.length %></strong> productos</span>
     </div>
+    <% if (locals.bajada) { %><p class="jw-bajada"><%= bajada %></p><% } %>
+    <% if (!locals.sinAvisoCaja) { %>
     <p class="jw-aviso-mayor"><%- ico("caja") %><span>Llevando <strong>6 o más botellas</strong> (iguales o surtidas) pagás el <strong>precio por caja</strong> en todo el pedido.</span></p>
+    <% } %>
 
     <section class="catalogo" data-catalogo data-grupo-campo="<%= grupo.campo %>">
       <div class="barra-filtros">

@@ -12,18 +12,18 @@
   <a class="kpi kpi--link" href="/admin/productos?stock=sin"><span class="kpi__t">Sin stock</span><strong class="kpi__n" data-resumen="sin"><%= stockResumen.sinStock.length %></strong><small>agotados</small></a>
 </section>
 
-<form method="GET" class="adm-filtros" id="filtrosProductos">
+<form method="GET" class="adm-filtros" id="filtrosProductos" data-vivo>
   <label class="adm-buscar"><span class="sr-only">Buscar</span><input type="search" name="q" value="<%= f.q %>" placeholder="Buscar por nombre, categoría o código…"></label>
-  <select name="categoria" class="adm-select" aria-label="Categoría" onchange="this.form.submit()">
+  <select name="categoria" class="adm-select" aria-label="Categoría">
     <option value="">Todas las categorías</option>
     <% categorias.forEach(c => { %><option <%= f.categoria === c ? 'selected' : '' %>><%= c %></option><% }) %>
   </select>
-  <select name="stock" class="adm-select" aria-label="Stock" onchange="this.form.submit()">
+  <select name="stock" class="adm-select" aria-label="Stock">
     <option value="">Todo el stock</option>
     <option value="bajo" <%= f.stock === 'bajo' ? 'selected' : '' %>>Stock bajo</option>
     <option value="sin" <%= f.stock === 'sin' ? 'selected' : '' %>>Sin stock</option>
   </select>
-  <select name="orden" class="adm-select" aria-label="Orden" onchange="this.form.submit()">
+  <select name="orden" class="adm-select" aria-label="Orden">
     <% [['nombre', 'Nombre A–Z'], ['precio-desc', 'Precio: mayor a menor'], ['stock-asc', 'Menos stock primero'], ['margen-desc', 'Mayor margen']].forEach(([v, t]) => { %><option value="<%= v %>" <%= f.orden === v ? 'selected' : '' %>><%= t %></option><% }) %>
   </select>
 </form>
@@ -31,7 +31,7 @@
 <div class="tabla-wrap">
   <table class="tabla" id="tablaProductos">
     <thead><tr><th></th><th>Producto</th><th>Categoría</th><th>Talles</th><th class="num">Precio</th><th class="num">Margen</th><th>Stock</th><th></th></tr></thead>
-    <tbody>
+    <tbody id="productosFilas" data-vivo-zona>
       <% lista.forEach(p => { const margen = p.precio ? (p.precio - p.costo) / p.precio : 0; %>
         <tr data-id="<%= p.id %>">
           <td><% if (p.imagen) { %><img class="mini-foto" src="<%= p.imagen %>" alt=""><% } %></td>
@@ -58,5 +58,6 @@
 <script>window.STOCK_BAJO = <%= STOCK_BAJO %>;</script>
 <%- include('../partials/admin-fin') %>
 <script src="/js/admin-productos.js"></script>
+<script src="/js/admin-buscar-vivo.js"></script>
 </body>
 </html>

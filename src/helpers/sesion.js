@@ -6,7 +6,8 @@ const RECORDAR_MS = 30 * 24 * 60 * 60 * 1000;
 
 // Solo permitimos volver a rutas internas (evita redirecciones a otros sitios)
 function destinoSeguro(url) {
-  return typeof url === "string" && url.startsWith("/") && !url.startsWith("//") ? url : "/";
+  // "/\otro-sitio.com" los navegadores lo leen como "//otro-sitio.com": también se rechaza
+  return typeof url === "string" && url.startsWith("/") && !url.startsWith("//") && !url.includes("\\") && !/[\r\n]/.test(url) ? url : "/";
 }
 
 // Crea una sesión nueva (evita fijación de sesión) conservando carrito y checkout;

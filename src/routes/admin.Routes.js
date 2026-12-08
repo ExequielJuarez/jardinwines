@@ -84,6 +84,16 @@ router.patch("/reservas-catas/:id", catas.cambiarEstadoReserva);
 const clubController = require("../controllers/clubController");
 router.get("/club", clubController.verAdmin);
 router.patch("/club/:id", clubController.cambiarEstado);
+router.post("/club/:id/renovar", clubController.renovar);
+
+// ── Ruta del Vino de Altura: novedades y actividades ──────
+const rutaController = require("../controllers/rutaController");
+router.get("/ruta", rutaController.listar);
+router.get("/ruta/nueva", rutaController.nueva);
+router.post("/ruta", subirImagenes, rutaController.crear);
+router.get("/ruta/:id/editar", rutaController.editar);
+router.put("/ruta/:id", subirImagenes, rutaController.actualizar);
+router.delete("/ruta/:id", rutaController.eliminar);
 
 // ── Botón de arrepentimiento ───────────────────────────────
 router.get("/arrepentimientos", arrepentimientos.ver);
@@ -91,8 +101,11 @@ router.patch("/arrepentimientos/:id", arrepentimientos.cambiarEstado);
 
 // ── Pedidos ────────────────────────────────────────────────
 router.get("/pedidos", admin.pedidos);
+router.get("/pedidos/local/productos", admin.ventaLocalBuscar);
+router.post("/pedidos/local", admin.ventaLocal);
 router.patch("/pedidos/:numero/estado", admin.cambiarEstado);
 router.get("/pedidos/:numero/comprobante", admin.comprobante);
+router.get("/pedidos/:numero/comprobante-pago", admin.comprobantePago);
 
 // ── Página de inicio (solo superadmin: textos, fotos y secciones visibles) ──
 router.get("/inicio", soloSuperAdmin, inicio.ver);

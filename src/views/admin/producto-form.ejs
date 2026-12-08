@@ -34,6 +34,14 @@
     </section>
 
     <section class="panel">
+      <header class="panel__cab"><h2>Partida limitada</h2><span class="apagado">Opcional</span></header>
+      <label class="tilde pf__limitada">
+        <input type="checkbox" name="limitada" value="1" <%= [true, 'true', '1', 'on'].includes(v('limitada')) ? 'checked' : '' %>>
+        <span>Es una <strong>partida limitada</strong> (producción chica, pocas botellas). Sale en la sección <a href="/partidas-limitadas" target="_blank" rel="noopener" class="enlace-suave">Partidas limitadas ↗</a> y con la marca en la tarjeta.</span>
+      </label>
+    </section>
+
+    <section class="panel">
       <header class="panel__cab"><h2>Descuento</h2><span class="apagado">Opcional</span></header>
       <div class="pf__descuento">
         <div class="campo <%= e.descuento ? 'campo--error' : '' %>">

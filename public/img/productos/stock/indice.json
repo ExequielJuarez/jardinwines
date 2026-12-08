@@ -3,2670 +3,3115 @@
   "nombre": "13 MALBEC LUNA DE CUARZO",
   "ean": null,
   "foto": "/img/productos/stock/13-malbec-luna-de-cuarzo.jpg",
-  "origen": "https://www.patagoniavinhos.com.br/vinho-tinto/argentina/luna-malbec-750ml"
+  "origen": "https://www.patagoniavinhos.com.br/vinho-tinto/argentina/luna-malbec-750ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "1895 BLANCO",
   "ean": "7792319065261",
   "foto": "/img/productos/stock/1895-blanco.jpg",
-  "origen": "https://www.jumbo.com.ar/vino-1895-clasico-blanco-bot-750-ml/p"
+  "origen": "https://www.jumbo.com.ar/vino-1895-clasico-blanco-bot-750-ml/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "4000 GRAN RVA MB",
   "ean": "7798080490783",
   "foto": "/img/productos/stock/4000-gran-rva-mb.jpg",
-  "origen": "https://fansdelvino.com.ar/malbec/16953-vino-malbec-budeguer-4000-gran-reserva-750-ml-7798080490783.html"
+  "origen": "https://fansdelvino.com.ar/malbec/16953-vino-malbec-budeguer-4000-gran-reserva-750-ml-7798080490783.html",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "4000 blend de blancas",
   "ean": "7798080492527",
   "foto": "/img/productos/stock/4000-blend-de-blancas.jpg",
-  "origen": "https://tiempodequesotiempodevino.empretienda.com.ar/vinos-por-bodega/budeguer/budeguer-4000-blend-de-blancas"
+  "origen": "https://tiempodequesotiempodevino.empretienda.com.ar/vinos-por-bodega/budeguer/budeguer-4000-blend-de-blancas",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "4000 BUDEGUER BLUE BLEND",
   "ean": "7798080492312",
   "foto": "/img/productos/stock/4000-budeguer-blue-blend.jpg",
-  "origen": "https://openwines.com.ar/tienda-de-vinos/budeguer-reserva-4000-blue-blend/"
+  "origen": "https://openwines.com.ar/tienda-de-vinos/budeguer-reserva-4000-blue-blend/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ABSIDE MB",
   "ean": "7798161500189",
   "foto": "/img/productos/stock/abside-mb.jpg",
-  "origen": "https://www.lodegranado.com.ar/productos/abside-malbec-joven-buovd/"
+  "origen": "https://www.lodegranado.com.ar/productos/abside-malbec-joven-buovd/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ABSIDE SWEET",
   "ean": "7798161500424",
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ABSOLUT 500 ML TRADICIONAL",
   "ean": "7312040017072",
   "foto": "/img/productos/stock/absolut-500-ml-tradicional.jpg",
-  "origen": "https://www.pistachobiomarket.com/productos/absolut-500ml/"
+  "origen": "https://www.pistachobiomarket.com/productos/absolut-500ml/",
+  "categoria": "Vodka"
  },
  {
   "nombre": "ABSOLUT MANGO",
   "ean": "7312040350209",
   "foto": "/img/productos/stock/absolut-mango.jpg",
-  "origen": "https://licoreriadisenzo.pe/producto/vodka-absolut-mango-700-ml/"
+  "origen": "https://licoreriadisenzo.pe/producto/vodka-absolut-mango-700-ml/",
+  "categoria": "Vodka"
  },
  {
   "nombre": "ABSOLUT PEACH DURAZNO 700 ML",
   "ean": "7312040350179",
   "foto": "/img/productos/stock/absolut-peach-durazno-700-ml.jpg",
-  "origen": "https://licoreriadisenzo.pe/producto/vodka-absolut-apeach-700-ml/"
+  "origen": "https://licoreriadisenzo.pe/producto/vodka-absolut-apeach-700-ml/",
+  "categoria": "Vodka"
  },
  {
   "nombre": "ABSOLUT PERA",
   "ean": null,
   "foto": "/img/productos/stock/absolut-pera.jpg",
-  "origen": "https://bofitos.com/producto/absolut-pera-750-ml/"
+  "origen": "https://bofitos.com/producto/absolut-pera-750-ml/",
+  "categoria": "Vodka"
  },
  {
   "nombre": "ABSOLUT RASPBERRY",
   "ean": "7312040350056",
   "foto": "/img/productos/stock/absolut-raspberry.jpg",
-  "origen": "https://quirinobebidas.com.ar/producto/absolut-raspberri/"
+  "origen": "https://quirinobebidas.com.ar/producto/absolut-raspberri/",
+  "categoria": "Vodka"
  },
  {
   "nombre": "ABSOLUT TRADICIONAL 700ML",
   "ean": "7312040017683",
   "foto": "/img/productos/stock/absolut-tradicional-700ml.jpg",
-  "origen": "https://www.istockphoto.com/es/foto/absolut-vodka-sobre-fondo-blanco-gm458308247-23072452"
+  "origen": "https://www.istockphoto.com/es/foto/absolut-vodka-sobre-fondo-blanco-gm458308247-23072452",
+  "categoria": "Vodka"
  },
  {
   "nombre": "ABSOLUT VAINILLA",
   "ean": "7312040350100",
   "foto": "/img/productos/stock/absolut-vainilla.jpg",
-  "origen": "https://www.bodegaaurrera.com.mx/ip/licores-y-destilados/vodka-absolut-vainilla-750-ml-absolut-vainilla/00731204006075"
+  "origen": "https://www.bodegaaurrera.com.mx/ip/licores-y-destilados/vodka-absolut-vainilla-750-ml-absolut-vainilla/00731204006075",
+  "categoria": "Vodka"
  },
  {
   "nombre": "ABSOLUT WATERMELON",
   "ean": "7312040552726",
   "foto": "/img/productos/stock/absolut-watermelon.jpg",
-  "origen": "https://www.masonline.com.ar/vodka-absolut-watermelon-700-ml-2/p"
+  "origen": "https://www.masonline.com.ar/vodka-absolut-watermelon-700-ml-2/p",
+  "categoria": "Vodka"
  },
  {
   "nombre": "ACEITE LAUR EXTRA VIRGEN 250CC",
   "ean": null,
   "foto": "/img/productos/stock/aceite-laur-extra-virgen-250cc.jpg",
-  "origen": "https://www.dieteticacallao.com.ar/productos/aceite-de-oliva-clasico-extra-virgen-laur/"
+  "origen": "https://www.dieteticacallao.com.ar/productos/aceite-de-oliva-clasico-extra-virgen-laur/",
+  "categoria": "Almacén"
  },
  {
   "nombre": "ACEITUNAS RELLENAS HILAL X300GR",
   "ean": null,
   "foto": "/img/productos/stock/aceitunas-rellenas-hilal-x300gr.jpg",
-  "origen": "https://www.elpatioregionales.com.ar/aceitunas/aceitunas-rellenas-surtidas-hilal-x-1-kilo"
+  "origen": "https://www.elpatioregionales.com.ar/aceitunas/aceitunas-rellenas-surtidas-hilal-x-1-kilo",
+  "categoria": "Almacén"
  },
  {
   "nombre": "ACHAVAL FERRER CS",
   "ean": "7798091111950",
   "foto": "/img/productos/stock/achaval-ferrer-cs.jpg",
-  "origen": "https://crownwineandspirits.com/achaval-ferrer-cabernet-sauvignon-750-ml/"
+  "origen": "https://crownwineandspirits.com/achaval-ferrer-cabernet-sauvignon-750-ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ACHAVAL FERRER MERLOT",
   "ean": "7798091112384",
   "foto": "/img/productos/stock/achaval-ferrer-merlot.jpg",
-  "origen": "https://www.liverpool.com.mx/tienda/pdp/vino-tinto-achaval-ferrer-quimera-malbec-cabernet-y-merlot-750-ml/1163050869"
+  "origen": "https://www.liverpool.com.mx/tienda/pdp/vino-tinto-achaval-ferrer-quimera-malbec-cabernet-y-merlot-750-ml/1163050869",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ACHAVAL FERRER QUIMERINO",
   "ean": "7798091112261",
   "foto": "/img/productos/stock/achaval-ferrer-quimerino.jpg",
-  "origen": "https://vinosypasiones.com/2023/12/19/nace-quimerino-de-achaval-ferrer-una-nueva-linea-de-blends/"
+  "origen": "https://vinosypasiones.com/2023/12/19/nace-quimerino-de-achaval-ferrer-una-nueva-linea-de-blends/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "AGUA NESTLE 1.5L",
   "ean": null,
   "foto": "/img/productos/stock/agua-nestle-1-5l.jpg",
-  "origen": "https://www.varanda.com.br/agua-mineral-sem-gas-pureza-vital-nestle-1-5l-3700123300014/p"
+  "origen": "https://www.varanda.com.br/agua-mineral-sem-gas-pureza-vital-nestle-1-5l-3700123300014/p",
+  "categoria": "Aguas"
  },
  {
   "nombre": "AGUA PALAU X500CC",
   "ean": null,
   "foto": "/img/productos/stock/agua-palau-x500cc.jpg",
-  "origen": "https://www.angelitagolosinas.com.ar/grupo/free-gluten/Agua_Palau_500Cc_Cod_448_-448.shtml"
+  "origen": "https://www.angelitagolosinas.com.ar/grupo/free-gluten/Agua_Palau_500Cc_Cod_448_-448.shtml",
+  "categoria": "Aguas"
  },
  {
   "nombre": "agua villavicencio 2 l",
   "ean": null,
   "foto": "/img/productos/stock/agua-villavicencio-2-l.jpg",
-  "origen": "https://diaonline.supermercadosdia.com.ar/agua-sin-gas-villavicencio-2-lt-298974/p"
+  "origen": "https://diaonline.supermercadosdia.com.ar/agua-sin-gas-villavicencio-2-lt-298974/p",
+  "categoria": "Aguas"
  },
  {
   "nombre": "agua villavicencio 500ml",
   "ean": null,
   "foto": "/img/productos/stock/agua-villavicencio-500ml.jpg",
-  "origen": "https://vinotecamasis.com.ar/producto/agua-villavicencio-500ml-sin-gas/"
+  "origen": "https://vinotecamasis.com.ar/producto/agua-villavicencio-500ml-sin-gas/",
+  "categoria": "Aguas"
  },
  {
   "nombre": "AGUMA CF",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "AGUMA MB",
   "ean": "7798145640153",
   "foto": "/img/productos/stock/aguma-mb.jpg",
-  "origen": "https://winecellar.vn/ruou-vang-argentina/aruma-malbec/"
+  "origen": "https://winecellar.vn/ruou-vang-argentina/aruma-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "AIREADOR DE CATADOR",
   "ean": null,
   "foto": "/img/productos/stock/aireador-de-catador.jpg",
-  "origen": "https://articulo.mercadolibre.cl/MLC-2935333790-aireador-de-vinos-oxigenador-vidrio-decantador-gota-cristal-decantador-vino-_JM"
+  "origen": "https://articulo.mercadolibre.cl/MLC-2935333790-aireador-de-vinos-oxigenador-vidrio-decantador-gota-cristal-decantador-vino-_JM",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "AIREADOR VINO GADNIC",
   "ean": null,
   "foto": "/img/productos/stock/aireador-vino-gadnic.jpg",
-  "origen": "https://www.bidcom.com.ar/aireadores-de-vino/aireador-de-vino-gadnic-decantador-premium"
+  "origen": "https://www.bidcom.com.ar/aireadores-de-vino/aireador-de-vino-gadnic-decantador-premium",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "ALAMBRADO BLANC DE BLANCS",
   "ean": "7791728234589",
   "foto": "/img/productos/stock/alambrado-blanc-de-blancs.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/esp-alambrado-blanc-de-blancs/"
+  "origen": "https://vinotecacampos.com.ar/producto/esp-alambrado-blanc-de-blancs/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "ALAMBRADO MB",
   "ean": "7791728002690",
   "foto": "/img/productos/stock/alambrado-mb.jpg",
-  "origen": "https://mercadodelago.com.ar/producto/alambrado-malbec-750ml/"
+  "origen": "https://mercadodelago.com.ar/producto/alambrado-malbec-750ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ALAMO MB ROSADO",
   "ean": null,
   "foto": "/img/productos/stock/alamo-mb-rosado.jpg",
-  "origen": "https://www.arflina.com/Productos/2742/Vino-Rosado-Alamos-Malbec-Rose-750ml"
+  "origen": "https://www.arflina.com/Productos/2742/Vino-Rosado-Alamos-Malbec-Rose-750ml",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "ALAMOS CS",
   "ean": "7794450000798",
   "foto": "/img/productos/stock/alamos-cs.jpg",
-  "origen": "https://www.walmart.com.mx/ip/vino-tinto-alamos-cabernet-sauvignon-750-ml/00779445000806"
+  "origen": "https://www.walmart.com.mx/ip/vino-tinto-alamos-cabernet-sauvignon-750-ml/00779445000806",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ALAMOS MB",
   "ean": "7794450000781",
   "foto": "/img/productos/stock/alamos-mb.jpg",
-  "origen": "https://www.bebiendoestrellas.com.ar/productos/vino-alamos-malbec-750-ml/"
+  "origen": "https://www.bebiendoestrellas.com.ar/productos/vino-alamos-malbec-750-ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ALAMOS PN RVA",
   "ean": null,
   "foto": "/img/productos/stock/alamos-pn-rva.jpg",
-  "origen": "https://www.amprowine.com.ar/producto/alamos-reserva-pinot-noir/"
+  "origen": "https://www.amprowine.com.ar/producto/alamos-reserva-pinot-noir/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ALARIS CS",
   "ean": "-",
   "foto": "/img/productos/stock/alaris-cs.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/alaris-cabernet-sauvignon/"
+  "origen": "https://vinotecacampos.com.ar/producto/alaris-cabernet-sauvignon/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ALBAROSSA MB",
   "ean": "656750788448",
   "foto": "/img/productos/stock/albarossa-mb.jpg",
-  "origen": "https://lacasasoria.com.ar/producto/malbec-bodega-albarossa/"
+  "origen": "https://lacasasoria.com.ar/producto/malbec-bodega-albarossa/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ALBAROSSA MB CRIANZA",
   "ean": "656750788486",
   "foto": "/img/productos/stock/albarossa-mb-crianza.jpg",
-  "origen": "https://lacasasoria.com.ar/producto/malbec-bodega-albarossa/"
+  "origen": "https://lacasasoria.com.ar/producto/malbec-bodega-albarossa/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ALBAROSSA TORRONTES",
   "ean": "656750788455",
   "foto": "/img/productos/stock/albarossa-torrontes.jpg",
-  "origen": "https://lacasasoria.com.ar/producto/torrontes-dulce-2022-bodega-albarossa/"
+  "origen": "https://lacasasoria.com.ar/producto/torrontes-dulce-2022-bodega-albarossa/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ALBAROSSA TORRONTES DULCE",
   "ean": "656750788455",
   "foto": "/img/productos/stock/albarossa-torrontes-dulce.jpg",
-  "origen": "https://lacasasoria.com.ar/producto/torrontes-dulce-2022-bodega-albarossa/"
+  "origen": "https://lacasasoria.com.ar/producto/torrontes-dulce-2022-bodega-albarossa/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ALDEBARAN MB RVA",
   "ean": "7798161500288",
   "foto": "/img/productos/stock/aldebaran-mb-rva.jpg",
-  "origen": "https://www.lodegranado.com.ar/productos/vino-malbec-aldebaran-14w1e/"
+  "origen": "https://www.lodegranado.com.ar/productos/vino-malbec-aldebaran-14w1e/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ALFAJOR DUBAI PISTACHO PORTAL DEL VIENTO",
   "ean": null,
   "foto": "/img/productos/stock/alfajor-dubai-pistacho-portal-del-viento.jpg",
-  "origen": "https://www.mercadolibre.com.ar/alfajores-premium-surtidos-portal-del-viento-x-12-u/up/MLAU120824121"
+  "origen": "https://www.mercadolibre.com.ar/alfajores-premium-surtidos-portal-del-viento-x-12-u/up/MLAU120824121",
+  "categoria": "Alfajores"
  },
  {
   "nombre": "ALFAJOR PORTAL DEL VIENTO",
   "ean": null,
   "foto": "/img/productos/stock/alfajor-portal-del-viento.jpg",
-  "origen": "https://www.alfajor-argentino.com.ar/p-112_alfajor_portal-del-viento"
+  "origen": "https://www.alfajor-argentino.com.ar/p-112_alfajor_portal-del-viento",
+  "categoria": "Alfajores"
  },
  {
   "nombre": "ALMA NEGRA BLANCO",
   "ean": "7798126080343",
   "foto": "/img/productos/stock/alma-negra-blanco.jpg",
-  "origen": "https://www.mercadolibre.com.uy/vino-alma-negra-blanco-de-ernesto-catena-750-ml/p/MLU21806551"
+  "origen": "https://www.mercadolibre.com.uy/vino-alma-negra-blanco-de-ernesto-catena-750-ml/p/MLU21806551",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ALMA NEGRA ESPUMANTE ROSADO BRUT NATURE",
   "ean": "7798126082903",
   "foto": "/img/productos/stock/alma-negra-espumante-rosado-brut-nature.jpg",
-  "origen": "https://www.amprowine.com.ar/producto/alma-negra-brut-nature-rose-750-cc/"
+  "origen": "https://www.amprowine.com.ar/producto/alma-negra-brut-nature-rose-750-cc/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "ALMA NEGRA ORANGE",
   "ean": "7798126083894",
   "foto": "/img/productos/stock/alma-negra-orange.jpg",
-  "origen": "https://bodega750.com/producto/alma-negra-orange/"
+  "origen": "https://bodega750.com/producto/alma-negra-orange/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ALTO MOLINO TO",
   "ean": "742832556897",
   "foto": "/img/productos/stock/alto-molino-to.jpg",
-  "origen": "https://www.elevatedbws.com/copy-of-alto-molino-malbec.html"
+  "origen": "https://www.elevatedbws.com/copy-of-alto-molino-malbec.html",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ALTOS DEL PLATA CS",
   "ean": "7790975017020",
   "foto": "/img/productos/stock/altos-del-plata-cs.jpg",
-  "origen": "https://www.snrshopping.com/product/terrazas-de-los-andes-altos-del-plata-cabernet-sauvignon-750ml"
+  "origen": "https://www.snrshopping.com/product/terrazas-de-los-andes-altos-del-plata-cabernet-sauvignon-750ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ALTUPALKA SB EXTREMO",
   "ean": "7798187220214",
   "foto": "/img/productos/stock/altupalka-sb-extremo.jpg",
-  "origen": "https://www.winemapsalta.com.ar/vinos/vino-altupalka-sauvignon-blanc-extremo-373"
+  "origen": "https://www.winemapsalta.com.ar/vinos/vino-altupalka-sauvignon-blanc-extremo-373",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ANDELUNA 1300 CH",
   "ean": "7798116660371",
   "foto": "/img/productos/stock/andeluna-1300-ch.jpg",
-  "origen": "https://www.ventadevinoslafinca.com/producto/andeluna-1300-chardonnay-x-750-cc/"
+  "origen": "https://www.ventadevinoslafinca.com/producto/andeluna-1300-chardonnay-x-750-cc/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ANDELUNA RAICES CH",
   "ean": "7798116662221",
   "foto": "/img/productos/stock/andeluna-raices-ch.jpg",
-  "origen": "https://druiventuin.nl/product/andeluna-raices-chardonnay-2024/"
+  "origen": "https://druiventuin.nl/product/andeluna-raices-chardonnay-2024/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ANDELUNA TO DULCE",
   "ean": null,
   "foto": "/img/productos/stock/andeluna-to-dulce.jpg",
-  "origen": "https://www.jumbo.com.ar/vino-andeluna-torrontes-750cc/p"
+  "origen": "https://www.jumbo.com.ar/vino-andeluna-torrontes-750cc/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ANDES IPA ANDINA",
   "ean": null,
   "foto": "/img/productos/stock/andes-ipa-andina.jpg",
-  "origen": "https://mycava.com/products/andes-ipa-andina-beer-473-ml"
+  "origen": "https://mycava.com/products/andes-ipa-andina-beer-473-ml",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "ANDES ORO",
   "ean": null,
   "foto": "/img/productos/stock/andes-oro.jpg",
-  "origen": "https://www.masonline.com.ar/cerveza-rubia-andes-origen-oro-473-ml/p"
+  "origen": "https://www.masonline.com.ar/cerveza-rubia-andes-origen-oro-473-ml/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "ANDES ROJA",
   "ean": null,
   "foto": "/img/productos/stock/andes-roja.jpg",
-  "origen": "https://cuzcobebidas.com/categoria.php?id_cat=2&titulo=CERVEZAS"
+  "origen": "https://cuzcobebidas.com/categoria.php?id_cat=2&titulo=CERVEZAS",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "ANDES RUBIA LATA 473CL",
   "ean": null,
   "foto": "/img/productos/stock/andes-rubia-lata-473cl.jpg",
-  "origen": "https://www.masonline.com.ar/cerveza-rubia-lata-andes-473-cc-2/p"
+  "origen": "https://www.masonline.com.ar/cerveza-rubia-lata-andes-473-cc-2/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "ANGELICA ZAPATA MB",
   "ean": "7794450008275",
   "foto": "/img/productos/stock/angelica-zapata-mb.jpg",
-  "origen": "https://www.vinoxvino.com.ar/productos/angelica-zapata-malbec-2020/"
+  "origen": "https://www.vinoxvino.com.ar/productos/angelica-zapata-malbec-2020/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ANIMAL NATURAL VINOYARDS MB",
   "ean": null,
   "foto": "/img/productos/stock/animal-natural-vinoyards-mb.jpg",
-  "origen": "https://www.briosa.com.ar/productos/animal-malbec-estuche/"
+  "origen": "https://www.briosa.com.ar/productos/animal-malbec-estuche/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ANIMAL ORGANICO EB",
   "ean": "7798126082927",
   "foto": "/img/productos/stock/animal-organico-eb.jpg",
-  "origen": "https://vinotecamasis.com.ar/producto/espumante-animal-extra-brut/"
+  "origen": "https://vinotecamasis.com.ar/producto/espumante-animal-extra-brut/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "ANIS SAN VICENTE 1LT",
   "ean": "7790121000340",
   "foto": "/img/productos/stock/anis-san-vicente-1lt.jpg",
-  "origen": "https://mayoristapatagonia.com/producto/petacas-san-vicente-12-x-200-cc-anis/"
+  "origen": "https://mayoristapatagonia.com/producto/petacas-san-vicente-12-x-200-cc-anis/",
+  "categoria": "Licores"
  },
  {
   "nombre": "ANKO TO",
   "ean": "7798185961577",
   "foto": "/img/productos/stock/anko-to.jpg",
-  "origen": "https://www.viniaurbana.com.ar/producto/anko-torrontes/"
+  "origen": "https://www.viniaurbana.com.ar/producto/anko-torrontes/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ANTROPO CF-CS blend",
   "ean": "658325407174",
   "foto": "/img/productos/stock/antropo-cf-cs-blend.jpg",
-  "origen": "https://tienda.susanabalbowines.com.ar/products/crios-cabernet-franc"
+  "origen": "https://tienda.susanabalbowines.com.ar/products/crios-cabernet-franc",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ANTROPO BLEND RVA MB CF",
   "ean": "658325407198",
   "foto": "/img/productos/stock/antropo-blend-rva-mb-cf.jpg",
-  "origen": "https://www.cellartracker.com/wine.asp?iWine=5565707"
+  "origen": "https://www.cellartracker.com/wine.asp?iWine=5565707",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ANTROPO MAROTE MALBEC",
   "ean": "658325407174",
   "foto": "/img/productos/stock/antropo-marote-malbec.jpg",
-  "origen": "https://tienda.aldosvinoteca.com/products/marote-malbec-2024"
+  "origen": "https://tienda.aldosvinoteca.com/products/marote-malbec-2024",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ANTROPO MAROTE MARSELAN",
   "ean": "658325407174",
   "foto": "/img/productos/stock/antropo-marote-marselan.jpg",
-  "origen": "https://jarillawines.com/antropo-wines/"
+  "origen": "https://jarillawines.com/antropo-wines/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ANTROPO NARANJO (LIO DE LIAS)",
   "ean": "658325407181",
   "foto": "/img/productos/stock/antropo-naranjo-lio-de-lias.jpg",
-  "origen": "https://brutbebidas.com.ar/productos/antropo-lio-de-lias-naranjo-torrontes-93pts/"
+  "origen": "https://brutbebidas.com.ar/productos/antropo-lio-de-lias-naranjo-torrontes-93pts/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "APEROL",
   "ean": "7891136057029",
   "foto": "/img/productos/stock/aperol.jpg",
-  "origen": "https://www.freepik.es/fotos-premium/aperol-spritz-aislado-sobre-fondo-blanco_248084874.htm"
+  "origen": "https://www.freepik.es/fotos-premium/aperol-spritz-aislado-sobre-fondo-blanco_248084874.htm",
+  "categoria": "Aperitivos y vermut"
  },
  {
   "nombre": "ARGANA CH",
   "ean": "-",
   "foto": "/img/productos/stock/argana-ch.jpg",
-  "origen": "https://sumastore.com.ar/producto/argana-chardonnay/"
+  "origen": "https://sumastore.com.ar/producto/argana-chardonnay/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ARGANA CF",
   "ean": "-",
   "foto": "/img/productos/stock/argana-cf.jpg",
-  "origen": "https://sumastore.com.ar/producto/argana-reserva-cabernet-sauvignon/"
+  "origen": "https://sumastore.com.ar/producto/argana-reserva-cabernet-sauvignon/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ARGANA CS",
   "ean": "-",
   "foto": "/img/productos/stock/argana-cs.jpg",
-  "origen": "https://www.mercadolibre.com.ar/vino-argana-cabernet-sauvignon-750ml-caja-x-6-botellas/up/MLAU293529786"
+  "origen": "https://www.mercadolibre.com.ar/vino-argana-cabernet-sauvignon-750ml-caja-x-6-botellas/up/MLAU293529786",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ARGANA ROSADO",
   "ean": "7798184920032",
   "foto": "/img/productos/stock/argana-rosado.jpg",
-  "origen": "https://www.lasdepichi.com/vino-rosado/"
+  "origen": "https://www.lasdepichi.com/vino-rosado/",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "ARGANA SY",
   "ean": "7798184920094",
   "foto": "/img/productos/stock/argana-sy.jpg",
-  "origen": "https://www.mercadolibre.com.ar/vino-syrah-argana-x6-mas-chocolate-la-goulue-regalo/up/MLAU227864166"
+  "origen": "https://www.mercadolibre.com.ar/vino-syrah-argana-x6-mas-chocolate-la-goulue-regalo/up/MLAU227864166",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ARGANAX2 VINOS",
   "ean": "-",
   "foto": "/img/productos/stock/arganax2-vinos.jpg",
-  "origen": "https://www.mercadolibre.com.ar/vino-malbec-reserva-bodega-argana-x6-unidades/up/MLAU254015056"
+  "origen": "https://www.mercadolibre.com.ar/vino-malbec-reserva-bodega-argana-x6-unidades/up/MLAU254015056",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ATAMISQUE ASSAMBLAGE",
   "ean": "7798143820250",
   "foto": "/img/productos/stock/atamisque-assamblage.jpg",
-  "origen": "https://www.tradicionvinos.com.ar/producto/vino-atamisque-assamblage-750ml/"
+  "origen": "https://www.tradicionvinos.com.ar/producto/vino-atamisque-assamblage-750ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ATAMISQUE MB",
   "ean": null,
   "foto": "/img/productos/stock/atamisque-mb.jpg",
-  "origen": "https://thewineguy.ro/produs/bodegas-atamisque-malbec/"
+  "origen": "https://thewineguy.ro/produs/bodegas-atamisque-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "AUM TORRONTES SECO LUNA DE CUARZO",
   "ean": null,
   "foto": "/img/productos/stock/aum-torrontes-seco-luna-de-cuarzo.jpg",
-  "origen": "https://pachamamaflavors.com/producto/vinos-rosados/luna-de-cuarzo-aum-rosado/"
+  "origen": "https://pachamamaflavors.com/producto/vinos-rosados/luna-de-cuarzo-aum-rosado/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "AVATAR TO",
   "ean": "7793918001681",
   "foto": "/img/productos/stock/avatar-to.jpg",
-  "origen": "https://argentina.guides.winefolly.com/wines/torrontes/"
+  "origen": "https://argentina.guides.winefolly.com/wines/torrontes/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "Bag in box DUO ROSE SB LAS PERDICES",
   "ean": "7798123974911",
   "foto": "/img/productos/stock/bag-in-box-duo-rose-sb-las-perdices.jpg",
-  "origen": "https://casadevinosmendoza.com.ar/producto/bag-in-box-duo-reserva-vino-rose-sauvignon-blanc/"
+  "origen": "https://casadevinosmendoza.com.ar/producto/bag-in-box-duo-reserva-vino-rose-sauvignon-blanc/",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "BAILEYS` ORIGINAL",
   "ean": "5011013100132",
   "foto": "/img/productos/stock/baileys-original.jpg",
-  "origen": "https://www.cervezastore.com.ar/productos/baileys-original/"
+  "origen": "https://www.cervezastore.com.ar/productos/baileys-original/",
+  "categoria": "Licores"
  },
  {
   "nombre": "BARON B BRUT ROSE",
   "ean": "7790975194417",
   "foto": "/img/productos/stock/baron-b-brut-rose.jpg",
-  "origen": "https://www.grupoelnene.com.ar/champagne-baron-b-brut-rose-x750ml/p"
+  "origen": "https://www.grupoelnene.com.ar/champagne-baron-b-brut-rose-x750ml/p",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "BENEGAS LYNCH CS",
   "ean": null,
   "foto": "/img/productos/stock/benegas-lynch-cs.jpg",
-  "origen": "https://www.instacart.com/products/1562201-bodegas-benegas-cabernet-sauvignon-2009-750-ml"
+  "origen": "https://www.instacart.com/products/1562201-bodegas-benegas-cabernet-sauvignon-2009-750-ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "BENEGAS LYNCH MB",
   "ean": null,
   "foto": "/img/productos/stock/benegas-lynch-mb.jpg",
-  "origen": "https://fansdelvino.com.ar/malbec/4086-vino-malbec-benegas-lynch-750-ml-7798093272543.html"
+  "origen": "https://fansdelvino.com.ar/malbec/4086-vino-malbec-benegas-lynch-750-ml-7798093272543.html",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "BIANCHI IV GENERACION MB",
   "ean": null,
   "foto": "/img/productos/stock/bianchi-iv-generacion-mb.jpg",
-  "origen": "https://debarricas.com.ar/producto/bianchi-iv-generacion-malbec/"
+  "origen": "https://debarricas.com.ar/producto/bianchi-iv-generacion-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "BIDON DE AGUA 6L",
   "ean": null,
   "foto": "/img/productos/stock/bidon-de-agua-6l.jpg",
-  "origen": "https://www.agualacampana.com/product/bidon-de-agua-purificada-6lt"
+  "origen": "https://www.agualacampana.com/product/bidon-de-agua-purificada-6lt",
+  "categoria": "Aguas"
  },
  {
   "nombre": "BORGUETTI",
   "ean": "7790290000332",
   "foto": "/img/productos/stock/borguetti.jpg",
-  "origen": "https://www.mercadolibre.com.ar/licor-borghetti-de-cafe-espresso-por-2nds-x700-borguetti--/up/MLAU238808351"
+  "origen": "https://www.mercadolibre.com.ar/licor-borghetti-de-cafe-espresso-por-2nds-x700-borguetti--/up/MLAU238808351",
+  "categoria": "Licores"
  },
  {
   "nombre": "BOX CAJA SOMBRERO CON BILLETERA",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Cajas y estuches"
  },
  {
   "nombre": "BRAHMA LATA 473CM",
   "ean": null,
   "foto": "/img/productos/stock/brahma-lata-473cm.jpg",
-  "origen": "https://www.vitobebidas.com/productos/brahma-473cc/"
+  "origen": "https://www.vitobebidas.com/productos/brahma-473cc/",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "BRAMARE MB VALLE DE UCO",
   "ean": "7798145140332",
   "foto": "/img/productos/stock/bramare-mb-valle-de-uco.jpg",
-  "origen": "https://www.bebidaonline.com.br/vinho-bramare-valle-de-uco-malbec-750ml"
+  "origen": "https://www.bebidaonline.com.br/vinho-bramare-valle-de-uco-malbec-750ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "BRIGHTON LONDON DRY",
   "ean": null,
   "foto": "/img/productos/stock/brighton-london-dry.jpg",
-  "origen": "https://musters.com.ar/producto/brighton-london-dry/"
+  "origen": "https://musters.com.ar/producto/brighton-london-dry/",
+  "categoria": "Gin"
  },
  {
   "nombre": "BUDEGUER 4000 MB BLUE",
   "ean": "7798080492343",
   "foto": "/img/productos/stock/budeguer-4000-mb-blue.jpg",
-  "origen": "https://fansdelvino.com.ar/malbec/16953-vino-malbec-budeguer-4000-gran-reserva-750-ml-7798080490783.html"
+  "origen": "https://fansdelvino.com.ar/malbec/16953-vino-malbec-budeguer-4000-gran-reserva-750-ml-7798080490783.html",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "BUDWEISER Lata 473 ML",
   "ean": null,
   "foto": "/img/productos/stock/budweiser-lata-473-ml.jpg",
-  "origen": "https://www.supertem.com.br/cerveja-budweiser-lata-473ml/p"
+  "origen": "https://www.supertem.com.br/cerveja-budweiser-lata-473ml/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "BUHERO FERNET",
   "ean": null,
   "foto": "/img/productos/stock/buhero-fernet.jpg",
-  "origen": "https://www.cofas.com.uy/producto/fernet-buhero-700-ml/"
+  "origen": "https://www.cofas.com.uy/producto/fernet-buhero-700-ml/",
+  "categoria": "Fernet"
  },
  {
   "nombre": "CABALLERO CS",
   "ean": "7790470051000",
   "foto": "/img/productos/stock/caballero-cs.jpg",
-  "origen": "https://licoreriadisenzo.pe/producto/vino-caballero-de-la-cepa-cabernet-sauvignon-750-ml/"
+  "origen": "https://licoreriadisenzo.pe/producto/vino-caballero-de-la-cepa-cabernet-sauvignon-750-ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CACHACA",
   "ean": "-",
   "foto": "/img/productos/stock/cachaca.jpg",
-  "origen": "https://unwindbottleshop.com/products/cachaca-51-rum-white-750ml"
+  "origen": "https://unwindbottleshop.com/products/cachaca-51-rum-white-750ml",
+  "categoria": "Ron"
  },
  {
   "nombre": "CAJA ESTUCHE PLEGABLE X1",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Cajas y estuches"
  },
  {
   "nombre": "CAJA ESTUCHE PLEGABLE X2",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Cajas y estuches"
  },
  {
   "nombre": "CAJA ESTUCHE PLEGABLE X3",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Cajas y estuches"
  },
  {
   "nombre": "CAJA PARA COPA O PARA GIN",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Cajas y estuches"
  },
  {
   "nombre": "CAJA PLEGABLE X4",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Cajas y estuches"
  },
  {
   "nombre": "CALIFORNIA OPORTO",
   "ean": null,
   "foto": "/img/productos/stock/california-oporto.jpg",
-  "origen": "https://www.bodegasalianza.com/vino-california"
+  "origen": "https://www.bodegasalianza.com/vino-california",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CALLIA ESPUMANTE TARDIO DULCE NATURAL",
   "ean": "-",
   "foto": "/img/productos/stock/callia-espumante-tardio-dulce-natural.jpg",
-  "origen": "https://www.masonline.com.ar/vino-dulce-natural-amable-tardio-callia-750-cc-2/p"
+  "origen": "https://www.masonline.com.ar/vino-dulce-natural-amable-tardio-callia-750-cc-2/p",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "CAÑA RANCHO",
   "ean": null,
   "foto": "/img/productos/stock/cana-rancho.jpg",
-  "origen": "https://www.mercadolibre.com.ar/aguardiente-cana-rancho-con-miel-argentino-caja-x12u-950ml/p/MLA2042282322"
+  "origen": "https://www.mercadolibre.com.ar/aguardiente-cana-rancho-con-miel-argentino-caja-x12u-950ml/p/MLA2042282322",
+  "categoria": "Ron"
  },
  {
   "nombre": "CARPANO BLANCO",
   "ean": "-",
   "foto": "/img/productos/stock/carpano-blanco.jpg",
-  "origen": "https://www.campoluzenoteca.com/carpano-bianco-1-lto-5936.html"
+  "origen": "https://www.campoluzenoteca.com/carpano-bianco-1-lto-5936.html",
+  "categoria": "Aperitivos y vermut"
  },
  {
   "nombre": "CARPANO ROSSO",
   "ean": "7790290008192",
   "foto": "/img/productos/stock/carpano-rosso.jpg",
-  "origen": "https://www.grupoelnene.com.ar/aperitivo-carpano-rosso-x950ml/p"
+  "origen": "https://www.grupoelnene.com.ar/aperitivo-carpano-rosso-x950ml/p",
+  "categoria": "Aperitivos y vermut"
  },
  {
   "nombre": "CASILLERO DEL DIABLO BLEND",
   "ean": "7798039599420",
   "foto": "/img/productos/stock/casillero-del-diablo-blend.jpg",
-  "origen": "https://infocode.io/01/08445077002410"
+  "origen": "https://infocode.io/01/08445077002410",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CATALPA CH",
   "ean": null,
   "foto": "/img/productos/stock/catalpa-ch.jpg",
-  "origen": "https://www.tradicionvinos.com.ar/producto/vino-catalpa-chardonnay-750ml/"
+  "origen": "https://www.tradicionvinos.com.ar/producto/vino-catalpa-chardonnay-750ml/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "CAVA DON CARLOS MB",
   "ean": null,
   "foto": "/img/productos/stock/cava-don-carlos-mb.jpg",
-  "origen": "https://neptunobebidas.com/producto/cavas-don-carlos-malbec/"
+  "origen": "https://neptunobebidas.com/producto/cavas-don-carlos-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CAVAS DON CARLOS BLANCO DULCE NATURAL",
   "ean": null,
   "foto": "/img/productos/stock/cavas-don-carlos-blanco-dulce-natural.jpg",
-  "origen": "https://maxiconsumo.com/sucursal_mar_del_plata/vino-cavas-san-julian-clasico-blanco-dulce-750-cc-16645.html"
+  "origen": "https://maxiconsumo.com/sucursal_mar_del_plata/vino-cavas-san-julian-clasico-blanco-dulce-750-cc-16645.html",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "CAYADO CS",
   "ean": "7798071031124",
   "foto": "/img/productos/stock/cayado-cs.jpg",
-  "origen": "https://donvino.com.ar/producto/eduardo-vidal-cayado-sauvignon-blanc/"
+  "origen": "https://donvino.com.ar/producto/eduardo-vidal-cayado-sauvignon-blanc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CEPITA DURAZNO",
   "ean": null,
   "foto": "/img/productos/stock/cepita-durazno.jpg",
-  "origen": "https://ideasysabores.com.ar/tienda-2/cepita-durazno-1l/"
+  "origen": "https://ideasysabores.com.ar/tienda-2/cepita-durazno-1l/",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "CHACABUCO MB",
   "ean": "7791843011393",
   "foto": "/img/productos/stock/chacabuco-mb.jpg",
-  "origen": "https://vinosdelmundo.com.uy/producto/chacabuco-malbec-750ml/"
+  "origen": "https://vinosdelmundo.com.uy/producto/chacabuco-malbec-750ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CHACABUCO TO",
   "ean": "7791843011638",
   "foto": "/img/productos/stock/chacabuco-to.jpg",
-  "origen": "https://www.jumbo.com.ar/vino-chacabuco-torrontes-750cc/p"
+  "origen": "https://www.jumbo.com.ar/vino-chacabuco-torrontes-750cc/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "CHANDON DELICE 375 ML",
   "ean": "-",
   "foto": "/img/productos/stock/chandon-delice-375-ml.jpg",
-  "origen": "https://kanavinos.com.mx/categoria-producto/vinos/"
+  "origen": "https://kanavinos.com.mx/categoria-producto/vinos/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "CHANDON DELICE 750 ML",
   "ean": "7790975198651",
   "foto": "/img/productos/stock/chandon-delice-750-ml.jpg",
-  "origen": "https://kanavinos.com.mx/categoria-producto/vinos/"
+  "origen": "https://kanavinos.com.mx/categoria-producto/vinos/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "CHANDON ROSE DELICE",
   "ean": null,
   "foto": "/img/productos/stock/chandon-rose-delice.jpg",
-  "origen": "https://sebarios.com.ar/chandon-presenta-su-nuevo-delice-rose/"
+  "origen": "https://sebarios.com.ar/chandon-presenta-su-nuevo-delice-rose/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "CHAÑARMUYO CLASICO MB",
   "ean": "7798128819736",
   "foto": "/img/productos/stock/chanarmuyo-clasico-mb.jpg",
-  "origen": "https://tienda.soysantander.com.uy/catalogo/vino-chanarmuyo-clasico-malbec-750-ml_VCHCM750_4085"
+  "origen": "https://tienda.soysantander.com.uy/catalogo/vino-chanarmuyo-clasico-malbec-750-ml_VCHCM750_4085",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CHAPA CHICA",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "CHAPA GRANDE",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "CHAPA MEDIANA",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "CHICO ZOSSI MB RVA",
   "ean": null,
   "foto": "/img/productos/stock/chico-zossi-mb-rva.jpg",
-  "origen": "https://www.chicozossi.com.ar/"
+  "origen": "https://www.chicozossi.com.ar/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CHICO ZOSSI TORRONTES",
   "ean": null,
   "foto": "/img/productos/stock/chico-zossi-torrontes.jpg",
-  "origen": "https://www.chicozossi.com.ar/"
+  "origen": "https://www.chicozossi.com.ar/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "CHIVAS 12 AÑOS BOTELLA 1LT",
   "ean": "080432400432",
   "foto": "/img/productos/stock/chivas-12-anos-botella-1lt.jpg",
-  "origen": "https://entrelatas.cl/products/whisky-chivas-regal-12-anos-1-litro"
+  "origen": "https://entrelatas.cl/products/whisky-chivas-regal-12-anos-1-litro",
+  "categoria": "Whisky"
  },
  {
   "nombre": "CHIVAS REGAL EXTRA 13 YEAR 700ML",
   "ean": "5000299611104",
   "foto": "/img/productos/stock/chivas-regal-extra-13-year-700ml.jpg",
-  "origen": "https://www.snrshopping.com/product/liquor-1/chivas-regal-extra-aged-13-years-sherry-cask-blended-scotch-whisky-700ml"
+  "origen": "https://www.snrshopping.com/product/liquor-1/chivas-regal-extra-aged-13-years-sherry-cask-blended-scotch-whisky-700ml",
+  "categoria": "Whisky"
  },
  {
   "nombre": "CHORIZOS LA ANTONIA 500GRS APROX",
   "ean": null,
   "foto": "/img/productos/stock/chorizos-la-antonia-500grs-aprox.jpg",
-  "origen": "https://www.deliciasdelapradera.com/producto/chorizo-de-antaño-x-500-g"
+  "origen": "https://www.deliciasdelapradera.com/producto/chorizo-de-antaño-x-500-g",
+  "categoria": "Almacén"
  },
  {
   "nombre": "CIRCUS MB CLASICO",
   "ean": null,
   "foto": "/img/productos/stock/circus-mb-clasico.jpg",
-  "origen": "https://www.dibeal.com/producto/circus-malbec/"
+  "origen": "https://www.dibeal.com/producto/circus-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CIRCUS ROBLE MB",
   "ean": null,
   "foto": "/img/productos/stock/circus-roble-mb.jpg",
-  "origen": "https://precialo.com.ar/p/vino-tinto-circus-roble-malbec-750-ml"
+  "origen": "https://precialo.com.ar/p/vino-tinto-circus-roble-malbec-750-ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "COCA COLA ZERO 2L",
   "ean": null,
   "foto": "/img/productos/stock/coca-cola-zero-2l.jpg",
-  "origen": "https://depositphotos.com/es/photos/coca-cola-zero.html"
+  "origen": "https://depositphotos.com/es/photos/coca-cola-zero.html",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "COCA COMUN 2.5L",
   "ean": "7790895005794",
   "foto": "/img/productos/stock/coca-comun-2-5l.jpg",
-  "origen": "https://elgranahorro.com.gt/?product=coca-cola-original-2-5l"
+  "origen": "https://elgranahorro.com.gt/?product=coca-cola-original-2-5l",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "COGNAC VIEJO GABRIEL",
   "ean": "7798112630422",
   "foto": "/img/productos/stock/cognac-viejo-gabriel.jpg",
-  "origen": "https://sebarios.com.ar/jorge-rubio-relanza-su-brandy-viejo-gabriel/"
+  "origen": "https://sebarios.com.ar/jorge-rubio-relanza-su-brandy-viejo-gabriel/",
+  "categoria": "Licores"
  },
  {
   "nombre": "CONEJO VERDE BLANC DE BLANCS",
   "ean": "7791843020753",
   "foto": "/img/productos/stock/conejo-verde-blanc-de-blancs.jpg",
-  "origen": "https://www.disco.com.ar/vino-conejo-verde-blanc-de-blancs-750-ml/p"
+  "origen": "https://www.disco.com.ar/vino-conejo-verde-blanc-de-blancs-750-ml/p",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "CONEJO VERDE ESPUMANTE ROSE BRUT",
   "ean": "7791843023051",
   "foto": "/img/productos/stock/conejo-verde-espumante-rose-brut.jpg",
-  "origen": "https://familiafalasco.com/collections/conejo-verde"
+  "origen": "https://familiafalasco.com/collections/conejo-verde",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "CONEJO VERDE ROSADO",
   "ean": null,
   "foto": "/img/productos/stock/conejo-verde-rosado.jpg",
-  "origen": "https://www.tiendainglesa.com.uy/supermercado/vino-conejo-verde-rose-750-ml.producto?1596661"
+  "origen": "https://www.tiendainglesa.com.uy/supermercado/vino-conejo-verde-rose-750-ml.producto?1596661",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "CONTRAMANO NARANJO",
   "ean": null,
   "foto": "/img/productos/stock/contramano-naranjo.jpg",
-  "origen": "https://barondelvino.com/tienda/vino-rosado/a-contramano-naranajo/"
+  "origen": "https://barondelvino.com/tienda/vino-rosado/a-contramano-naranajo/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "CONTRAVIENTO ACETO BALSAMICO",
   "ean": null,
   "foto": "/img/productos/stock/contraviento-aceto-balsamico.jpg",
-  "origen": "https://www.jumbo.com.ar/aceto-balsamico-x-250-ml-contraviento/p"
+  "origen": "https://www.jumbo.com.ar/aceto-balsamico-x-250-ml-contraviento/p",
+  "categoria": "Almacén"
  },
  {
   "nombre": "COPA BRUNELLO 490ml",
   "ean": "7891155047131",
   "foto": "/img/productos/stock/copa-brunello-490ml.jpg",
-  "origen": "https://www.abastehogar.com/index.php?route=product/product&product_id=636"
+  "origen": "https://www.abastehogar.com/index.php?route=product/product&product_id=636",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "COPA CHAMPAGNE WINDSOR 210",
   "ean": "-",
   "foto": "/img/productos/stock/copa-champagne-windsor-210.jpg",
-  "origen": "https://www.stock.com.py/products/59265-copa-pchampagne-windsor-210ml-nadir-ref-7828.aspx"
+  "origen": "https://www.stock.com.py/products/59265-copa-pchampagne-windsor-210ml-nadir-ref-7828.aspx",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "COPON DE GIN",
   "ean": "-",
   "foto": "/img/productos/stock/copon-de-gin.jpg",
-  "origen": "https://www.mercadolibre.com.ar/copa-copon-gin-tonic-rona-780cc-cristal-tragos-bar-x1-uni/p/MLA22777282"
+  "origen": "https://www.mercadolibre.com.ar/copa-copon-gin-tonic-rona-780cc-cristal-tragos-bar-x1-uni/p/MLA22777282",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "CORDERO CON PIEL DE LOBO MB",
   "ean": "7798353194653",
   "foto": "/img/productos/stock/cordero-con-piel-de-lobo-mb.jpg",
-  "origen": "https://www.hiperideal.com.br/vinho-tinto-argentino-cordero-con-piel-de-lobo-gran-malbec-750ml-2203348/p"
+  "origen": "https://www.hiperideal.com.br/vinho-tinto-argentino-cordero-con-piel-de-lobo-gran-malbec-750ml-2203348/p",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CORONA PORRON 330 CC",
   "ean": null,
   "foto": "/img/productos/stock/corona-porron-330-cc.jpg",
-  "origen": "https://margherita.com.ar/producto/porron-corona-330-ml/"
+  "origen": "https://margherita.com.ar/producto/porron-corona-330-ml/",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "CORONA BOTELLA 710",
   "ean": null,
   "foto": "/img/productos/stock/corona-botella-710.jpg",
-  "origen": "https://www.superseis.com.py/product/281304-cerveza-extra-en-botella-corona-710-ml"
+  "origen": "https://www.superseis.com.py/product/281304-cerveza-extra-en-botella-corona-710-ml",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "CROTTA JEREZ",
   "ean": "7794068001064",
   "foto": "/img/productos/stock/crotta-jerez.jpg",
-  "origen": "https://www.jumbo.com.ar/vino-licoroso-jeres-crotta-botella-750-ml/p"
+  "origen": "https://www.jumbo.com.ar/vino-licoroso-jeres-crotta-botella-750-ml/p",
+  "categoria": "Aperitivos y vermut"
  },
  {
   "nombre": "CROTTA PATERO TINTO DULCE",
   "ean": null,
   "foto": "/img/productos/stock/crotta-patero-tinto-dulce.jpg",
-  "origen": "https://www.botellonbebidas.com.ar/vinos/tintos/patero-crotta-tinto-dulce-x1250cc.html"
+  "origen": "https://www.botellonbebidas.com.ar/vinos/tintos/patero-crotta-tinto-dulce-x1250cc.html",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CUATRO MONOS LOCOS MB",
   "ean": "7798162671314",
   "foto": "/img/productos/stock/cuatro-monos-locos-mb.jpg",
-  "origen": "https://laprovedeampip.com.ar/producto/vino-cuatro-monos-locos/"
+  "origen": "https://laprovedeampip.com.ar/producto/vino-cuatro-monos-locos/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "CUSENIER HUEVO",
   "ean": "7792410008051",
   "foto": "/img/productos/stock/cusenier-huevo.jpg",
-  "origen": "https://www.casaamericana.com.py/producto/licor-cusenier-huevo-700ml"
+  "origen": "https://www.casaamericana.com.py/producto/licor-cusenier-huevo-700ml",
+  "categoria": "Licores"
  },
  {
   "nombre": "CUSENIER LICOR CHOCOLATE",
   "ean": "7792410008105",
   "foto": "/img/productos/stock/cusenier-licor-chocolate.jpg",
-  "origen": "https://distribuidoranimax.com.ar/producto/licor-cusenier-chocolate-700-ml/"
+  "origen": "https://distribuidoranimax.com.ar/producto/licor-cusenier-chocolate-700-ml/",
+  "categoria": "Licores"
  },
  {
   "nombre": "CUSENIER LICOR DULCE DE LECHE",
   "ean": null,
   "foto": "/img/productos/stock/cusenier-licor-dulce-de-leche.jpg",
-  "origen": "https://distribuidoranimax.com.ar/producto/licor-cusenier-dulce-de-leche-700-ml/"
+  "origen": "https://distribuidoranimax.com.ar/producto/licor-cusenier-dulce-de-leche-700-ml/",
+  "categoria": "Licores"
  },
  {
   "nombre": "CUSENIER MELON",
   "ean": "-",
   "foto": "/img/productos/stock/cusenier-melon.jpg",
-  "origen": "https://yaguar.com.ar/producto/licor-cusenier-melon-700cc/"
+  "origen": "https://yaguar.com.ar/producto/licor-cusenier-melon-700cc/",
+  "categoria": "Licores"
  },
  {
   "nombre": "CYNAR RECETA ORIGINAL",
   "ean": null,
   "foto": "/img/productos/stock/cynar-receta-original.jpg",
-  "origen": "https://super-uno.com.ar/producto/aperitivo-cynar-receta-original/"
+  "origen": "https://super-uno.com.ar/producto/aperitivo-cynar-receta-original/",
+  "categoria": "Aperitivos y vermut"
  },
  {
   "nombre": "DECANTADOR CHICO NADIR 950ML",
   "ean": null,
   "foto": "/img/productos/stock/decantador-chico-nadir-950ml.jpg",
-  "origen": "https://www.mercadolibre.com.ar/decantador-decanter-malbec-vidrio-950ml-para-vino-nadir/up/MLAU3093837388"
+  "origen": "https://www.mercadolibre.com.ar/decantador-decanter-malbec-vidrio-950ml-para-vino-nadir/up/MLAU3093837388",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "DESATA TO DULCE LUNA DE CUARZO",
   "ean": null,
   "foto": "/img/productos/stock/desata-to-dulce-luna-de-cuarzo.jpg",
-  "origen": "https://lunea.com.ar/lunea-torrontes"
+  "origen": "https://lunea.com.ar/lunea-torrontes",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "DESQUICIADO CH",
   "ean": "7798185961089",
   "foto": "/img/productos/stock/desquiciado-ch.jpg",
-  "origen": "https://laalcoholeria.com/producto/desquiciado-2021-chardonnay/"
+  "origen": "https://laalcoholeria.com/producto/desquiciado-2021-chardonnay/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "DESQUICIADO SALVAJE CF",
   "ean": "7798185960679",
   "foto": "/img/productos/stock/desquiciado-salvaje-cf.jpg",
-  "origen": "https://musters.com.ar/producto/desquiciado-salvaje-cabernet-franc/"
+  "origen": "https://musters.com.ar/producto/desquiciado-salvaje-cabernet-franc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "DESQUICIADO SALVAJE MB",
   "ean": "7798185960556",
   "foto": "/img/productos/stock/desquiciado-salvaje-mb.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/desquiciado-salvaje-malbec/"
+  "origen": "https://vinotecacampos.com.ar/producto/desquiciado-salvaje-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "DV CATENA CS ALTAMIRA",
   "ean": null,
   "foto": "/img/productos/stock/dv-catena-cs-altamira.jpg",
-  "origen": "https://beercoffee.com.ar/producto/dv-catena-cabernet-sauvignon-nicasia-vineyard-paraje-altamira/"
+  "origen": "https://beercoffee.com.ar/producto/dv-catena-cabernet-sauvignon-nicasia-vineyard-paraje-altamira/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "DV CATENA CS MB",
   "ean": "7794450090492",
   "foto": "/img/productos/stock/dv-catena-cs-mb.jpg",
-  "origen": "https://shopee.com.br/Vinho-DV-Catena-Cabernet-Sauvignon-Malbec-750ml-i.306937859.12803874257"
+  "origen": "https://shopee.com.br/Vinho-DV-Catena-Cabernet-Sauvignon-Malbec-750ml-i.306937859.12803874257",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "EL APOSTADOR BLEND",
   "ean": "7798127631797",
   "foto": "/img/productos/stock/el-apostador-blend.jpg",
-  "origen": "https://www.superseis.com.py/product/309046-vicentin-el-apostador-vino-tinto-blend-750-ml"
+  "origen": "https://www.superseis.com.py/product/309046-vicentin-el-apostador-vino-tinto-blend-750-ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "EL DIABLO Y LA MUERTE BLEND",
   "ean": null,
   "foto": "/img/productos/stock/el-diablo-y-la-muerte-blend.jpg",
-  "origen": "https://tropillavinos.ar/product/las-perdices-el-diablo-y-la-muerte-blend/"
+  "origen": "https://tropillavinos.ar/product/las-perdices-el-diablo-y-la-muerte-blend/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "EL ENEMIGO MB",
   "ean": "-7794450000972",
   "foto": "/img/productos/stock/el-enemigo-mb.jpg",
-  "origen": "https://licorerias.com.pe/producto/vino-el-enemigo-malbec-botella-750ml/"
+  "origen": "https://licorerias.com.pe/producto/vino-el-enemigo-malbec-botella-750ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "EL RELATOR SB",
   "ean": "720665952147",
   "foto": "/img/productos/stock/el-relator-sb.jpg",
-  "origen": "https://www.walmart.com.mx/ip/vino-blanco-sierra-blanca-sauvignon-blanc-750-ml/00072439969865"
+  "origen": "https://www.walmart.com.mx/ip/vino-blanco-sierra-blanca-sauvignon-blanc-750-ml/00072439969865",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ESCORIHUELA GASCON BLEND MB-CS",
   "ean": null,
   "foto": "/img/productos/stock/escorihuela-gascon-blend-mb-cs.jpg",
-  "origen": "https://www.ventadevinoslafinca.com/producto/escorihuela-gascon-malbec-cabernet-sauvignon-750cc/"
+  "origen": "https://www.ventadevinoslafinca.com/producto/escorihuela-gascon-malbec-cabernet-sauvignon-750cc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ESCORIHUELA GASCON CF",
   "ean": null,
   "foto": "/img/productos/stock/escorihuela-gascon-cf.jpg",
-  "origen": "https://lanaval.com.mx/producto/tinto-escorihuela-gascon-cabernet-franc-750-ml/"
+  "origen": "https://lanaval.com.mx/producto/tinto-escorihuela-gascon-cabernet-franc-750-ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ESPERADO BLEND SY-C",
   "ean": "-",
   "foto": "/img/productos/stock/esperado-blend-sy-c.jpg",
-  "origen": "https://www.masonline.com.ar/vino-tinto-esperado-syrah-cabernet-750ml-2/p"
+  "origen": "https://www.masonline.com.ar/vino-tinto-esperado-syrah-cabernet-750ml-2/p",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ESPERADO CS",
   "ean": "-",
   "foto": "/img/productos/stock/esperado-cs.jpg",
-  "origen": "https://www.dinoonline.com.ar/super/producto/vino-esperado-de-callia-cabernet-sauvignon-x-750-cc/_/A-3063828-3063828-s"
+  "origen": "https://www.dinoonline.com.ar/super/producto/vino-esperado-de-callia-cabernet-sauvignon-x-750-cc/_/A-3063828-3063828-s",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ESPUMANTE ARGANA EB",
   "ean": "7981849201000",
   "foto": "/img/productos/stock/espumante-argana-eb.jpg",
-  "origen": "https://sumastore.com.ar/producto/argana-espumante-extra-brut/"
+  "origen": "https://sumastore.com.ar/producto/argana-espumante-extra-brut/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "FABRE MONTAMAYOU TERRUÑO MB RVA",
   "ean": "7798000213515",
   "foto": "/img/productos/stock/fabre-montamayou-terruno-mb-rva.jpg",
-  "origen": "https://marcelafittipaldi.com.ar/2024/06/fabre-montmayou-presenta-la-cosecha-2022-de-terruno-reserva-malbec/"
+  "origen": "https://marcelafittipaldi.com.ar/2024/06/fabre-montmayou-presenta-la-cosecha-2022-de-terruno-reserva-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FAMIGLIA BIANCHI MB",
   "ean": "7790703166532",
   "foto": "/img/productos/stock/famiglia-bianchi-mb.jpg",
-  "origen": "https://www.vinotecabuar.com/productos/famiglia-bianchi-malbec/"
+  "origen": "https://www.vinotecabuar.com/productos/famiglia-bianchi-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FAMILIA GASCON CS",
   "ean": "-",
   "foto": "/img/productos/stock/familia-gascon-cs.jpg",
-  "origen": "https://www.mercadodevinos.com.ar/vino/familia-gascon-reserva-cabernet-sauvignon/"
+  "origen": "https://www.mercadodevinos.com.ar/vino/familia-gascon-reserva-cabernet-sauvignon/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FAMILIA GASCON MB",
   "ean": "-",
   "foto": "/img/productos/stock/familia-gascon-mb.jpg",
-  "origen": "https://www.jumbo.com.ar/vino-malbec-roble-familia-gascon-750-ml-escorihuela-gascon/p"
+  "origen": "https://www.jumbo.com.ar/vino-malbec-roble-familia-gascon-750-ml-escorihuela-gascon/p",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FAUSTO MB CF RVA",
   "ean": null,
   "foto": "/img/productos/stock/fausto-mb-cf-rva.jpg",
-  "origen": "https://petitecave.com.ar/producto/fausto-malbec/"
+  "origen": "https://petitecave.com.ar/producto/fausto-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FELINO MB",
   "ean": "7798145140172",
   "foto": "/img/productos/stock/felino-mb.jpg",
-  "origen": "https://www.stock.com.py/products/301612-vino-malbec-2018-felino-750ml.aspx"
+  "origen": "https://www.stock.com.py/products/301612-vino-malbec-2018-felino-750ml.aspx",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FERNET BRANCA 500",
   "ean": "7790290001179",
   "foto": "/img/productos/stock/fernet-branca-500.jpg",
-  "origen": "https://kuper.ru/products/37231-liker-fernet-branca-500-ml-5a356b7"
+  "origen": "https://kuper.ru/products/37231-liker-fernet-branca-500-ml-5a356b7",
+  "categoria": "Fernet"
  },
  {
   "nombre": "FERNET BRANCA 750 ML",
   "ean": "7790290101602",
   "foto": "/img/productos/stock/fernet-branca-750-ml.jpg",
-  "origen": "https://www.bebidaonline.com.br/fernet-branca-750-ml"
+  "origen": "https://www.bebidaonline.com.br/fernet-branca-750-ml",
+  "categoria": "Fernet"
  },
  {
   "nombre": "FERNET VITTONE 750",
   "ean": null,
   "foto": "/img/productos/stock/fernet-vittone-750.jpg",
-  "origen": "https://www.distribuidoralaflia.com.ar/product/fernet-vittone-x-750cc/"
+  "origen": "https://www.distribuidoralaflia.com.ar/product/fernet-vittone-x-750cc/",
+  "categoria": "Fernet"
  },
  {
   "nombre": "FINCA GABRIEL BLANCO DULCE NATURAL",
   "ean": "7798112631306",
   "foto": "/img/productos/stock/finca-gabriel-blanco-dulce-natural.jpg",
-  "origen": "https://skumbebidas.com.ar/producto/finca-gabriel-blanco-dulce-botella-750-ml/"
+  "origen": "https://skumbebidas.com.ar/producto/finca-gabriel-blanco-dulce-botella-750-ml/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "FINCA GABRIEL CH",
   "ean": "7798112630064",
   "foto": "/img/productos/stock/finca-gabriel-ch.jpg",
-  "origen": "https://www.bottegadelgusto.com.ar/product-page/finca-gabriel-clasico-chardonnay"
+  "origen": "https://www.bottegadelgusto.com.ar/product-page/finca-gabriel-clasico-chardonnay",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "FINCA GABRIEL CS ROBLE",
   "ean": null,
   "foto": "/img/productos/stock/finca-gabriel-cs-roble.jpg",
-  "origen": "https://romawinecj.com.ar/producto/finca-gabriel-cabernet-sauvignon-roble/"
+  "origen": "https://romawinecj.com.ar/producto/finca-gabriel-cabernet-sauvignon-roble/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FINCA GABRIEL EB",
   "ean": "7798112630538",
   "foto": "/img/productos/stock/finca-gabriel-eb.jpg",
-  "origen": "https://bardotecasantelmo.com.ar/producto/finca-gabriel-espumante-brut-nature/"
+  "origen": "https://bardotecasantelmo.com.ar/producto/finca-gabriel-espumante-brut-nature/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "FINCA GABRIEL ESPUMANTE DULCE",
   "ean": "7798112630545",
   "foto": "/img/productos/stock/finca-gabriel-espumante-dulce.jpg",
-  "origen": "https://skumbebidas.com.ar/producto/finca-gabriel-blanco-dulce-botella-750-ml/"
+  "origen": "https://skumbebidas.com.ar/producto/finca-gabriel-blanco-dulce-botella-750-ml/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "FINCA GABRIEL MB ROBLE",
   "ean": null,
   "foto": "/img/productos/stock/finca-gabriel-mb-roble.jpg",
-  "origen": "https://barondelvino.com/tienda/vino-tinto/vinos-jovenes/malbec-finca-gabriel/"
+  "origen": "https://barondelvino.com/tienda/vino-tinto/vinos-jovenes/malbec-finca-gabriel/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FINCA GABRIEL TINTO DULCE",
   "ean": "7798112631306",
   "foto": "/img/productos/stock/finca-gabriel-tinto-dulce.jpg",
-  "origen": "https://thewinetime.com.ar/finca-gabriel-lanza-su-nuevo-tinto-dulce-natural-frescura-y-dulzura-en-perfecta-armonia/"
+  "origen": "https://thewinetime.com.ar/finca-gabriel-lanza-su-nuevo-tinto-dulce-natural-frescura-y-dulzura-en-perfecta-armonia/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FINCA LOS TALAS MB",
   "ean": null,
   "foto": "/img/productos/stock/finca-los-talas-mb.jpg",
-  "origen": "https://lacasasoria.com.ar/producto/sarrulle-roble-malbec/"
+  "origen": "https://lacasasoria.com.ar/producto/sarrulle-roble-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FORASTERO CF",
   "ean": "7798110811588",
   "foto": "/img/productos/stock/forastero-cf.jpg",
-  "origen": "https://adv-almacendevinos.com.ar/tienda/vinos/cabernet-franc/forastero-cabernet-franc/"
+  "origen": "https://adv-almacendevinos.com.ar/tienda/vinos/cabernet-franc/forastero-cabernet-franc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FORASTERO FERMENTADO TINTO DE TINTAS",
   "ean": "7798110811595",
   "foto": "/img/productos/stock/forastero-fermentado-tinto-de-tintas.jpg",
-  "origen": "https://raverawines.com/producto/forastero-co-fermentado/"
+  "origen": "https://raverawines.com/producto/forastero-co-fermentado/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FORASTERO RED BLEND",
   "ean": "798190259055",
   "foto": "/img/productos/stock/forastero-red-blend.jpg",
-  "origen": "https://www.mercadolibre.com.ar/box-madera-3-vinos-coleccion-forastero-red-blend-ravera-wine/up/MLAU2313150977"
+  "origen": "https://www.mercadolibre.com.ar/box-madera-3-vinos-coleccion-forastero-red-blend-ravera-wine/up/MLAU2313150977",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "FRESITA",
   "ean": "-",
   "foto": "/img/productos/stock/fresita.jpg",
-  "origen": "https://www.lakoka.cl/products/espumante-fresita-750ml"
+  "origen": "https://www.lakoka.cl/products/espumante-fresita-750ml",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "FUEGO NEGRO VIOGNER",
   "ean": "-",
   "foto": "/img/productos/stock/fuego-negro-viogner.jpg",
-  "origen": "https://shopee.com.br/Vinho-Argentino-Fuego-Negro-Blend-Tinto-750-Ml-i.832033260.19598787343"
+  "origen": "https://shopee.com.br/Vinho-Argentino-Fuego-Negro-Blend-Tinto-750-Ml-i.832033260.19598787343",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "GANCIA",
   "ean": "-",
   "foto": "/img/productos/stock/gancia.jpg",
-  "origen": "https://depositphotos.com/es/photos/gancia.html"
+  "origen": "https://depositphotos.com/es/photos/gancia.html",
+  "categoria": "Aperitivos y vermut"
  },
  {
   "nombre": "GIN BEEFEATER 700ML",
   "ean": "-",
   "foto": "/img/productos/stock/gin-beefeater-700ml.jpg",
-  "origen": "https://licoreriadisenzo.pe/producto/ginebra-beefeater-clasico-700-ml/"
+  "origen": "https://licoreriadisenzo.pe/producto/ginebra-beefeater-clasico-700-ml/",
+  "categoria": "Gin"
  },
  {
   "nombre": "GIN BEEFEATER PINK 700ML",
   "ean": "5000299605950",
   "foto": "/img/productos/stock/gin-beefeater-pink-700ml.jpg",
-  "origen": "https://licoreriadisenzo.pe/producto/ginebra-beefeater-pink-700-ml/"
+  "origen": "https://licoreriadisenzo.pe/producto/ginebra-beefeater-pink-700-ml/",
+  "categoria": "Gin"
  },
  {
   "nombre": "GIN HERACLITO LONDON DRY 750",
   "ean": "7798135763077",
   "foto": "/img/productos/stock/gin-heraclito-london-dry-750.jpg",
-  "origen": "https://www.vinotecabuar.com/productos/heraclito-london-dry-gin-750ml/"
+  "origen": "https://www.vinotecabuar.com/productos/heraclito-london-dry-gin-750ml/",
+  "categoria": "Gin"
  },
  {
   "nombre": "GIN HERACLITO MACEDONIO BOTANIC",
   "ean": "7790121000456",
   "foto": "/img/productos/stock/gin-heraclito-macedonio-botanic.jpg",
-  "origen": "https://www.mercadolibre.com.ar/gin-heraclito-macedonio-london-dry-botanic-750m-fullescabio/up/MLAU139987602"
+  "origen": "https://www.mercadolibre.com.ar/gin-heraclito-macedonio-london-dry-botanic-750m-fullescabio/up/MLAU139987602",
+  "categoria": "Gin"
  },
  {
   "nombre": "GRAN ENEMIGO CF EL CEPILLO",
   "ean": null,
   "foto": "/img/productos/stock/gran-enemigo-cf-el-cepillo.jpg",
-  "origen": "https://duvin.com.ar/productos/el-gran-enemigo-cepillo-cabernet-franc/"
+  "origen": "https://duvin.com.ar/productos/el-gran-enemigo-cepillo-cabernet-franc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "GRAN ENEMIGO CORTE MB-CF",
   "ean": null,
   "foto": "/img/productos/stock/gran-enemigo-corte-mb-cf.jpg",
-  "origen": "https://www.gobar.com.ar/vino-el-gran-enemigo-cab-franc-malbec/p"
+  "origen": "https://www.gobar.com.ar/vino-el-gran-enemigo-cab-franc-malbec/p",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "GRAN ENEMIGO TORRONTES",
   "ean": null,
   "foto": "/img/productos/stock/gran-enemigo-torrontes.jpg",
-  "origen": "https://kavaterroir.com/productos/vino-blanco-gran-enemigo-torrontes/"
+  "origen": "https://kavaterroir.com/productos/vino-blanco-gran-enemigo-torrontes/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "HAVANA 7 AÑOS AÑEJO",
   "ean": null,
   "foto": "/img/productos/stock/havana-7-anos-anejo.jpg",
-  "origen": "https://shop.billa.at/produkte/havana-club-anejo-7-anos-00912453"
+  "origen": "https://shop.billa.at/produkte/havana-club-anejo-7-anos-00912453",
+  "categoria": "Ron"
  },
  {
   "nombre": "HAVANA CLUB 3 AÑOS",
   "ean": null,
   "foto": "/img/productos/stock/havana-club-3-anos.jpg",
-  "origen": "https://lacasadelbarman.pe/producto/ron-havana-club/"
+  "origen": "https://lacasadelbarman.pe/producto/ron-havana-club/",
+  "categoria": "Ron"
  },
  {
   "nombre": "HOLDMOSER",
   "ean": null,
   "foto": "/img/productos/stock/holdmoser.jpg",
-  "origen": "https://mauimarket.com.ar/producto/hodlmoser-x-700-ml/"
+  "origen": "https://mauimarket.com.ar/producto/hodlmoser-x-700-ml/",
+  "categoria": "Licores"
  },
  {
   "nombre": "INDOMABLE BLANC DE MB",
   "ean": "7798127632084",
   "foto": "/img/productos/stock/indomable-blanc-de-mb.jpg",
-  "origen": "https://www.amprowine.com.ar/producto/indomable-blanc-de-malbec/"
+  "origen": "https://www.amprowine.com.ar/producto/indomable-blanc-de-malbec/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "ISASMENDI SB",
   "ean": "7798352300147",
   "foto": "/img/productos/stock/isasmendi-sb.jpg",
-  "origen": "https://www.bodegaisasmendi.com/nuestros-vinos/cellarius-sauvignon-blanc-2/"
+  "origen": "https://www.bodegaisasmendi.com/nuestros-vinos/cellarius-sauvignon-blanc-2/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "JAGERMEISTER 750",
   "ean": "4067700014559",
   "foto": "/img/productos/stock/jagermeister-750.jpg",
-  "origen": "https://www.edmontondutyfreehorstaxes.ca/products/jagermeister-750ml"
+  "origen": "https://www.edmontondutyfreehorstaxes.ca/products/jagermeister-750ml",
+  "categoria": "Licores"
  },
  {
   "nombre": "JAMESON BLACK BARREL- ESTUCHE 700ML",
   "ean": "5011007024000",
   "foto": "/img/productos/stock/jameson-black-barrel-estuche-700ml.jpg",
-  "origen": "https://smartdoko.com/product/jameson-black-barrel-700ml"
+  "origen": "https://smartdoko.com/product/jameson-black-barrel-700ml",
+  "categoria": "Whisky"
  },
  {
   "nombre": "JARRA PINGUINO",
   "ean": null,
   "foto": "/img/productos/stock/jarra-pinguino.jpg",
-  "origen": "https://www.mercadolibre.com.ar/pinguino-ceramica-jarra-de-vino-premium-250cc-blanco/up/MLAU3091614042"
+  "origen": "https://www.mercadolibre.com.ar/pinguino-ceramica-jarra-de-vino-premium-250cc-blanco/up/MLAU3091614042",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "JIM BEAM HONEY",
   "ean": "-",
   "foto": "/img/productos/stock/jim-beam-honey.jpg",
-  "origen": "https://www.jimbeam.com/en-us/bourbons/jim-beam-honey"
+  "origen": "https://www.jimbeam.com/en-us/bourbons/jim-beam-honey",
+  "categoria": "Whisky"
  },
  {
   "nombre": "JOHNNIE WALKER RED LABEL 750CC",
   "ean": "5000267014005",
   "foto": "/img/productos/stock/johnnie-walker-red-label-750cc.jpg",
-  "origen": "https://www.amprowine.com.ar/producto/johnnie-walker-red-label-750-cc/"
+  "origen": "https://www.amprowine.com.ar/producto/johnnie-walker-red-label-750-cc/",
+  "categoria": "Whisky"
  },
  {
   "nombre": "JUNIOR BLEND",
   "ean": "7798127631834",
   "foto": "/img/productos/stock/junior-blend.jpg",
-  "origen": "https://bruck.com.br/product/sottano-junior-red-blend/"
+  "origen": "https://bruck.com.br/product/sottano-junior-red-blend/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "JUNIOR CH",
   "ean": "7798127631841",
   "foto": "/img/productos/stock/junior-ch.jpg",
-  "origen": "https://licoresjunior.com/producto/vino-blanco-santa-rita-120-chardonnay-750-ml/"
+  "origen": "https://licoresjunior.com/producto/vino-blanco-santa-rita-120-chardonnay-750-ml/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "JUNIOR MB",
   "ean": null,
   "foto": "/img/productos/stock/junior-mb.jpg",
-  "origen": "https://www.bodegasottano.com/?page_id=1077"
+  "origen": "https://www.bodegasottano.com/?page_id=1077",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "KILLKA BLEND",
   "ean": "7798074865153",
   "foto": "/img/productos/stock/killka-blend.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/killka-blend/"
+  "origen": "https://vinotecacampos.com.ar/producto/killka-blend/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "KILLKA MB",
   "ean": "-7798074865191",
   "foto": "/img/productos/stock/killka-mb.jpg",
-  "origen": "https://samsvinos.com.ph/product/killka-malbec-white/"
+  "origen": "https://samsvinos.com.ph/product/killka-malbec-white/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LA AZUL CH",
   "ean": null,
   "foto": "/img/productos/stock/la-azul-ch.jpg",
-  "origen": "https://cavaescondida.com.ar/producto/chardonnay-la-azul/"
+  "origen": "https://cavaescondida.com.ar/producto/chardonnay-la-azul/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LA ESCUELA MAGNUN",
   "ean": "7798185960914",
   "foto": "/img/productos/stock/la-escuela-magnun.jpg",
-  "origen": "https://www.tiempodevino.com/bodegas/tinto-negro/finca-la-escuela-malbec-magnum"
+  "origen": "https://www.tiempodevino.com/bodegas/tinto-negro/finca-la-escuela-malbec-magnum",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LA FLOR CS",
   "ean": null,
   "foto": "/img/productos/stock/la-flor-cs.jpg",
-  "origen": "https://www.blessimport.com.py/vino-la-flor-cabernet-sauvignon-exn-"
+  "origen": "https://www.blessimport.com.py/vino-la-flor-cabernet-sauvignon-exn-",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LA FLOR MB",
   "ean": "7798108253512",
   "foto": "/img/productos/stock/la-flor-mb.jpg",
-  "origen": "https://vinosypasiones.com/2024/04/20/dia-internacional-del-malbec/"
+  "origen": "https://vinosypasiones.com/2024/04/20/dia-internacional-del-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LA LINDA VIOGNER",
   "ean": "7791203000913",
   "foto": "/img/productos/stock/la-linda-viogner.jpg",
-  "origen": "https://lcgroup.com.pe/products/la-linda-sweet-viognier"
+  "origen": "https://lcgroup.com.pe/products/la-linda-sweet-viognier",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LA LINDA CH",
   "ean": "7791203003365",
   "foto": "/img/productos/stock/la-linda-ch.jpg",
-  "origen": "https://www.masonline.com.ar/vino-blanco-la-linda-chardonnay-750ml-2/p"
+  "origen": "https://www.masonline.com.ar/vino-blanco-la-linda-chardonnay-750ml-2/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LA LINDA CS",
   "ean": null,
   "foto": "/img/productos/stock/la-linda-cs.jpg",
-  "origen": "https://alvear.com.uy/productos/vino-la-linda-cabernet-sauvignon-750-ml"
+  "origen": "https://alvear.com.uy/productos/vino-la-linda-cabernet-sauvignon-750-ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LA TRIESTINA LICOR BLUE CORACAO",
   "ean": null,
   "foto": "/img/productos/stock/la-triestina-licor-blue-coracao.jpg",
-  "origen": "https://aid.co.id/product/trieste-blue-curacao-flavour/"
+  "origen": "https://aid.co.id/product/trieste-blue-curacao-flavour/",
+  "categoria": "Licores"
  },
  {
   "nombre": "LA TRIESTINA LICOR FRUTILLA",
   "ean": null,
   "foto": "/img/productos/stock/la-triestina-licor-frutilla.jpg",
-  "origen": "https://davelcor.com.ar/producto/licor-frutilla-la-triestina-x-750-cc/"
+  "origen": "https://davelcor.com.ar/producto/licor-frutilla-la-triestina-x-750-cc/",
+  "categoria": "Licores"
  },
  {
   "nombre": "LA TRIESTINA TRIPLE SEC",
   "ean": null,
   "foto": "/img/productos/stock/la-triestina-triple-sec.jpg",
-  "origen": "https://www.mercadolibre.com.ar/licores-la-triestina-petaca-seco-12-unidades/up/MLAU3850795804"
+  "origen": "https://www.mercadolibre.com.ar/licores-la-triestina-petaca-seco-12-unidades/up/MLAU3850795804",
+  "categoria": "Licores"
  },
  {
   "nombre": "LAGARDE CRIOLLA",
   "ean": null,
   "foto": "/img/productos/stock/lagarde-criolla.jpg",
-  "origen": "https://www.curadoriavinhos.com.br/lagarde-criolla-2024"
+  "origen": "https://www.curadoriavinhos.com.br/lagarde-criolla-2024",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LAGARDE ESPUMANTE DULCE",
   "ean": "7792756000573",
   "foto": "/img/productos/stock/lagarde-espumante-dulce.jpg",
-  "origen": "https://fansdelvino.com.ar/espumante-dulce/1211-vino-espumante-lagarde-dolce-750-ml-7792756000573.html"
+  "origen": "https://fansdelvino.com.ar/espumante-dulce/1211-vino-espumante-lagarde-dolce-750-ml-7792756000573.html",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "LAS PERDICES MB",
   "ean": "-7798123970296",
   "foto": "/img/productos/stock/las-perdices-mb.jpg",
-  "origen": "https://cachi.uy/p/vino-las-perdices-malbec-750ml/"
+  "origen": "https://cachi.uy/p/vino-las-perdices-malbec-750ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LAS PERDICES CHAC CHAC CF",
   "ean": "7798123973044",
   "foto": "/img/productos/stock/las-perdices-chac-chac-cf.jpg",
-  "origen": "https://www.seusommelier.com.br/vinho-argentino-tinto-chac-chac-cabernet-franc-750ml"
+  "origen": "https://www.seusommelier.com.br/vinho-argentino-tinto-chac-chac-cabernet-franc-750ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LAS PERDICES ICE MB",
   "ean": "-",
   "foto": "/img/productos/stock/las-perdices-ice-mb.jpg",
-  "origen": "https://cachi.uy/p/vino-las-perdices-malbec-750ml/"
+  "origen": "https://cachi.uy/p/vino-las-perdices-malbec-750ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LAS PERDICES MTDO CHAMP.EB",
   "ean": "7798123970234",
   "foto": "/img/productos/stock/las-perdices-mtdo-champ-eb.jpg",
-  "origen": "https://www.tradicionvinos.com.ar/producto/partridge-espumante-extra-brut/"
+  "origen": "https://www.tradicionvinos.com.ar/producto/partridge-espumante-extra-brut/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "LAS PERDICES PN RVA",
   "ean": "7798123970432",
   "foto": "/img/productos/stock/las-perdices-pn-rva.jpg",
-  "origen": "https://www.tradicionvinos.com.ar/producto/reserva-pinot-noir-vina-las-perdices-botella-750-cc/"
+  "origen": "https://www.tradicionvinos.com.ar/producto/reserva-pinot-noir-vina-las-perdices-botella-750-cc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LAS PERDICES RVA MB",
   "ean": "7798123970296",
   "foto": "/img/productos/stock/las-perdices-rva-mb.jpg",
-  "origen": "https://lamasiavinoteca.com/producto/las-perdices-malbec/"
+  "origen": "https://lamasiavinoteca.com/producto/las-perdices-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LAS PERDICES TO",
   "ean": "-",
   "foto": "/img/productos/stock/las-perdices-to.jpg",
-  "origen": "https://malelu.com.br/shop/vinho-las-perdices-torrontes-branco-750ml/"
+  "origen": "https://malelu.com.br/shop/vinho-las-perdices-torrontes-branco-750ml/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LAS PERDICES VIOGNER TARDIO LATE HARVEST",
   "ean": "-",
   "foto": "/img/productos/stock/las-perdices-viogner-tardio-late-harvest.jpg",
-  "origen": "https://www.gbarbosa.com.br/vinho-argentino-las-perdices-late-harvest-viognier-tardio-branco-suave-500ml-1882158/p"
+  "origen": "https://www.gbarbosa.com.br/vinho-argentino-las-perdices-late-harvest-viognier-tardio-branco-suave-500ml-1882158/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LATA CHAC CHAC ROSE MB",
   "ean": null,
   "foto": "/img/productos/stock/lata-chac-chac-rose-mb.jpg",
-  "origen": "https://www.grupoelnene.com.ar/vino-las-perdices-rose-chac-chac-lata-x269cc/p"
+  "origen": "https://www.grupoelnene.com.ar/vino-las-perdices-rose-chac-chac-lata-x269cc/p",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "LATA CHAC CHAC SB",
   "ean": null,
   "foto": "/img/productos/stock/lata-chac-chac-sb.jpg",
-  "origen": "https://www.disco.com.ar/vino-chac-chac-sauvingnon-blanc-lata-269cc/p"
+  "origen": "https://www.disco.com.ar/vino-chac-chac-sauvingnon-blanc-lata-269cc/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LATA GANCIA SIN ALCOHOL",
   "ean": null,
   "foto": "/img/productos/stock/lata-gancia-sin-alcohol.jpg",
-  "origen": "https://rosario.dipa.ar/aperitivos/10250-gancia-cero-sin-alcohol-lata-473cc-7790950147926.html"
+  "origen": "https://rosario.dipa.ar/aperitivos/10250-gancia-cero-sin-alcohol-lata-473cc-7790950147926.html",
+  "categoria": "Aperitivos y vermut"
  },
  {
   "nombre": "LATA MARLO DULCE",
   "ean": null,
   "foto": "/img/productos/stock/lata-marlo-dulce.jpg",
-  "origen": "https://www.jumbo.com.ar/vino-marlo-dulce-lata-269cc/p"
+  "origen": "https://www.jumbo.com.ar/vino-marlo-dulce-lata-269cc/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LATA PEPSI 354CC",
   "ean": null,
   "foto": "/img/productos/stock/lata-pepsi-354cc.jpg",
-  "origen": "https://depositphotos.com/es/editorial/can-of-pepsi-drink-isolated-on-white-background-43140195.html"
+  "origen": "https://depositphotos.com/es/editorial/can-of-pepsi-drink-isolated-on-white-background-43140195.html",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "LATA SANTA JULIA CHENIN DULCE",
   "ean": null,
   "foto": "/img/productos/stock/lata-santa-julia-chenin-dulce.jpg",
-  "origen": "https://www.vinotecabuar.com/productos/santa-julia-chenin-dulce-natural-lata/"
+  "origen": "https://www.vinotecabuar.com/productos/santa-julia-chenin-dulce-natural-lata/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LATA SMIRNOFF GREEN APLLE",
   "ean": null,
   "foto": "/img/productos/stock/lata-smirnoff-green-aplle.jpg",
-  "origen": "https://arete.com.py/vodka-smirnoff-ice-green-apple-lata-473ml-p201266"
+  "origen": "https://arete.com.py/vodka-smirnoff-ice-green-apple-lata-473ml-p201266",
+  "categoria": "Vodka"
  },
  {
   "nombre": "LATA SMIRNOFF RED BERRIE ICE",
   "ean": null,
   "foto": "/img/productos/stock/lata-smirnoff-red-berrie-ice.jpg",
-  "origen": "https://arete.com.py/vodka-smirnoff-ice-red-berries-lata-473ml-p201265"
+  "origen": "https://arete.com.py/vodka-smirnoff-ice-red-berries-lata-473ml-p201265",
+  "categoria": "Vodka"
  },
  {
   "nombre": "LOLA CS",
   "ean": "7790415131217",
   "foto": "/img/productos/stock/lola-cs.jpg",
-  "origen": "https://www.jumbo.com.ar/vino-lola-cabernet-sauvignon-750cc/p"
+  "origen": "https://www.jumbo.com.ar/vino-lola-cabernet-sauvignon-750cc/p",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LOS HAROLDOS RVA CH",
   "ean": "7791843005026",
   "foto": "/img/productos/stock/los-haroldos-rva-ch.jpg",
-  "origen": "https://vinoteka.cl/producto/reserva-chardonnay/"
+  "origen": "https://vinoteka.cl/producto/reserva-chardonnay/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LOS HAROLDOS SB",
   "ean": "7791843009192",
   "foto": "/img/productos/stock/los-haroldos-sb.jpg",
-  "origen": "https://www.vinosdelrio.com/product-page/vino-blanco-los-haroldos-sauvignon-blanc"
+  "origen": "https://www.vinosdelrio.com/product-page/vino-blanco-los-haroldos-sauvignon-blanc",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "LOS PASOS CS",
   "ean": "7798078238038",
   "foto": "/img/productos/stock/los-pasos-cs.jpg",
-  "origen": "https://www.vinasa.mx/producto/vino-tinto-los-pasos-cabernet-sauvignon-750ml/"
+  "origen": "https://www.vinasa.mx/producto/vino-tinto-los-pasos-cabernet-sauvignon-750ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LOS PASOS MB",
   "ean": "7798078238021",
   "foto": "/img/productos/stock/los-pasos-mb.jpg",
-  "origen": "https://www.superaki.mx/products/332120-65-vino-tinto-los-pasos-malbec"
+  "origen": "https://www.superaki.mx/products/332120-65-vino-tinto-los-pasos-malbec",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LUI BLEND CS-ME",
   "ean": "7798347330029",
   "foto": "/img/productos/stock/lui-blend-cs-me.jpg",
-  "origen": "https://www.bottegadelgusto.com.ar/product-page/lui-wind-blend-cabernet-sauvignon-merlot"
+  "origen": "https://www.bottegadelgusto.com.ar/product-page/lui-wind-blend-cabernet-sauvignon-merlot",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LUI BLEND ROSE PN-MB",
   "ean": "7798347330067",
   "foto": "/img/productos/stock/lui-blend-rose-pn-mb.jpg",
-  "origen": "https://segundacopa.com.ar/producto/lui-wind-blend-rose-pinot-noir-malbec/"
+  "origen": "https://segundacopa.com.ar/producto/lui-wind-blend-rose-pinot-noir-malbec/",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "LUIGI BOSCA CS",
   "ean": "7791203001248",
   "foto": "/img/productos/stock/luigi-bosca-cs.jpg",
-  "origen": "https://debarricas.com.ar/producto/luigi-bosca-cabernet-sauvignon/"
+  "origen": "https://debarricas.com.ar/producto/luigi-bosca-cabernet-sauvignon/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LUNA DE CUARZO RVA",
   "ean": null,
   "foto": "/img/productos/stock/luna-de-cuarzo-rva.jpg",
-  "origen": "https://pachamamaflavors.com/producto/vinos-rosados/luna-de-cuarzo-aum-rosado/"
+  "origen": "https://pachamamaflavors.com/producto/vinos-rosados/luna-de-cuarzo-aum-rosado/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LUNFA ETIQUETA NEGRA",
   "ean": null,
   "foto": "/img/productos/stock/lunfa-etiqueta-negra.jpg",
-  "origen": "https://mediacopagarcia.com.ar/product/lunfa-vermut/"
+  "origen": "https://mediacopagarcia.com.ar/product/lunfa-vermut/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "LUNFA ROSADO",
   "ean": null,
   "foto": "/img/productos/stock/lunfa-rosado.jpg",
-  "origen": "https://www.botellonbebidas.com.ar/aperitivos-y-vermut/vermut/lunfa-rosado-x750cc.html"
+  "origen": "https://www.botellonbebidas.com.ar/aperitivos-y-vermut/vermut/lunfa-rosado-x750cc.html",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "MAGNA TONICA 1.5LT",
   "ean": null,
   "foto": "/img/productos/stock/magna-tonica-1-5lt.jpg",
-  "origen": "https://diaonline.supermercadosdia.com.ar/bebidas/gaseosas/tonica"
+  "origen": "https://diaonline.supermercadosdia.com.ar/bebidas/gaseosas/tonica",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "MALABARISTA CF",
   "ean": null,
   "foto": "/img/productos/stock/malabarista-cf.jpg",
-  "origen": "https://www.quelhue.com.ar/shop/gran-malabarista-botella-750c-23753"
+  "origen": "https://www.quelhue.com.ar/shop/gran-malabarista-botella-750c-23753",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "MALABARISTA PN",
   "ean": null,
   "foto": "/img/productos/stock/malabarista-pn.jpg",
-  "origen": "https://adv-almacendevinos.com.ar/tienda/vinos/pinot-noir/malabarista-pinot-noir750-ml/"
+  "origen": "https://adv-almacendevinos.com.ar/tienda/vinos/pinot-noir/malabarista-pinot-noir750-ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "MALAMADO MB",
   "ean": "-",
   "foto": "/img/productos/stock/malamado-mb.jpg",
-  "origen": "https://www.mercadodevinos.com.ar/vino/malamado-malbec/"
+  "origen": "https://www.mercadodevinos.com.ar/vino/malamado-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "MALBEC ARGENTINO CATENA ZAPATA 23",
   "ean": null,
   "foto": "/img/productos/stock/malbec-argentino-catena-zapata-23.jpg",
-  "origen": "https://vinosylicores.hn/products/catena-zapata-malbec"
+  "origen": "https://vinosylicores.hn/products/catena-zapata-malbec",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "MANI CON CHOCO SADRIN",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Snacks Sadrin y frutos secos"
  },
  {
   "nombre": "MANOS NEGRAS BLEND DE BLANCS",
   "ean": "7798185960549",
   "foto": "/img/productos/stock/manos-negras-blend-de-blancs.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/manos-negras-blend-de-blancas-stone-soil/"
+  "origen": "https://vinotecacampos.com.ar/producto/manos-negras-blend-de-blancas-stone-soil/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "MANOS NEGRAS MB",
   "ean": "7798185961614",
   "foto": "/img/productos/stock/manos-negras-mb.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/manos-negras-artesano-malbec/"
+  "origen": "https://vinotecacampos.com.ar/producto/manos-negras-artesano-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "MARIA CODORNIU EB",
   "ean": "7798078238298",
   "foto": "/img/productos/stock/maria-codorniu-eb.jpg",
-  "origen": "https://borravino.com.ar/producto/maria-codorniu-extra-brut/"
+  "origen": "https://borravino.com.ar/producto/maria-codorniu-extra-brut/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "MARTINI EXTRA DRY",
   "ean": null,
   "foto": "/img/productos/stock/martini-extra-dry.jpg",
-  "origen": "https://www.martini.com/products/"
+  "origen": "https://www.martini.com/products/",
+  "categoria": "Aperitivos y vermut"
  },
  {
   "nombre": "MERCIER DEMI SEC",
   "ean": "7790975000039",
   "foto": "/img/productos/stock/mercier-demi-sec.jpg",
-  "origen": "https://www.rogeralbertdistribution.fr/produits/champagne-mercier-demi-sec"
+  "origen": "https://www.rogeralbertdistribution.fr/produits/champagne-mercier-demi-sec",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "MILLAN VINAGRE DE VINO TINTO RVA",
   "ean": null,
   "foto": "/img/productos/stock/millan-vinagre-de-vino-tinto-rva.jpg",
-  "origen": "https://musters.com.ar/producto/acetaia-millan-vinagre-de-vino-tinto-reserva-500ml/"
+  "origen": "https://musters.com.ar/producto/acetaia-millan-vinagre-de-vino-tinto-reserva-500ml/",
+  "categoria": "Almacén"
  },
  {
   "nombre": "MIRINDA LATA 354CC",
   "ean": null,
   "foto": "/img/productos/stock/mirinda-lata-354cc.jpg",
-  "origen": "https://distribuidoramartin.com.ar/producto/mirinda-lata-354cc/"
+  "origen": "https://distribuidoramartin.com.ar/producto/mirinda-lata-354cc/",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "MISTERIO DULCE NATURAL",
   "ean": "-",
   "foto": "/img/productos/stock/misterio-dulce-natural.jpg",
-  "origen": "https://distribucionesjbaquero.com/tienda/misterio-vino-dulce-0-70/"
+  "origen": "https://distribucionesjbaquero.com/tienda/misterio-vino-dulce-0-70/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "MISTERIOSO MB",
   "ean": "-",
   "foto": "/img/productos/stock/misterioso-mb.jpg",
-  "origen": "https://www.elclon.com.uy/catalogo/vino-misterio-750ml-malbec_34567_0"
+  "origen": "https://www.elclon.com.uy/catalogo/vino-misterio-750ml-malbec_34567_0",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "MONSTER ENERGY",
   "ean": null,
   "foto": "/img/productos/stock/monster-energy.jpg",
-  "origen": "https://www.seekpng.com/idown/u2q8o0e6a9u2a9e6_ultra-white-monster-energy-monster-zero-ultra-473ml/"
+  "origen": "https://www.seekpng.com/idown/u2q8o0e6a9u2a9e6_ultra-white-monster-energy-monster-zero-ultra-473ml/",
+  "categoria": "Energizantes"
  },
  {
   "nombre": "MUMM ESP DULCE CUVEE RVA",
   "ean": "7791560132838",
   "foto": "/img/productos/stock/mumm-esp-dulce-cuvee-rva.jpg",
-  "origen": "https://supermercadounicolavalle.com.ar/producto/10253"
+  "origen": "https://supermercadounicolavalle.com.ar/producto/10253",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "NAMPE MB BOTELLON 1.125LTS",
   "ean": null,
   "foto": "/img/productos/stock/nampe-mb-botellon-1-125lts.jpg",
-  "origen": "https://www.casa-segal.com/producto/nampe-malbec-750ml/"
+  "origen": "https://www.casa-segal.com/producto/nampe-malbec-750ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "NAMPE SB",
   "ean": "7791843008973",
   "foto": "/img/productos/stock/nampe-sb.jpg",
-  "origen": "https://www.jumbo.com.ar/vino-blanco-nampe-sauvignon-750-cc/p"
+  "origen": "https://www.jumbo.com.ar/vino-blanco-nampe-sauvignon-750-cc/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "NANNI BO",
   "ean": "-",
   "foto": "/img/productos/stock/nanni-bo.jpg",
-  "origen": "https://www.goldenacrewines.co.uk/product/bonarda-bodega-nanni-75cl/"
+  "origen": "https://www.goldenacrewines.co.uk/product/bonarda-bodega-nanni-75cl/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "NEW AGE SWEET",
   "ean": "7790703165207",
   "foto": "/img/productos/stock/new-age-sweet.jpg",
-  "origen": "https://www.rappi.com.uy/p/new-age-vino-blanco-dulce-20824"
+  "origen": "https://www.rappi.com.uy/p/new-age-vino-blanco-dulce-20824",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "NICASIA BLEND DE BLANC VIOGNIER",
   "ean": "7794450000163",
   "foto": "/img/productos/stock/nicasia-blend-de-blanc-viognier.jpg",
-  "origen": "https://romawinecj.com.ar/producto/nicasia-blanc-de-blancs-viognier/"
+  "origen": "https://romawinecj.com.ar/producto/nicasia-blanc-de-blancs-viognier/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "NICASIA CF",
   "ean": "-",
   "foto": "/img/productos/stock/nicasia-cf.jpg",
-  "origen": "https://www.blessimport.com.py/vino-nicasia-cabernet-franc-1010854"
+  "origen": "https://www.blessimport.com.py/vino-nicasia-cabernet-franc-1010854",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "NICASIA MB",
   "ean": "7794450000149",
   "foto": "/img/productos/stock/nicasia-mb.jpg",
-  "origen": "https://distribuidorabelgrano.com/producto/nicasia-malbec-750-ml/"
+  "origen": "https://distribuidorabelgrano.com/producto/nicasia-malbec-750-ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "NORTE RUBIA 473CC",
   "ean": null,
   "foto": "/img/productos/stock/norte-rubia-473cc.jpg",
-  "origen": "https://www.masonline.com.ar/cerveza-norte-rubia-en-lata-473ml-2/p"
+  "origen": "https://www.masonline.com.ar/cerveza-norte-rubia-en-lata-473ml-2/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "NOVECENTO EXTRA BRUT",
   "ean": "7790717152026",
   "foto": "/img/productos/stock/novecento-extra-brut.jpg",
-  "origen": "https://alfanea.com.ar/producto/novecento-extra-brut/"
+  "origen": "https://alfanea.com.ar/producto/novecento-extra-brut/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "NOVECENTO MB",
   "ean": "7790717152002",
   "foto": "/img/productos/stock/novecento-mb.jpg",
-  "origen": "https://shopee.com.br/Vinho-Tinto-Novecento-Malbec-2023-750ml-i.498227567.19999592708"
+  "origen": "https://shopee.com.br/Vinho-Tinto-Novecento-Malbec-2023-750ml-i.498227567.19999592708",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "NUBE NEGRA",
   "ean": "7798160140164",
   "foto": "/img/productos/stock/nube-negra.jpg",
-  "origen": "https://vinotecacopados.com.ar/product/nube-negra/"
+  "origen": "https://vinotecacopados.com.ar/product/nube-negra/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "NUMINA CORTE salentein",
   "ean": "7798074869656",
   "foto": "/img/productos/stock/numina-corte-salentein.jpg",
-  "origen": "https://casalisboa.com.br/produto/vinho-salentein-numina-gran-corte-750ml/"
+  "origen": "https://casalisboa.com.br/produto/vinho-salentein-numina-gran-corte-750ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ONZA MEDIDOR DOBLE",
   "ean": null,
   "foto": "/img/productos/stock/onza-medidor-doble.jpg",
-  "origen": "https://www.mercadolibre.com.ar/medidor-de-onzas-jigger-doble-acero-tragos-alcohol/up/MLAU240426431"
+  "origen": "https://www.mercadolibre.com.ar/medidor-de-onzas-jigger-doble-acero-tragos-alcohol/up/MLAU240426431",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "ORGANICO TILIA CHENIN DULCE",
   "ean": "-",
   "foto": "/img/productos/stock/organico-tilia-chenin-dulce.jpg",
-  "origen": "https://sommelierenbicicleta.com/producto/tilia-organico-chenin-2023/"
+  "origen": "https://sommelierenbicicleta.com/producto/tilia-organico-chenin-2023/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "ORGANICO TILIA CS",
   "ean": "-",
   "foto": "/img/productos/stock/organico-tilia-cs.jpg",
-  "origen": "https://sommelierenbicicleta.com/producto/tilia-organico-cabernet-sauvignon-2022/"
+  "origen": "https://sommelierenbicicleta.com/producto/tilia-organico-cabernet-sauvignon-2022/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "OVEJA BLACK CHENIN DULCE",
   "ean": "7798162677576",
   "foto": "/img/productos/stock/oveja-black-chenin-dulce.jpg",
-  "origen": "https://todokit.com.ar/products/OVEJA-BLACK-CHENIN-DULCE-x750cc-p774958664"
+  "origen": "https://todokit.com.ar/products/OVEJA-BLACK-CHENIN-DULCE-x750cc-p774958664",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "OVEJA BLACK SPRITZ",
   "ean": "7798162671321",
   "foto": "/img/productos/stock/oveja-black-spritz.jpg",
-  "origen": "https://www.alfonsadistribuidora.com.ar/pedidorapido.asp"
+  "origen": "https://www.alfonsadistribuidora.com.ar/pedidorapido.asp",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "PACK MINI ALFAJORES X 6 PORTAL DEL VIENTO",
   "ean": null,
   "foto": "/img/productos/stock/pack-mini-alfajores-x-6-portal-del-viento.jpg",
-  "origen": "https://www.alfajor-argentino.com.ar/p-112_alfajor_portal-del-viento"
+  "origen": "https://www.alfajor-argentino.com.ar/p-112_alfajor_portal-del-viento",
+  "categoria": "Alfajores"
  },
  {
   "nombre": "PALO SECO TINTO PATERO",
   "ean": null,
   "foto": "/img/productos/stock/palo-seco-tinto-patero.jpg",
-  "origen": "https://elgustoporelvino.com/nacionales/harveys-palo-cortado-seco/"
+  "origen": "https://elgustoporelvino.com/nacionales/harveys-palo-cortado-seco/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PAPAS TAFI 210 GR.",
   "ean": "661094233899",
   "foto": "/img/productos/stock/papas-tafi-210-gr.jpg",
-  "origen": "https://www.comodinencasa.com.ar/papas-fritas-tafi-tradicional-210gr/p"
+  "origen": "https://www.comodinencasa.com.ar/papas-fritas-tafi-tradicional-210gr/p",
+  "categoria": "Papas fritas"
  },
  {
   "nombre": "PAPAS TAFI 32 GR.",
   "ean": null,
   "foto": "/img/productos/stock/papas-tafi-32-gr.jpg",
-  "origen": "https://www.comodinencasa.com.ar/papas-fritas-tafi-tradicional-32gr/p"
+  "origen": "https://www.comodinencasa.com.ar/papas-fritas-tafi-tradicional-32gr/p",
+  "categoria": "Papas fritas"
  },
  {
   "nombre": "PAPAS TAFI 65 GR.",
   "ean": null,
   "foto": "/img/productos/stock/papas-tafi-65-gr.jpg",
-  "origen": "https://www.rappi.com.ar/p/tafi-papas-fritas-sabor-crema-acida-565253"
+  "origen": "https://www.rappi.com.ar/p/tafi-papas-fritas-sabor-crema-acida-565253",
+  "categoria": "Papas fritas"
  },
  {
   "nombre": "PAPAS TAFI JALAPEÑO 100GR",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Papas fritas"
  },
  {
   "nombre": "PAPAS TAFI JAMON 100GR.",
   "ean": "661094233936",
   "foto": "/img/productos/stock/papas-tafi-jamon-100gr.jpg",
-  "origen": "https://www.comodinencasa.com.ar/papas-fritas-tafi-jamon-100gr/p"
+  "origen": "https://www.comodinencasa.com.ar/papas-fritas-tafi-jamon-100gr/p",
+  "categoria": "Papas fritas"
  },
  {
   "nombre": "PAPAS TAFI POLLO AL LIMON 100GR",
   "ean": "788070700647",
   "foto": "/img/productos/stock/papas-tafi-pollo-al-limon-100gr.jpg",
-  "origen": "https://www.viasalice.com.ar/tienda-online/tafi-papas-fritas-sabor-pollo-al-limon-x-100gr-114241.html"
+  "origen": "https://www.viasalice.com.ar/tienda-online/tafi-papas-fritas-sabor-pollo-al-limon-x-100gr-114241.html",
+  "categoria": "Papas fritas"
  },
  {
   "nombre": "PAPAS TAFI TRAD 100G",
   "ean": null,
   "foto": "/img/productos/stock/papas-tafi-trad-100g.jpg",
-  "origen": "https://bensordistribuidora.com.ar/producto/tafi-papas-fritas-tradicionales-x-100-grs/"
+  "origen": "https://bensordistribuidora.com.ar/producto/tafi-papas-fritas-tradicionales-x-100-grs/",
+  "categoria": "Papas fritas"
  },
  {
   "nombre": "PARTRIDGE EB",
   "ean": "7798123971811",
   "foto": "/img/productos/stock/partridge-eb.jpg",
-  "origen": "https://www.grupoelnene.com.ar/champagne-partridge-extra-brut-x750ml/p"
+  "origen": "https://www.grupoelnene.com.ar/champagne-partridge-extra-brut-x750ml/p",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "PASAPORTE",
   "ean": null,
   "foto": "/img/productos/stock/pasaporte.jpg",
-  "origen": "https://soysuper.com/p/whisky-passport-botella-1-litro"
+  "origen": "https://soysuper.com/p/whisky-passport-botella-1-litro",
+  "categoria": "Whisky"
  },
  {
   "nombre": "PASO DE LOS TOROS LATA TONICA",
   "ean": null,
   "foto": "/img/productos/stock/paso-de-los-toros-lata-tonica.jpg",
-  "origen": "https://www.cofas.com.uy/producto/paso-de-los-toros-tonica-lata-269-ml/"
+  "origen": "https://www.cofas.com.uy/producto/paso-de-los-toros-tonica-lata-269-ml/",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "PASO DE LOS TOROS POMELO 1.5LT",
   "ean": null,
   "foto": "/img/productos/stock/paso-de-los-toros-pomelo-1-5lt.jpg",
-  "origen": "https://laprovedeampip.com.ar/producto/paso-de-los-toros-pomelo-1-5lt/"
+  "origen": "https://laprovedeampip.com.ar/producto/paso-de-los-toros-pomelo-1-5lt/",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "PASO DE LOS TOROS TONICA 1.5L",
   "ean": null,
   "foto": "/img/productos/stock/paso-de-los-toros-tonica-1-5l.jpg",
-  "origen": "https://tadadelivery.com.uy/products/paso-de-los-toros-tonica-1-5l?variant=37420012241064"
+  "origen": "https://tadadelivery.com.uy/products/paso-de-los-toros-tonica-1-5l?variant=37420012241064",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "PATAGONIA AMBER BOTELLA",
   "ean": null,
   "foto": "/img/productos/stock/patagonia-amber-botella.jpg",
-  "origen": "https://www.grupoelnene.com.ar/cerveza-patagonia-amber-lager-botella-x730ml/p"
+  "origen": "https://www.grupoelnene.com.ar/cerveza-patagonia-amber-lager-botella-x730ml/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "PATAGONIA LAGER DEL SUR BOTELLA",
   "ean": null,
   "foto": "/img/productos/stock/patagonia-lager-del-sur-botella.jpg",
-  "origen": "https://www.masonline.com.ar/cerveza-rubia-patagonia-lager-del-sur-730-ml/p"
+  "origen": "https://www.masonline.com.ar/cerveza-rubia-patagonia-lager-del-sur-730-ml/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "PATAGONIA LATA AMBER",
   "ean": null,
   "foto": "/img/productos/stock/patagonia-lata-amber.jpg",
-  "origen": "https://cosmos.bluesoft.com.br/produtos/7891149108152-cerveja-amber-lager-patagonia-lata-473ml"
+  "origen": "https://cosmos.bluesoft.com.br/produtos/7891149108152-cerveja-amber-lager-patagonia-lata-473ml",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "PATAGONIA VERA BOTELLA 730CC",
   "ean": null,
   "foto": "/img/productos/stock/patagonia-vera-botella-730cc.jpg",
-  "origen": "https://www.supermami.com.ar/super/producto/cerveza-patagonia-vera-ipa-botella-no-retornable-x-730-cc/_/A-3100896-3100896-s;jsessionid=9kE-24Q2hGPBCuMZzpFS_1cZWY3K4GMgOVB3KHR8CSp_60Due8N_!-417058617"
+  "origen": "https://www.supermami.com.ar/super/producto/cerveza-patagonia-vera-ipa-botella-no-retornable-x-730-cc/_/A-3100896-3100896-s;jsessionid=9kE-24Q2hGPBCuMZzpFS_1cZWY3K4GMgOVB3KHR8CSp_60Due8N_!-417058617",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "PENEDO BORGES ICONO",
   "ean": null,
   "foto": "/img/productos/stock/penedo-borges-icono.jpg",
-  "origen": "https://www.espacodoc.com.br/penedo-borges-icono-malbec"
+  "origen": "https://www.espacodoc.com.br/penedo-borges-icono-malbec",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PENITENTE BLEND RVA MB-CF",
   "ean": "7798161500431",
   "foto": "/img/productos/stock/penitente-blend-rva-mb-cf.jpg",
-  "origen": "https://cavaslacapilla.com/en/product/malbec-cabernet-franc/"
+  "origen": "https://cavaslacapilla.com/en/product/malbec-cabernet-franc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PEPSI 1.5LT",
   "ean": null,
   "foto": "/img/productos/stock/pepsi-1-5lt.jpg",
-  "origen": "https://distribuidoralacruz.com/producto/pepsi-1-5l/"
+  "origen": "https://distribuidoralacruz.com/producto/pepsi-1-5l/",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "PEQUEÑA VASIJA BLEND DE BLANCAS",
   "ean": "7790577042147",
   "foto": "/img/productos/stock/pequena-vasija-blend-de-blancas.jpg",
-  "origen": "https://www.mercadolibre.com.ar/vino-pequenas-vasija-blanco-x750cc-caja-x6/up/MLAU158154909"
+  "origen": "https://www.mercadolibre.com.ar/vino-pequenas-vasija-blanco-x750cc-caja-x6/up/MLAU158154909",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "PETACA LA TRIESTINA CHOCOLATE",
   "ean": null,
   "foto": "/img/productos/stock/petaca-la-triestina-chocolate.jpg",
-  "origen": "https://www.mercadolibre.com.ar/petaca-triestina-licor-de-chocolate-200ml/up/MLAU3992944702"
+  "origen": "https://www.mercadolibre.com.ar/petaca-triestina-licor-de-chocolate-200ml/up/MLAU3992944702",
+  "categoria": "Licores"
  },
  {
   "nombre": "PETACA LA TRIESTINA DULCE DE LECHE",
   "ean": null,
   "foto": "/img/productos/stock/petaca-la-triestina-dulce-de-leche.jpg",
-  "origen": "https://davelcor.com.ar/producto/licor-dulce-de-leche-pet-la-triestina-x-200-cc/"
+  "origen": "https://davelcor.com.ar/producto/licor-dulce-de-leche-pet-la-triestina-x-200-cc/",
+  "categoria": "Licores"
  },
  {
   "nombre": "PETACA NEW STYLE VODKA",
   "ean": null,
   "foto": "/img/productos/stock/petaca-new-style-vodka.jpg",
-  "origen": "https://distribuidoradelsur.com.ar/tienda/index.php?ver=Licores_y_bebida_blanca"
+  "origen": "https://distribuidoradelsur.com.ar/tienda/index.php?ver=Licores_y_bebida_blanca",
+  "categoria": "Vodka"
  },
  {
   "nombre": "PETACA WIHSKY DOBLE V",
   "ean": null,
   "foto": "/img/productos/stock/petaca-wihsky-doble-v.jpg",
-  "origen": "https://www.javicard.ar/producto/p387/petaca-whisky-doble-v-200ml"
+  "origen": "https://www.javicard.ar/producto/p387/petaca-whisky-doble-v-200ml",
+  "categoria": "Whisky"
  },
  {
   "nombre": "PIATTELLI RVA MB+TANNAT CAFAYATE",
   "ean": "040232855030",
   "foto": "/img/productos/stock/piattelli-rva-mb-tannat-cafayate.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/piattelli-reserva-malbec-tannat-cafayate/"
+  "origen": "https://vinotecacampos.com.ar/producto/piattelli-reserva-malbec-tannat-cafayate/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PICO VERTEDOR",
   "ean": null,
   "foto": "/img/productos/stock/pico-vertedor.jpg",
-  "origen": "https://www.nbsbazar.com/productos/pico-vertedor-acero-inoxidable/"
+  "origen": "https://www.nbsbazar.com/productos/pico-vertedor-acero-inoxidable/",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "PILATOS MB",
   "ean": "7798127633975",
   "foto": "/img/productos/stock/pilatos-mb.jpg",
-  "origen": "https://licoreriasunidas.pe/products/vino-pilatos-malbec-x-750ml"
+  "origen": "https://licoreriasunidas.pe/products/vino-pilatos-malbec-x-750ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PINGUINO NEGRO",
   "ean": null,
   "foto": "/img/productos/stock/pinguino-negro.jpg",
-  "origen": "https://www.mercadolibre.com.ar/jarra-pinguino-de-ceramica--250-cc/up/MLAU3092400447"
+  "origen": "https://www.mercadolibre.com.ar/jarra-pinguino-de-ceramica--250-cc/up/MLAU3092400447",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "PINTATE SOY TU FAN",
   "ean": "7798434580085",
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "PLAN B BLACK BLEND",
   "ean": "-",
   "foto": "/img/productos/stock/plan-b-black-blend.jpg",
-  "origen": "https://domoexpress.com.br/vinho-siempre-tengo-un-plan-b-black.html"
+  "origen": "https://domoexpress.com.br/vinho-siempre-tengo-un-plan-b-black.html",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PLAN B MB",
   "ean": "7798080490011",
   "foto": "/img/productos/stock/plan-b-mb.jpg",
-  "origen": "https://almacenbeberbien.com/producto/plan-b/"
+  "origen": "https://almacenbeberbien.com/producto/plan-b/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PLAN B ROSADO",
   "ean": "7798080490585",
   "foto": "/img/productos/stock/plan-b-rosado.jpg",
-  "origen": "https://www.planbwines.com/"
+  "origen": "https://www.planbwines.com/",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "PORRON BUDWEISER 330ML",
   "ean": null,
   "foto": "/img/productos/stock/porron-budweiser-330ml.jpg",
-  "origen": "https://www.vea.com.ar/cerveza-budweiser-rubia-330-ml-porron-aluminio/p"
+  "origen": "https://www.vea.com.ar/cerveza-budweiser-rubia-330-ml-porron-aluminio/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "PORTILLO CS",
   "ean": "7798074864798",
   "foto": "/img/productos/stock/portillo-cs.jpg",
-  "origen": "https://costazul.sigo.com.ve/vino-tinto-portillo-cabernet-sauvignon-075l"
+  "origen": "https://costazul.sigo.com.ve/vino-tinto-portillo-cabernet-sauvignon-075l",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PORTILLO DULCE NATURAL",
   "ean": "7798074864873",
   "foto": "/img/productos/stock/portillo-dulce-natural.jpg",
-  "origen": "https://www.blessimport.com.py/vino-portillo-dulce-natural-1012125"
+  "origen": "https://www.blessimport.com.py/vino-portillo-dulce-natural-1012125",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "PORTILLO MB ROSADO",
   "ean": "7798074864811",
   "foto": "/img/productos/stock/portillo-mb-rosado.jpg",
-  "origen": "https://lavigne.com.uy/catalogo/vino-portillo-rosado-malbec-750ml_7798074860646_7798074860646"
+  "origen": "https://lavigne.com.uy/catalogo/vino-portillo-rosado-malbec-750ml_7798074860646_7798074860646",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "PREMIUM WIHSKY",
   "ean": "7792410523806",
   "foto": "/img/productos/stock/premium-wihsky.jpg",
-  "origen": "https://www.jumbo.com.ar/whisky-premium-1-l/p"
+  "origen": "https://www.jumbo.com.ar/whisky-premium-1-l/p",
+  "categoria": "Whisky"
  },
  {
   "nombre": "PRIVADO CF RVA",
   "ean": "7798112630606",
   "foto": "/img/productos/stock/privado-cf-rva.jpg",
-  "origen": "https://www.gentlemenbebidas.com.br/privado-cabernet-franc-750ml"
+  "origen": "https://www.gentlemenbebidas.com.br/privado-cabernet-franc-750ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PRIVADO CH RVA",
   "ean": "7798112630286",
   "foto": "/img/productos/stock/privado-ch-rva.jpg",
-  "origen": "https://lacaveduvin.com.br/produto/vinho-jorge-rubio-privado-reserva-chardonnay/"
+  "origen": "https://lacaveduvin.com.br/produto/vinho-jorge-rubio-privado-reserva-chardonnay/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "PRIVADO MB RVA",
   "ean": "7798112630262",
   "foto": "/img/productos/stock/privado-mb-rva.jpg",
-  "origen": "https://lacaveduvin.com.br/produto/vinho-jorge-rubio-privado-reserva-malbec/"
+  "origen": "https://lacaveduvin.com.br/produto/vinho-jorge-rubio-privado-reserva-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PROFUGO CHENIN DULCE",
   "ean": "7798162670881",
   "foto": "/img/productos/stock/profugo-chenin-dulce.jpg",
-  "origen": "https://flaming.ar/producto/profugo-chenin-dulce/"
+  "origen": "https://flaming.ar/producto/profugo-chenin-dulce/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "PROFUGO ESPECIES CS",
   "ean": "7798162670706",
   "foto": "/img/productos/stock/profugo-especies-cs.jpg",
-  "origen": "https://tdcvinhos.com.br/profugo-especias/"
+  "origen": "https://tdcvinhos.com.br/profugo-especias/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PROFUGO FRUTOS ROJOS MB",
   "ean": "7798162670713",
   "foto": "/img/productos/stock/profugo-frutos-rojos-mb.jpg",
-  "origen": "https://distribuidoramif.com.ar/producto/profugo-malbec-750cc/"
+  "origen": "https://distribuidoramif.com.ar/producto/profugo-malbec-750cc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PUESTO DEL MARQUES MB",
   "ean": null,
   "foto": "/img/productos/stock/puesto-del-marques-mb.jpg",
-  "origen": "https://www.linguaroxawines.com.br/vinho-tinto-fino-de-mesa-seco-malbec-puesto-del-marques"
+  "origen": "https://www.linguaroxawines.com.br/vinho-tinto-fino-de-mesa-seco-malbec-puesto-del-marques",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PUESTO DEL MARQUES MB RVA",
   "ean": null,
   "foto": "/img/productos/stock/puesto-del-marques-mb-rva.jpg",
-  "origen": "https://www.vinmonopolet.no/Land/Argentina/Valle-Calchaquí/Puesto-del-Marqués-Malbec-Reserva/p/19165101"
+  "origen": "https://www.vinmonopolet.no/Land/Argentina/Valle-Calchaquí/Puesto-del-Marqués-Malbec-Reserva/p/19165101",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "PULPA ANANA CALIPUL 1100CC",
   "ean": "7798106770028",
   "foto": "/img/productos/stock/pulpa-anana-calipul-1100cc.jpg",
-  "origen": "https://baliquors.mastercore.net/shop/product/5254-pulpa-de-anana-calipul-1100cc-vto-12-2026-5472?page=2"
+  "origen": "https://baliquors.mastercore.net/shop/product/5254-pulpa-de-anana-calipul-1100cc-vto-12-2026-5472?page=2",
+  "categoria": "Almacén"
  },
  {
   "nombre": "PULPA MANGO CALIPUL 1100CC",
   "ean": "7798106770523",
   "foto": "/img/productos/stock/pulpa-mango-calipul-1100cc.jpg",
-  "origen": "https://baliquors.mastercore.net/shop/product/5258-pulpa-de-mango-calipul-1100cc-vto-1-2027-5468"
+  "origen": "https://baliquors.mastercore.net/shop/product/5258-pulpa-de-mango-calipul-1100cc-vto-1-2027-5468",
+  "categoria": "Almacén"
  },
  {
   "nombre": "PULPA MELON CALIPUL 1100CC",
   "ean": "7798106770189",
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Almacén"
  },
  {
   "nombre": "PUNTO FINAL SB CHILE",
   "ean": "098709086760",
   "foto": "/img/productos/stock/punto-final-sb-chile.jpg",
-  "origen": "https://www.varhona.com.ar/productos/punto-final-sauvignon-blanc/"
+  "origen": "https://www.varhona.com.ar/productos/punto-final-sauvignon-blanc/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "QUEBRADAS DE LAS FLECHAS TO DULCE",
   "ean": "7798162930275",
   "foto": "/img/productos/stock/quebradas-de-las-flechas-to-dulce.jpg",
-  "origen": "https://online.sialchina.cn/en/productlist/44392"
+  "origen": "https://online.sialchina.cn/en/productlist/44392",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "QUILMES 00 S/ALCOH",
   "ean": null,
   "foto": "/img/productos/stock/quilmes-00-s-alcoh.jpg",
-  "origen": "https://huespedes.ar/gastronomia/nueva-quilmes-sin-alcohol"
+  "origen": "https://huespedes.ar/gastronomia/nueva-quilmes-sin-alcohol",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "QUILMES 264CC",
   "ean": null,
   "foto": "/img/productos/stock/quilmes-264cc.jpg",
-  "origen": "https://storage.googleapis.com/dlgziudailkfce/pomelo-quilmes.html"
+  "origen": "https://storage.googleapis.com/dlgziudailkfce/pomelo-quilmes.html",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "QUILMES RUBIA 710CC",
   "ean": null,
   "foto": "/img/productos/stock/quilmes-rubia-710cc.jpg",
-  "origen": "https://www.masonline.com.ar/cerveza-rubia-quilmes-laton-710-cc/p"
+  "origen": "https://www.masonline.com.ar/cerveza-rubia-quilmes-laton-710-cc/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "QUILMES RUBIA CLASICA",
   "ean": null,
   "foto": "/img/productos/stock/quilmes-rubia-clasica.jpg",
-  "origen": "https://www.masonline.com.ar/cerveza-rubia-quilmes-laton-710-cc/p"
+  "origen": "https://www.masonline.com.ar/cerveza-rubia-quilmes-laton-710-cc/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "QUILMES STOUT LATA 473CC",
   "ean": null,
   "foto": "/img/productos/stock/quilmes-stout-lata-473cc.jpg",
-  "origen": "https://www.pontocertoconveniencia.com.br/cerveja-quilmes-stout-473ml"
+  "origen": "https://www.pontocertoconveniencia.com.br/cerveja-quilmes-stout-473ml",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "RED BULL X250CC",
   "ean": null,
   "foto": "/img/productos/stock/red-bull-x250cc.jpg",
-  "origen": "https://clickwine.cl/products/red-bull-250ml"
+  "origen": "https://clickwine.cl/products/red-bull-250ml",
+  "categoria": "Energizantes"
  },
  {
   "nombre": "RETO CH",
   "ean": "7790843000550",
   "foto": "/img/productos/stock/reto-ch.jpg",
-  "origen": "https://thewinewarehouse.pe/products/bodega-vicentin-reto-chardonnay-750ml"
+  "origen": "https://thewinewarehouse.pe/products/bodega-vicentin-reto-chardonnay-750ml",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "RUTINI CF",
   "ean": "7790577008075",
   "foto": "/img/productos/stock/rutini-cf.jpg",
-  "origen": "https://rutiniwines.com/rutini-coleccion/"
+  "origen": "https://rutiniwines.com/rutini-coleccion/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "RUTINI CF MB",
   "ean": "7790577043595",
   "foto": "/img/productos/stock/rutini-cf-mb.jpg",
-  "origen": "https://adv-almacendevinos.com.ar/tienda/vinos/blend/malbec-cabernet-franc/rutini-malbec-cabernet-franc/"
+  "origen": "https://adv-almacendevinos.com.ar/tienda/vinos/blend/malbec-cabernet-franc/rutini-malbec-cabernet-franc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "RUTINI CS",
   "ean": "7790577003711",
   "foto": "/img/productos/stock/rutini-cs.jpg",
-  "origen": "https://tienda.rutiniwines.com/products/rutini-coleccion-cabernet-sauvignon"
+  "origen": "https://tienda.rutiniwines.com/products/rutini-coleccion-cabernet-sauvignon",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SACACORCHO ABRIDOR CUERO 2T",
   "ean": null,
   "foto": "/img/productos/stock/sacacorcho-abridor-cuero-2t.jpg",
-  "origen": "https://glassandservice.com/abridor-sacacorchos-camarero-2-tiempos.html"
+  "origen": "https://glassandservice.com/abridor-sacacorchos-camarero-2-tiempos.html",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "SACACORCHO ELECTRIC WINE SET",
   "ean": null,
   "foto": "/img/productos/stock/sacacorcho-electric-wine-set.jpg",
-  "origen": "https://inspirainhome.com.pe/set-sacacorcho-electrico-de-vino-a-bateria-con-accesorios/"
+  "origen": "https://inspirainhome.com.pe/set-sacacorcho-electrico-de-vino-a-bateria-con-accesorios/",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "SACACORCHO ELECTRICO CHICO WINE OPENER",
   "ean": null,
   "foto": "/img/productos/stock/sacacorcho-electrico-chico-wine-opener.jpg",
-  "origen": "https://www.mercadolibre.com.co/sacacorchos-electrico-automatico-wine-opener-a-pilas-abridor-de-vinos/p/MCO26324371"
+  "origen": "https://www.mercadolibre.com.co/sacacorchos-electrico-automatico-wine-opener-a-pilas-abridor-de-vinos/p/MCO26324371",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "SACACORCHO LAMINA",
   "ean": null,
   "foto": "/img/productos/stock/sacacorcho-lamina.jpg",
-  "origen": "https://www.vinosribera.com/es/sacacorchos-de-laminas-cork-puller-vacu-vin.html"
+  "origen": "https://www.vinosribera.com/es/sacacorchos-de-laminas-cork-puller-vacu-vin.html",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "SACACORCHOS 2 TIEMPOS",
   "ean": null,
   "foto": "/img/productos/stock/sacacorchos-2-tiempos.jpg",
-  "origen": "https://notelopienses.es/sacacorchos-premium-dos-tiempos-kiblack"
+  "origen": "https://notelopienses.es/sacacorchos-premium-dos-tiempos-kiblack",
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "SADRIN ALMENDRAS BAÑADAS EN CHOCOLATE",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Snacks Sadrin y frutos secos"
  },
  {
   "nombre": "SADRIN MIX CERVECERO",
   "ean": null,
   "foto": "/img/productos/stock/sadrin-mix-cervecero.jpg",
-  "origen": "https://www.mercadolibre.com.ar/mix-cervecero-x-200g/p/MLA59166437"
+  "origen": "https://www.mercadolibre.com.ar/mix-cervecero-x-200g/p/MLA59166437",
+  "categoria": "Snacks Sadrin y frutos secos"
  },
  {
   "nombre": "SADRIN MIX FRUTOS SECOS X100GR",
   "ean": null,
   "foto": "/img/productos/stock/sadrin-mix-frutos-secos-x100gr.jpg",
-  "origen": "https://www.bazzarbog.com/gastronomia/87562-mix-frutos-secos-100-gramos.html"
+  "origen": "https://www.bazzarbog.com/gastronomia/87562-mix-frutos-secos-100-gramos.html",
+  "categoria": "Snacks Sadrin y frutos secos"
  },
  {
   "nombre": "SADRIN PASAS BAÑADAS EN CHOCOLATE",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Snacks Sadrin y frutos secos"
  },
  {
   "nombre": "SAINT FELICIEN MB",
   "ean": "-",
   "foto": "/img/productos/stock/saint-felicien-mb.jpg",
-  "origen": "https://lavigne.com.uy/catalogo/vino-saint-felicien-malbec-750ml_7794450088581_7794450088581"
+  "origen": "https://lavigne.com.uy/catalogo/vino-saint-felicien-malbec-750ml_7794450088581_7794450088581",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SALENTEIN NUMINA CF",
   "ean": null,
   "foto": "/img/productos/stock/salentein-numina-cf.jpg",
-  "origen": "https://musters.com.ar/producto/salentein-numina-cabernet-franc/"
+  "origen": "https://musters.com.ar/producto/salentein-numina-cabernet-franc/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SALENTEIN PRIMUS MB",
   "ean": null,
   "foto": "/img/productos/stock/salentein-primus-mb.jpg",
-  "origen": "https://fansdelvino.com.ar/malbec/376-vino-malbec-salentein-primus-750-ml-7798074860141.html"
+  "origen": "https://fansdelvino.com.ar/malbec/376-vino-malbec-salentein-primus-750-ml-7798074860141.html",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SALENTEIN RVA PN",
   "ean": null,
   "foto": "/img/productos/stock/salentein-rva-pn.jpg",
-  "origen": "https://www.amprowine.com.ar/producto/salentein-reserva-pinot-noir/"
+  "origen": "https://www.amprowine.com.ar/producto/salentein-reserva-pinot-noir/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SALES SABORIZADAS",
   "ean": null,
   "foto": "/img/productos/stock/sales-saborizadas.jpg",
-  "origen": "https://farolitoweb.com.ar/sales-saborizadas/"
+  "origen": "https://farolitoweb.com.ar/sales-saborizadas/",
+  "categoria": "Almacén"
  },
  {
   "nombre": "SALTA NEGRA LATA 473CC",
   "ean": null,
   "foto": "/img/productos/stock/salta-negra-lata-473cc.jpg",
-  "origen": "https://www.distribuidoralaflia.com.ar/product/cerveza-salta-cautiva-negra-lata-x-473c/"
+  "origen": "https://www.distribuidoralaflia.com.ar/product/cerveza-salta-cautiva-negra-lata-x-473c/",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "SAN FELIPE BLANCO",
   "ean": "-",
   "foto": "/img/productos/stock/san-felipe-blanco.jpg",
-  "origen": "https://www.jumbo.com.ar/vino-blanco-san-felipe-roble-tardio-750-cc/p"
+  "origen": "https://www.jumbo.com.ar/vino-blanco-san-felipe-roble-tardio-750-cc/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "SAN FELIPE BLANCO 375ML",
   "ean": "-",
   "foto": "/img/productos/stock/san-felipe-blanco-375ml.jpg",
-  "origen": "https://www.cetraro.com.ar/producto/san-felipe-blanco/"
+  "origen": "https://www.cetraro.com.ar/producto/san-felipe-blanco/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "SAN FELIPE BLEND",
   "ean": "-",
   "foto": "/img/productos/stock/san-felipe-blend.jpg",
-  "origen": "https://www.disco.com.ar/vino-blanco-san-felipe-roble-tardio-750-cc/p"
+  "origen": "https://www.disco.com.ar/vino-blanco-san-felipe-roble-tardio-750-cc/p",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SANTA JULIA CLASIC CUVE",
   "ean": "7791728234398",
   "foto": "/img/productos/stock/santa-julia-clasic-cuve.jpg",
-  "origen": "https://vinoteka.cl/producto/santa-julia-classic-cuvee/"
+  "origen": "https://vinoteka.cl/producto/santa-julia-classic-cuvee/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "SANTA JULIA TARDIO TO 500CC",
   "ean": "7791728001686",
   "foto": "/img/productos/stock/santa-julia-tardio-to-500cc.jpg",
-  "origen": "https://super-uno.com.ar/producto/vino-santa-julia-tardio-torrontes/"
+  "origen": "https://super-uno.com.ar/producto/vino-santa-julia-tardio-torrontes/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "SAPO DE OTRO POSO BLEND",
   "ean": "-7798353194837",
   "foto": "/img/productos/stock/sapo-de-otro-poso-blend.jpg",
-  "origen": "https://laprovedeampip.com.ar/producto/vino-sapo-de-otro-pozo-blend-de-tintas/"
+  "origen": "https://laprovedeampip.com.ar/producto/vino-sapo-de-otro-pozo-blend-de-tintas/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SARRULLE MB RVA FINCA LOS TALAS",
   "ean": null,
   "foto": "/img/productos/stock/sarrulle-mb-rva-finca-los-talas.jpg",
-  "origen": "https://lacasasoria.com.ar/producto/sarrulle-roble-malbec/"
+  "origen": "https://lacasasoria.com.ar/producto/sarrulle-roble-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SENSEI MB",
   "ean": "7798162679747",
   "foto": "/img/productos/stock/sensei-mb.jpg",
-  "origen": "https://precialo.com.ar/p/vino-sensei-malbec-ah-750-ml"
+  "origen": "https://precialo.com.ar/p/vino-sensei-malbec-ah-750-ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SEÑA",
   "ean": null,
   "foto": "/img/productos/stock/sena.jpg",
-  "origen": "https://finding.wine/products/vina-sena-sena-750-ml-2020"
+  "origen": "https://finding.wine/products/vina-sena-sena-750-ml-2020",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SERBAL CH",
   "ean": "7798143820304",
   "foto": "/img/productos/stock/serbal-ch.jpg",
-  "origen": "https://www.worldwine.com.br/v-arg-atamisque-serbal-bco-chard-750-021830/p"
+  "origen": "https://www.worldwine.com.br/v-arg-atamisque-serbal-bco-chard-750-021830/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "SERBAL SB",
   "ean": "7798143820595",
   "foto": "/img/productos/stock/serbal-sb.jpg",
-  "origen": "https://fansdelvino.com.ar/sauvignon-blanc/924-vino-sauvignon-blanc-serbal-750-ml-7798143820595.html"
+  "origen": "https://fansdelvino.com.ar/sauvignon-blanc/924-vino-sauvignon-blanc-serbal-750-ml-7798143820595.html",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "SERNOVA CANDY GLOW",
   "ean": null,
   "foto": "/img/productos/stock/sernova-candy-glow.jpg",
-  "origen": "https://www.jumbo.com.ar/vodka-candy-glow-x-700-cc-sernova/p"
+  "origen": "https://www.jumbo.com.ar/vodka-candy-glow-x-700-cc-sernova/p",
+  "categoria": "Vodka"
  },
  {
   "nombre": "SERNOVA F ROJOS",
   "ean": null,
   "foto": "/img/productos/stock/sernova-f-rojos.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/v-sernova-x-700-ml/"
+  "origen": "https://vinotecacampos.com.ar/producto/v-sernova-x-700-ml/",
+  "categoria": "Vodka"
  },
  {
   "nombre": "SERNOVA ICE POP HELADO",
   "ean": null,
   "foto": "/img/productos/stock/sernova-ice-pop-helado.jpg",
-  "origen": "https://distribuidoragabiluc.com/producto/vodka-sernova-caribean-blend-x700cc-6/"
+  "origen": "https://distribuidoragabiluc.com/producto/vodka-sernova-caribean-blend-x700cc-6/",
+  "categoria": "Vodka"
  },
  {
   "nombre": "SERNOVA SWEET APPLE",
   "ean": null,
   "foto": "/img/productos/stock/sernova-sweet-apple.jpg",
-  "origen": "https://lodistribuidora.com.ar/producto/semova-vodka-sweet-apple-700ml-x1un/"
+  "origen": "https://lodistribuidora.com.ar/producto/semova-vodka-sweet-apple-700ml-x1un/",
+  "categoria": "Vodka"
  },
  {
   "nombre": "SERNOVA TROPICAL PASION",
   "ean": null,
   "foto": "/img/productos/stock/sernova-tropical-pasion.jpg",
-  "origen": "https://www.josimar.com.ar/vodka-tropical-passion-sernova-700-cc/p"
+  "origen": "https://www.josimar.com.ar/vodka-tropical-passion-sernova-700-cc/p",
+  "categoria": "Vodka"
  },
  {
   "nombre": "SET DE ACCESORIOS X 2 DE MADERA",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "SET DE VASOS DE CERVEZA",
   "ean": null,
   "foto": "/img/productos/stock/set-de-vasos-de-cerveza.jpg",
-  "origen": "https://www.mercadolibre.cl/set-de-6-vasos-de-cerveza-420ml-copa-cervecera/up/MLCU3325968359"
+  "origen": "https://www.mercadolibre.cl/set-de-6-vasos-de-cerveza-420ml-copa-cervecera/up/MLCU3325968359",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "SET DE VINO 4 PIEZAS CARTON NEGRO CUADRADO",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Sacacorchos y accesorios"
  },
  {
   "nombre": "SET WINE X2 CAJA NEGRA CARTON",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Cajas y estuches"
  },
  {
   "nombre": "SEVEN COMUN 354CC",
   "ean": null,
   "foto": "/img/productos/stock/seven-comun-354cc.jpg",
-  "origen": "https://rojoynegro.com.ar/producto/seven-up-free-500cc/"
+  "origen": "https://rojoynegro.com.ar/producto/seven-up-free-500cc/",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "SIDRA 1888",
   "ean": "7790119002370",
   "foto": "/img/productos/stock/sidra-1888.jpg",
-  "origen": "https://theargentino.com/"
+  "origen": "https://theargentino.com/",
+  "categoria": "Sidras"
  },
  {
   "nombre": "SIDRA 1930 DOLCE",
   "ean": "7790154008078",
   "foto": "/img/productos/stock/sidra-1930-dolce.jpg",
-  "origen": "https://lacuevabebidas.com.ar/shop/category/espumantes-sidras-277"
+  "origen": "https://lacuevabebidas.com.ar/shop/category/espumantes-sidras-277",
+  "categoria": "Sidras"
  },
  {
   "nombre": "SIDRA 1930 PERA",
   "ean": "7790154008122",
   "foto": "/img/productos/stock/sidra-1930-pera.jpg",
-  "origen": "https://www.vea.com.ar/sidra-1930-pera-750cc/p"
+  "origen": "https://www.vea.com.ar/sidra-1930-pera-750cc/p",
+  "categoria": "Sidras"
  },
  {
   "nombre": "SIETE VACAS BLEND ORIGEN",
   "ean": null,
   "foto": "/img/productos/stock/siete-vacas-blend-origen.jpg",
-  "origen": "https://cjpequenosproductores.empretienda.com.ar/bodegas/siete-vacas/siete-vacas-origen-torrontes"
+  "origen": "https://cjpequenosproductores.empretienda.com.ar/bodegas/siete-vacas/siete-vacas-origen-torrontes",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SIETE VACAS MALBEC ORIGEN",
   "ean": "7798156848401",
   "foto": "/img/productos/stock/siete-vacas-malbec-origen.jpg",
-  "origen": "https://cjpequenosproductores.empretienda.com.ar/bodegas/siete-vacas/siete-vacas-origen-malbec"
+  "origen": "https://cjpequenosproductores.empretienda.com.ar/bodegas/siete-vacas/siete-vacas-origen-malbec",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SIETE VACAS ROSADO TARDIO",
   "ean": "7798156848494",
   "foto": "/img/productos/stock/siete-vacas-rosado-tardio.jpg",
-  "origen": "https://www.winemapsalta.com.ar/vinos/vino-siete-vacas-espumante-rosado-221"
+  "origen": "https://www.winemapsalta.com.ar/vinos/vino-siete-vacas-espumante-rosado-221",
+  "categoria": "Vinos rosados"
  },
  {
   "nombre": "SIETE VACAS TANNAT ORIGEN",
   "ean": "7798156848425",
   "foto": "/img/productos/stock/siete-vacas-tannat-origen.jpg",
-  "origen": "https://cjpequenosproductores.empretienda.com.ar/bodegas/siete-vacas/siete-vacas-origen-tannat"
+  "origen": "https://cjpequenosproductores.empretienda.com.ar/bodegas/siete-vacas/siete-vacas-origen-tannat",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SIETE VACAS TORRONTES ORIGEN",
   "ean": null,
   "foto": "/img/productos/stock/siete-vacas-torrontes-origen.jpg",
-  "origen": "https://cjpequenosproductores.empretienda.com.ar/bodegas/siete-vacas/siete-vacas-origen-torrontes-rose"
+  "origen": "https://cjpequenosproductores.empretienda.com.ar/bodegas/siete-vacas/siete-vacas-origen-torrontes-rose",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "SIN CULPA MB SOTTANO",
   "ean": null,
   "foto": "/img/productos/stock/sin-culpa-mb-sottano.jpg",
-  "origen": "https://loja.familiascopel.com.br/vinho-tinto-seco-sin-culpa-malbec-750ml"
+  "origen": "https://loja.familiascopel.com.br/vinho-tinto-seco-sin-culpa-malbec-750ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SIN REGLAS CS",
   "ean": "7798127633142",
   "foto": "/img/productos/stock/sin-reglas-cs.jpg",
-  "origen": "https://www.amprowine.com.ar/producto/sin-reglas-cabernet-sauvignon/"
+  "origen": "https://www.amprowine.com.ar/producto/sin-reglas-cabernet-sauvignon/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SKY COCO",
   "ean": "-",
   "foto": "/img/productos/stock/sky-coco.jpg",
-  "origen": "https://www.diffordsguide.com/beer-wine-spirits/2339/skyy-infusions-coconut"
+  "origen": "https://www.diffordsguide.com/beer-wine-spirits/2339/skyy-infusions-coconut",
+  "categoria": "Vodka"
  },
  {
   "nombre": "SKYY RASPBERRY",
   "ean": null,
   "foto": "/img/productos/stock/skyy-raspberry.jpg",
-  "origen": "https://vinexa.com.mx/products/vodka-skyy-infusions-raspberry-750-ml"
+  "origen": "https://vinexa.com.mx/products/vodka-skyy-infusions-raspberry-750-ml",
+  "categoria": "Vodka"
  },
  {
   "nombre": "SOMBRERO CS",
   "ean": null,
   "foto": "/img/productos/stock/sombrero-cs.jpg",
-  "origen": "https://www.disco.com.ar/vino-sombrero-cabernet-sauvignon-750-ml/p"
+  "origen": "https://www.disco.com.ar/vino-sombrero-cabernet-sauvignon-750-ml/p",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SOMBRERO EB",
   "ean": "742832134064",
   "foto": "/img/productos/stock/sombrero-eb.jpg",
-  "origen": "https://www.aromadevid.com.ar/producto/huentala-sombrero-extra-brut-rose-pinot-noir/"
+  "origen": "https://www.aromadevid.com.ar/producto/huentala-sombrero-extra-brut-rose-pinot-noir/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "SOMBRERO MB",
   "ean": "742832932523",
   "foto": "/img/productos/stock/sombrero-mb.jpg",
-  "origen": "https://licoreriadisenzo.pe/producto/vino-sombrero-malbec-750-ml/"
+  "origen": "https://licoreriadisenzo.pe/producto/vino-sombrero-malbec-750-ml/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SOMBRERO SB",
   "ean": "742832490238",
   "foto": "/img/productos/stock/sombrero-sb.jpg",
-  "origen": "https://licoreriadisenzo.pe/producto/vino-sombrero-sauvignon-blanc-750-ml/"
+  "origen": "https://licoreriadisenzo.pe/producto/vino-sombrero-sauvignon-blanc-750-ml/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "SORBETE FERCHETTO",
   "ean": null,
   "foto": null,
-  "origen": null
+  "origen": null,
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "SOTTANO BRUT ROSE",
   "ean": "7798127631353",
   "foto": "/img/productos/stock/sottano-brut-rose.jpg",
-  "origen": "https://www.dvine.com.br/espumante-rose-brut-malbec-sottano/"
+  "origen": "https://www.dvine.com.br/espumante-rose-brut-malbec-sottano/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "SOTTANO EB",
   "ean": "7798127630516",
   "foto": "/img/productos/stock/sottano-eb.jpg",
-  "origen": "https://vinoevinho.com.br/loja/espumante-sottano-fioravante-extra-brut/"
+  "origen": "https://vinoevinho.com.br/loja/espumante-sottano-fioravante-extra-brut/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "SOTTANO MERLOT",
   "ean": "7798127630196",
   "foto": "/img/productos/stock/sottano-merlot.jpg",
-  "origen": "https://openwines.com.ar/bodegas-exclusivas/sottano/"
+  "origen": "https://openwines.com.ar/bodegas-exclusivas/sottano/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SOTTANO RESERVA DE FAMILIA - CS",
   "ean": "7798127630868",
   "foto": "/img/productos/stock/sottano-reserva-de-familia-cs.jpg",
-  "origen": "https://centralshopbebidas.com.br/vinho-sottano-reserva-de-familia-cabernet-sauvignon-750ml"
+  "origen": "https://centralshopbebidas.com.br/vinho-sottano-reserva-de-familia-cabernet-sauvignon-750ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SOTTANO RESERVA DE FAMILIA BLEND",
   "ean": "7798127633173",
   "foto": "/img/productos/stock/sottano-reserva-de-familia-blend.jpg",
-  "origen": "https://www.mercadolivre.com.br/vinho-sottano-reserva-de-familia-blend-750-ml/up/MLBU3056343656"
+  "origen": "https://www.mercadolivre.com.br/vinho-sottano-reserva-de-familia-blend-750-ml/up/MLBU3056343656",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SOTTANO RVA BLEND",
   "ean": "7798127630417",
   "foto": "/img/productos/stock/sottano-rva-blend.jpg",
-  "origen": "https://www.vinoxvino.com.ar/productos/sottano-reserva-blend-2021/"
+  "origen": "https://www.vinoxvino.com.ar/productos/sottano-reserva-blend-2021/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "SPEED LATA XL 475CC",
   "ean": null,
   "foto": "/img/productos/stock/speed-lata-xl-475cc.jpg",
-  "origen": "http://www.distribuidoradelsur.com.ar/tienda/"
+  "origen": "http://www.distribuidoradelsur.com.ar/tienda/",
+  "categoria": "Energizantes"
  },
  {
   "nombre": "SPIRITO BLU",
   "ean": null,
   "foto": "/img/productos/stock/spirito-blu.jpg",
-  "origen": "https://diaonline.supermercadosdia.com.ar/gin-spirito-blu-700-ml-301762/p"
+  "origen": "https://diaonline.supermercadosdia.com.ar/gin-spirito-blu-700-ml-301762/p",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "SPRITE 3L",
   "ean": null,
   "foto": "/img/productos/stock/sprite-3l.jpg",
-  "origen": "https://www.tata.com.uy/sprite-original-3l/p"
+  "origen": "https://www.tata.com.uy/sprite-original-3l/p",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "SPRITE LATA 310ML",
   "ean": "-",
   "foto": "/img/productos/stock/sprite-lata-310ml.jpg",
-  "origen": "https://www.navahookah.com.br/refrigerante-sprite-lata-310ml/"
+  "origen": "https://www.navahookah.com.br/refrigerante-sprite-lata-310ml/",
+  "categoria": "Gaseosas, jugos y tónicas"
  },
  {
   "nombre": "STELLA ARTOIS LATA 473CC",
   "ean": null,
   "foto": "/img/productos/stock/stella-artois-lata-473cc.jpg",
-  "origen": "https://mercadodelago.com.ar/producto/stella-artois-lata-473cc/"
+  "origen": "https://mercadodelago.com.ar/producto/stella-artois-lata-473cc/",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "STELLA PORRON X330ML",
   "ean": null,
   "foto": "/img/productos/stock/stella-porron-x330ml.jpg",
-  "origen": "https://www.masonline.com.ar/cerveza-stella-artois-porron-330ml/p"
+  "origen": "https://www.masonline.com.ar/cerveza-stella-artois-porron-330ml/p",
+  "categoria": "Cervezas"
  },
  {
   "nombre": "STELLA SET DE COPAS X2",
   "ean": null,
   "foto": "/img/productos/stock/stella-set-de-copas-x2.jpg",
-  "origen": "https://articulo.mercadolibre.com.co/MCO-1430415237-set-de-regalo-stella-artois-2-copas-oficiales-capacidad-_JM"
+  "origen": "https://articulo.mercadolibre.com.co/MCO-1430415237-set-de-regalo-stella-artois-2-copas-oficiales-capacidad-_JM",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "SUMAK KAWSAY CRIOLLA CHICA",
   "ean": null,
   "foto": "/img/productos/stock/sumak-kawsay-criolla-chica.jpg",
-  "origen": "https://www.invisiblevinoteca.com/productos/criolla-argentina-criolla-chica-reserva/"
+  "origen": "https://www.invisiblevinoteca.com/productos/criolla-argentina-criolla-chica-reserva/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TAFICEÑO ENCURTIDOS ESCABECHES",
   "ean": null,
   "foto": "/img/productos/stock/taficeno-encurtidos-escabeches.jpg",
-  "origen": "https://demipais.com/products/escabeche-pickled-vegetables"
+  "origen": "https://demipais.com/products/escabeche-pickled-vegetables",
+  "categoria": "Almacén"
  },
  {
   "nombre": "TEHO BLEND",
   "ean": null,
   "foto": "/img/productos/stock/teho-blend.jpg",
-  "origen": "https://www.enotek.com.ar/productos/teho-corte/"
+  "origen": "https://www.enotek.com.ar/productos/teho-corte/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TEHO MB",
   "ean": "852282002896",
   "foto": "/img/productos/stock/teho-mb.jpg",
-  "origen": "https://tienda.soysantander.com.uy/catalogo/vino-teho-malbec-750-ml_VITE33016_33016"
+  "origen": "https://tienda.soysantander.com.uy/catalogo/vino-teho-malbec-750-ml_VITE33016_33016",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TEQUILA SOMBRERO NEGRO",
   "ean": "7501054834366",
   "foto": "/img/productos/stock/tequila-sombrero-negro.jpg",
-  "origen": "https://shopee.com.br/TEQUILA-SOMBRERO-NEGRO-SILVER-750ML-i.1605305232.22498935838"
+  "origen": "https://shopee.com.br/TEQUILA-SOMBRERO-NEGRO-SILVER-750ML-i.1605305232.22498935838",
+  "categoria": "Tequila"
  },
  {
   "nombre": "TIA MARIA COFFE",
   "ean": "7792410504324",
   "foto": "/img/productos/stock/tia-maria-coffe.jpg",
-  "origen": "https://www.iceland.co.uk/p/tia-maria-cold-brew-coffee-liqueur-with-vanilla-and-100pct-arabica-700ml/70048.html"
+  "origen": "https://www.iceland.co.uk/p/tia-maria-cold-brew-coffee-liqueur-with-vanilla-and-100pct-arabica-700ml/70048.html",
+  "categoria": "Licores"
  },
  {
   "nombre": "TIGERSTONE",
   "ean": "7798185960389",
   "foto": "/img/productos/stock/tigerstone.jpg",
-  "origen": "https://precialo.com.ar/p/vino-tinto-tigerstone-malbec-750-ml"
+  "origen": "https://precialo.com.ar/p/vino-tinto-tigerstone-malbec-750-ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TINTO NEGRO CALIZO",
   "ean": null,
   "foto": "/img/productos/stock/tinto-negro-calizo.jpg",
-  "origen": "https://zyn.ca/products/tinto-negro-malbec-calizo-limestone"
+  "origen": "https://zyn.ca/products/tinto-negro-malbec-calizo-limestone",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TINTO NEGRO MB MENDOZA",
   "ean": "089419005509",
   "foto": "/img/productos/stock/tinto-negro-mb-mendoza.jpg",
-  "origen": "https://www.wineconcept.com.mx/products/tinto-negro-mendoza-malbec"
+  "origen": "https://www.wineconcept.com.mx/products/tinto-negro-mendoza-malbec",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TINTO NEGRO SANGIOVESE SG",
   "ean": null,
   "foto": "/img/productos/stock/tinto-negro-sangiovese-sg.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/tinto-negro-sangiovese/"
+  "origen": "https://vinotecacampos.com.ar/producto/tinto-negro-sangiovese/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TRES PLUMAS CACAO",
   "ean": "-",
   "foto": "/img/productos/stock/tres-plumas-cacao.jpg",
-  "origen": "https://vinotecacampos.com.ar/producto/l-tres-plumas-cacao/"
+  "origen": "https://vinotecacampos.com.ar/producto/l-tres-plumas-cacao/",
+  "categoria": "Licores"
  },
  {
   "nombre": "TRES PLUMAS CAFE AL CHOCOLATE",
   "ean": "-",
   "foto": "/img/productos/stock/tres-plumas-cafe-al-chocolate.jpg",
-  "origen": "https://www.ventadevinoslafinca.com/producto/tres-plumas-cafe-al-chocolate-750cc/"
+  "origen": "https://www.ventadevinoslafinca.com/producto/tres-plumas-cafe-al-chocolate-750cc/",
+  "categoria": "Licores"
  },
  {
   "nombre": "TRES PLUMAS DULCE DE LECHE",
   "ean": null,
   "foto": "/img/productos/stock/tres-plumas-dulce-de-leche.jpg",
-  "origen": "https://simplymarket.com.ar/producto/tres-plumas-x-200-ml-dulce-de-leche/"
+  "origen": "https://simplymarket.com.ar/producto/tres-plumas-x-200-ml-dulce-de-leche/",
+  "categoria": "Licores"
  },
  {
   "nombre": "TRES PLUMAS KIWI",
   "ean": "-",
   "foto": "/img/productos/stock/tres-plumas-kiwi.jpg",
-  "origen": "https://www.dinoonline.com.ar/super/producto/licor-tres-plumas-kiwi-botella-x-750-cc/_/A-3070713-3070713-s"
+  "origen": "https://www.dinoonline.com.ar/super/producto/licor-tres-plumas-kiwi-botella-x-750-cc/_/A-3070713-3070713-s",
+  "categoria": "Licores"
  },
  {
   "nombre": "TRIPACK VASOS QUILMES",
   "ean": null,
   "foto": "/img/productos/stock/tripack-vasos-quilmes.jpg",
-  "origen": "https://www.mercadolibre.com.ar/set-vasos-originales-cerveza-quilmes/up/MLAU3262075991"
+  "origen": "https://www.mercadolibre.com.ar/set-vasos-originales-cerveza-quilmes/up/MLAU3262075991",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "TRIVENTO GOLD RVA MB",
   "ean": "7798039590625",
   "foto": "/img/productos/stock/trivento-gold-rva-mb.jpg",
-  "origen": "https://tiendaestrena.com/producto/vino-tinto-trivento-golden-reserve-malbec/"
+  "origen": "https://tiendaestrena.com/producto/vino-tinto-trivento-golden-reserve-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TRUMPETER CH",
   "ean": "7790577002189",
   "foto": "/img/productos/stock/trumpeter-ch.jpg",
-  "origen": "https://soyvini.com/product/vino-blanco-rutini-trumpeter-chardonnay/"
+  "origen": "https://soyvini.com/product/vino-blanco-rutini-trumpeter-chardonnay/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "TRUMPETER CS",
   "ean": "-",
   "foto": "/img/productos/stock/trumpeter-cs.jpg",
-  "origen": "https://quirinobebidas.com.ar/producto/trumpeter-cabernet-sauvignon/"
+  "origen": "https://quirinobebidas.com.ar/producto/trumpeter-cabernet-sauvignon/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TRUMPETER MB",
   "ean": "7790577002165",
   "foto": "/img/productos/stock/trumpeter-mb.jpg",
-  "origen": "https://www.lasdepichi.com/trumpeter-malbec/"
+  "origen": "https://www.lasdepichi.com/trumpeter-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TRUMPETER MB ESTUCHE",
   "ean": "7790577006903",
   "foto": "/img/productos/stock/trumpeter-mb-estuche.jpg",
-  "origen": "https://vinosinc.com.ar/producto/estuche-trumpeter-malbec/"
+  "origen": "https://vinosinc.com.ar/producto/estuche-trumpeter-malbec/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TRUMPETER MB RVA",
   "ean": "7790577041553",
   "foto": "/img/productos/stock/trumpeter-mb-rva.jpg",
-  "origen": "https://alvear.com.uy/productos/vino-trumpeter-reserva-malbec-750-ml"
+  "origen": "https://alvear.com.uy/productos/vino-trumpeter-reserva-malbec-750-ml",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TRUMPETER SB",
   "ean": "7790577040525",
   "foto": "/img/productos/stock/trumpeter-sb.jpg",
-  "origen": "https://www.rappi.com.ar/p/trumpeter-vino-blanco-sauvignon-bla-45173"
+  "origen": "https://www.rappi.com.ar/p/trumpeter-vino-blanco-sauvignon-bla-45173",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "TUCUMEN CF RVA",
   "ean": "7798080492503",
   "foto": "/img/productos/stock/tucumen-cf-rva.jpg",
-  "origen": "https://dolomitiwine.com.br/tucumen-reserva-cabernet-sauvignon-750ml-2021/"
+  "origen": "https://dolomitiwine.com.br/tucumen-reserva-cabernet-sauvignon-750ml-2021/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "TUCUMEN CH",
   "ean": "7798080490394",
   "foto": "/img/productos/stock/tucumen-ch.jpg",
-  "origen": "https://domoexpress.com.br/vinho-bodega-budeguer-tucumen-chardonnay-2020.html"
+  "origen": "https://domoexpress.com.br/vinho-bodega-budeguer-tucumen-chardonnay-2020.html",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "TUCUMEN SB",
   "ean": "7798080490387",
   "foto": "/img/productos/stock/tucumen-sb.jpg",
-  "origen": "https://openwines.com.ar/tienda-de-vinos/budeguer-tucumen-reserva-sauvignon-blanc/"
+  "origen": "https://openwines.com.ar/tienda-de-vinos/budeguer-tucumen-reserva-sauvignon-blanc/",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "VASO DE CERVEZA",
   "ean": null,
   "foto": "/img/productos/stock/vaso-de-cerveza.jpg",
-  "origen": "https://www.freepik.es/fotos-premium/vaso-cerveza-realista-sobre-fondo-blanco_70092990.htm"
+  "origen": "https://www.freepik.es/fotos-premium/vaso-cerveza-realista-sobre-fondo-blanco_70092990.htm",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "VASO DE WISKY REDONDO",
   "ean": "-",
   "foto": "/img/productos/stock/vaso-de-wisky-redondo.jpg",
-  "origen": "https://articulo.mercadolibre.com.uy/MLU-676336448-vaso-vidrio-whisky-redondo-300ml-x12u-_JM"
+  "origen": "https://articulo.mercadolibre.com.uy/MLU-676336448-vaso-vidrio-whisky-redondo-300ml-x12u-_JM",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "VASO FERCHETTO TRANSPARENTE",
   "ean": null,
   "foto": "/img/productos/stock/vaso-ferchetto-transparente.jpg",
-  "origen": "https://www.mercadolibre.com.ar/ferchetto-vaso-fernet-xl-1250-ml-vidrio-transparente/up/MLAU387760336"
+  "origen": "https://www.mercadolibre.com.ar/ferchetto-vaso-fernet-xl-1250-ml-vidrio-transparente/up/MLAU387760336",
+  "categoria": "Copas y vasos"
  },
  {
   "nombre": "VEUVE CLICQUOT ROSE",
   "ean": "3049614003417",
   "foto": "/img/productos/stock/veuve-clicquot-rose.jpg",
-  "origen": "https://www.rgbc.co.za/brands/veuve-clicquot/"
+  "origen": "https://www.rgbc.co.za/brands/veuve-clicquot/",
+  "categoria": "Espumantes"
  },
  {
   "nombre": "VICTORINO TORRONTES DULCE",
   "ean": "754697509840",
   "foto": "/img/productos/stock/victorino-torrontes-dulce.jpg",
-  "origen": "https://www.walmart.com.mx/ip/vinos-y-espumosos/vino-tinto-victorino-750-ml/00076156106922"
+  "origen": "https://www.walmart.com.mx/ip/vinos-y-espumosos/vino-tinto-victorino-750-ml/00076156106922",
+  "categoria": "Vinos blancos"
  },
  {
   "nombre": "WILD TURKEY 101 BOURBON",
   "ean": "721059897501",
   "foto": "/img/productos/stock/wild-turkey-101-bourbon.jpg",
-  "origen": "https://www.wildturkeybourbon.com/en-us/products/wild-turkey-101-8-year-old-bourbon/"
+  "origen": "https://www.wildturkeybourbon.com/en-us/products/wild-turkey-101-8-year-old-bourbon/",
+  "categoria": "Whisky"
  },
  {
   "nombre": "ZEDRYC CIDER CHICA 500CC",
   "ean": null,
   "foto": "/img/productos/stock/zedryc-cider-chica-500cc.jpg",
-  "origen": "https://www.mercadolibre.com.ar/sidra-zedryc-dry-cider/up/MLAU186322622"
+  "origen": "https://www.mercadolibre.com.ar/sidra-zedryc-dry-cider/up/MLAU186322622",
+  "categoria": "Sidras"
  },
  {
   "nombre": "ZEDRYC DRY CIDER",
   "ean": "7798146690676",
   "foto": "/img/productos/stock/zedryc-dry-cider.jpg",
-  "origen": "https://www.mercadolibre.com.ar/sidra-zedryc-dry-cider/up/MLAU186322622"
+  "origen": "https://www.mercadolibre.com.ar/sidra-zedryc-dry-cider/up/MLAU186322622",
+  "categoria": "Sidras"
  },
  {
   "nombre": "ZEDRYC JUICY CIDER",
   "ean": "7798146690379",
   "foto": "/img/productos/stock/zedryc-juicy-cider.jpg",
-  "origen": "https://tienda.cienfuegosst.com.ar/productos/sidra-juicy-cider-zedryc/"
+  "origen": "https://tienda.cienfuegosst.com.ar/productos/sidra-juicy-cider-zedryc/",
+  "categoria": "Sidras"
  },
  {
   "nombre": "ZONOS HUENTALA",
   "ean": null,
   "foto": "/img/productos/stock/zonos-huentala.jpg",
-  "origen": "https://huentalawines.com.ar/huentalazonos/"
+  "origen": "https://huentalawines.com.ar/huentalazonos/",
+  "categoria": "Vinos tintos"
  },
  {
   "nombre": "ZULEMA CH",
   "ean": "7798108254519",
   "foto": "/img/productos/stock/zulema-ch.jpg",
-  "origen": "https://www.wineconcept.com.mx/products/finca-la-zulema-chardonnay"
+  "origen": "https://www.wineconcept.com.mx/products/finca-la-zulema-chardonnay",
+  "categoria": "Vinos blancos"
  }
 ]

@@ -19,6 +19,7 @@ SET NAMES utf8mb4;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS cata_reservas;
+DROP TABLE IF EXISTS publicaciones;
 DROP TABLE IF EXISTS catas;
 DROP TABLE IF EXISTS club_suscripciones;
 DROP TABLE IF EXISTS contenido_inicio;
@@ -116,6 +117,7 @@ CREATE TABLE productos (
   precio          DECIMAL(12, 2)    NOT NULL COMMENT 'precio minorista',
   precio_mayor    DECIMAL(12, 2)    NULL COMMENT 'precio por mayor: todo el pedido desde 3 unidades (NULL: igual al minorista)',
   descuento       TINYINT UNSIGNED  NOT NULL DEFAULT 0 COMMENT 'descuento en % (0 = sin descuento): el precio sale tachado y se cobra con descuento',
+  limitada        TINYINT(1)        NOT NULL DEFAULT 0 COMMENT 'partida limitada (página /partidas-limitadas)',
   costo           DECIMAL(12, 2)    NOT NULL DEFAULT 0,
   stock           INT UNSIGNED      NOT NULL DEFAULT 0,
   talles          VARCHAR(80)       NULL COMMENT 'talles en venta, ej: S,M,L,XL (NULL: sin talle)',
@@ -243,7 +245,9 @@ CREATE TABLE pedidos (
   facturacion     ENUM('consumidor', 'facturaA') NOT NULL DEFAULT 'consumidor',
   cuit            VARCHAR(13)    NULL,
   razon_social    VARCHAR(120)   NULL,
-  medio_pago      ENUM('tarjeta', 'transferencia') NOT NULL DEFAULT 'tarjeta',
+  medio_pago      ENUM('tarjeta', 'transferencia', 'efectivo') NOT NULL DEFAULT 'tarjeta',
+  comprobante     VARCHAR(120),           -- archivo del comprobante de transferencia (carpeta privado/comprobantes)
+  origen          ENUM('web', 'local') NOT NULL DEFAULT 'web', -- 'local' = venta cargada a mano en el negocio
   cupon_codigo    VARCHAR(30)    NULL,
   estado          ENUM('pendiente', 'pagado', 'enviado', 'entregado', 'cancelado') NOT NULL DEFAULT 'pendiente',
   -- Cobro (Mercado Pago para tarjetas; transferencia la confirma el admin)
@@ -362,11 +366,22 @@ CREATE TABLE arrepentimientos (
 CREATE TABLE club_suscripciones (
   id             INT UNSIGNED  NOT NULL AUTO_INCREMENT,
   usuario_id     INT UNSIGNED  NULL COMMENT 'si se suscribió con la sesión iniciada',
-  nombre         VARCHAR(40)   NOT NULL,
-  apellido       VARCHAR(40)   NOT NULL,
-  dni            VARCHAR(8)    NOT NULL,
+  nombre         VARCHAR(80)   NOT NULL COMMENT 'nombre y apellido',
+  apellido       VARCHAR(40)   NULL COMMENT 'solo inscripciones viejas',
+  dni            VARCHAR(8)    NULL COMMENT 'solo inscripciones viejas',
+  email          VARCHAR(120)  NULL,
+  celular        VARCHAR(30)   NULL,
   direccion      VARCHAR(160)  NOT NULL,
+  horario_entrega VARCHAR(120) NULL,
+  nacimiento     DATE          NULL,
+  instagram      VARCHAR(60)   NULL,
+  tipos_vino     VARCHAR(80)   NULL COMMENT 'Todos, Tintos, Rosados, Blancos, Espumantes',
+  fichas         VARCHAR(2)    NULL COMMENT 'SI / NO: fichas técnicas y maridajes',
+  eleccion       VARCHAR(10)   NULL COMMENT 'elegir / sorpresa',
+  experiencia    VARCHAR(15)   NULL COMMENT 'principiante / intermedio / avanzado',
+  plan           VARCHAR(20)   NULL COMMENT 'starter-2 … premium-6 · gratuita',
   estado         ENUM('pendiente', 'activa', 'baja') NOT NULL DEFAULT 'pendiente' COMMENT 'pendiente = todavía sin pago',
+  vence_en       DATE          NULL COMMENT 'la suscripción dura un mes: hasta cuándo está pagada',
   creado_en      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -410,4 +425,33 @@ CREATE TABLE cata_reservas (
   PRIMARY KEY (id),
   KEY idx_reservas_cata (cata_id, estado),
   CONSTRAINT fk_reservas_cata FOREIGN KEY (cata_id) REFERENCES catas (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Ruta del Vino de Altura: novedades y actividades publicadas desde Panel → Ruta del Vino.
+CREATE TABLE publicaciones (
+  id             INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+  tipo           ENUM('novedad', 'actividad') NOT NULL DEFAULT 'novedad',
+  titulo         VARCHAR(120)  NOT NULL,
+  slug           VARCHAR(140)  NOT NULL,
+  resumen        VARCHAR(400)  NULL,
+  contenido      TEXT          NULL COMMENT 'párrafos separados por una línea en blanco',
+  imagen         VARCHAR(255)  NULL,
+  fecha          DATE          NULL COMMENT 'actividades: el día del evento',
+  hora           CHAR(5)       NULL,
+  lugar          VARCHAR(120)  NULL,
+  categoria      VARCHAR(60)   NULL COMMENT 'ej: Salida enoturística, Cultura del vino',
+  copete         VARCHAR(300)  NULL COMMENT 'bajada de la cabecera de la página',
+  texto_foto     VARCHAR(140)  NULL COMMENT 'texto sobre la foto: Salida desde..., Lectura de 4 min',
+  chips          TEXT          NULL COMMENT 'uno por línea',
+  datos          TEXT          NULL COMMENT 'Etiqueta: valor (recuadro de la tarjeta), uno por línea',
+  ficha_titulo   VARCHAR(80)   NULL,
+  ficha          TEXT          NULL COMMENT 'Etiqueta: valor, uno por línea',
+  cta_titulo     VARCHAR(80)   NULL,
+  cta_texto      VARCHAR(255)  NULL,
+  publicada      TINYINT(1)    NOT NULL DEFAULT 1,
+  creado_en      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_publicaciones_slug (slug),
+  KEY idx_publicaciones (publicada, tipo, creado_en)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

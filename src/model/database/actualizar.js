@@ -26,6 +26,8 @@ const COLUMNAS = {
     talles: { type: DataTypes.STRING(80) },
     precio_mayor: { type: DataTypes.DECIMAL(12, 2) },
     descuento: { type: DataTypes.TINYINT.UNSIGNED, allowNull: false, defaultValue: 0 },
+    // Partidas limitadas: vinos de producción chica (página /partidas-limitadas)
+    limitada: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
   },
   pedido_items: {
     talle: { type: DataTypes.STRING(10) },
@@ -231,5 +233,105 @@ module.exports = async function actualizarBase() {
   if (tipoNotif && !/reserva/i.test(tipoNotif.type)) {
     await qi.sequelize.query("ALTER TABLE notificaciones MODIFY tipo ENUM('pedido', 'stock', 'reserva', 'club', 'arrepentimiento') NOT NULL DEFAULT 'pedido'");
     console.log("   + tipos nuevos en notificaciones");
+  }
+
+  // Club Wines: la suscripción dura un mes; vence_en = hasta cuándo está pagada
+  const columnasClub = await qi.describeTable("club_suscripciones");
+  if (!columnasClub.vence_en) {
+    await qi.addColumn("club_suscripciones", "vence_en", { type: DataTypes.DATEONLY, allowNull: true });
+    // Las que ya estaban activas: un mes desde que se anotaron
+    await qi.sequelize.query("UPDATE club_suscripciones SET vence_en = DATE_ADD(DATE(creado_en), INTERVAL 1 MONTH) WHERE estado = 'activa'");
+    console.log("   + columna club_suscripciones.vence_en");
+  }
+
+  // Club Wines: el formulario ahora es igual al de Google (mail, celular, preferencias y plan)
+  const colsClub = await qi.describeTable("club_suscripciones");
+  const nuevasClub = {
+    email: DataTypes.STRING(120),
+    celular: DataTypes.STRING(30),
+    horario_entrega: DataTypes.STRING(120),
+    nacimiento: DataTypes.DATEONLY,
+    instagram: DataTypes.STRING(60),
+    tipos_vino: DataTypes.STRING(80),
+    fichas: DataTypes.STRING(2),
+    eleccion: DataTypes.STRING(10),
+    experiencia: DataTypes.STRING(15),
+    plan: DataTypes.STRING(20),
+  };
+  for (const [col, type] of Object.entries(nuevasClub)) {
+    if (!colsClub[col]) {
+      await qi.addColumn("club_suscripciones", col, { type, allowNull: true });
+      console.log(`   + columna club_suscripciones.${col}`);
+    }
+  }
+  if (!/80/.test(colsClub.nombre.type)) {
+    // "Nombre y apellido" va en un solo campo; apellido y DNI pasan a ser opcionales
+    await qi.sequelize.query("ALTER TABLE club_suscripciones MODIFY nombre VARCHAR(80) NOT NULL, MODIFY apellido VARCHAR(40) NULL, MODIFY dni VARCHAR(8) NULL");
+    await qi.sequelize.query("UPDATE club_suscripciones SET nombre = CONCAT(nombre, ' ', apellido), apellido = NULL WHERE apellido IS NOT NULL AND apellido <> ''");
+    console.log("   ~ club_suscripciones: nombre y apellido juntos");
+  }
+
+  // Ruta del Vino de Altura: novedades y actividades que se publican desde el panel
+  if (!tablas.includes("publicaciones")) {
+    await qi.sequelize.query(`CREATE TABLE IF NOT EXISTS publicaciones (
+  id             INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+  tipo           ENUM('novedad', 'actividad') NOT NULL DEFAULT 'novedad',
+  titulo         VARCHAR(120)  NOT NULL,
+  slug           VARCHAR(140)  NOT NULL,
+  resumen        VARCHAR(400)  NULL,
+  contenido      TEXT          NULL COMMENT 'párrafos separados por una línea en blanco',
+  imagen         VARCHAR(255)  NULL,
+  fecha          DATE          NULL COMMENT 'actividades: el día del evento',
+  hora           CHAR(5)       NULL,
+  lugar          VARCHAR(120)  NULL,
+  publicada      TINYINT(1)    NOT NULL DEFAULT 1,
+  creado_en      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_publicaciones_slug (slug),
+  KEY idx_publicaciones (publicada, tipo, creado_en)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+    console.log("   + tabla publicaciones (Ruta del Vino)");
+  }
+
+  // Publicaciones con formato completo: etiquetas, chips, datos, ficha y cuadro de contacto
+  const colsPub = await qi.describeTable("publicaciones");
+  const nuevasPub = {
+    categoria: { type: DataTypes.STRING(60) },
+    copete: { type: DataTypes.STRING(300) },
+    texto_foto: { type: DataTypes.STRING(140) },
+    chips: { type: DataTypes.TEXT },
+    datos: { type: DataTypes.TEXT },
+    ficha_titulo: { type: DataTypes.STRING(80) },
+    ficha: { type: DataTypes.TEXT },
+    cta_titulo: { type: DataTypes.STRING(80) },
+    cta_texto: { type: DataTypes.STRING(255) },
+  };
+  for (const [col, def] of Object.entries(nuevasPub)) {
+    if (!colsPub[col]) {
+      await qi.addColumn("publicaciones", col, { ...def, allowNull: true });
+      console.log(`   + columna publicaciones.${col}`);
+    }
+  }
+  // El resumen de la tarjeta pasó de 255 a 400 letras
+  if (colsPub.resumen && /(255)/.test(colsPub.resumen.type)) {
+    await qi.changeColumn("publicaciones", "resumen", { type: DataTypes.STRING(400), allowNull: true });
+    console.log("   ~ publicaciones.resumen ahora admite 400 letras");
+  }
+
+  // Ventas en el local: los pedidos pueden pagarse en efectivo
+  const colsPed = await qi.describeTable("pedidos");
+  if (colsPed.medio_pago && !/efectivo/.test(colsPed.medio_pago.type)) {
+    await qi.changeColumn("pedidos", "medio_pago", { type: DataTypes.ENUM("tarjeta", "transferencia", "efectivo"), allowNull: false, defaultValue: "tarjeta" });
+    console.log("   ~ pedidos.medio_pago admite efectivo");
+  }
+  // Compras por transferencia: el cliente adjunta el comprobante al confirmar
+  if (!colsPed.comprobante) {
+    await qi.addColumn("pedidos", "comprobante", { type: DataTypes.STRING(120), allowNull: true });
+    console.log("   + columna pedidos.comprobante");
+  }
+  if (!colsPed.origen) {
+    await qi.addColumn("pedidos", "origen", { type: DataTypes.ENUM("web", "local"), allowNull: false, defaultValue: "web" });
+    console.log("   + columna pedidos.origen");
   }
 };

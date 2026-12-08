@@ -6,3 +6,6 @@ pnpm-lock.yaml
 # Imágenes subidas desde el panel admin (las fotos del catálogo sí van al repo)
 public/img/productos/producto-*
 public/img/inicio/subidas/*
+
+# Comprobantes de transferencia de los clientes (privados: no van al repo)
+privado/

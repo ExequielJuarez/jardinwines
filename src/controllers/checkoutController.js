@@ -5,6 +5,26 @@ const notificaciones = require("../services/notificacionService");
 const pagos = require("../services/pagoService");
 const usuarios = require("../services/usuarioService");
 const provincias = require("../data/provincias");
+const comprobantes = require("../middlewares/subirComprobante");
+
+// Por ahora la tienda cobra SOLO por transferencia: el cliente transfiere, adjunta el
+// comprobante y el pedido queda "pendiente" hasta que el negocio lo marca pagado o cancelado.
+// Para volver a ofrecer tarjeta (Mercado Pago): PAGO_CON_TARJETA=si en el .env
+const soloTransferencia = () => process.env.PAGO_CON_TARJETA !== "si" || pagos.modo() === "desactivado";
+
+function renderPago(res, { resumen, datos, errorComprobante = null, status = 200 }) {
+  res.status(status).render("checkout-pago", {
+    titulo: "Pago",
+    estilo: ["checkout-datos", "checkout-pago"],
+    resumen,
+    datos,
+    modoPago: soloTransferencia() ? "desactivado" : pagos.modo(),
+    pagoDePrueba: pagos.esTokenDePrueba(),
+    venceHoras: pagos.venceHoras(),
+    transferencia: pagos.datosTransferencia(),
+    errorComprobante,
+  });
+}
 
 const CAMPOS = [
   "email", "nombre", "apellido", "telefono", "dni",
@@ -87,36 +107,40 @@ module.exports = {
     const datos = req.session.checkout?.datos;
     if (!resumen.items.length) return res.redirect("/carrito");
     if (!datos) return res.redirect("/checkout/datos");
-    // Sin Mercado Pago configurado en la tienda publicada, solo transferencia
-    if (pagos.modo() === "desactivado" && resumen.medioPago !== "transferencia") {
+    // Solo transferencia (ver soloTransferencia): el total ya muestra el descuento por transferir
+    if (soloTransferencia() && resumen.medioPago !== "transferencia") {
       carrito.fijarMedioPago(req.session, "transferencia");
       return res.redirect("/checkout/pago");
     }
-    res.render("checkout-pago", {
-      titulo: "Pago",
-      estilo: ["checkout-datos", "checkout-pago"],
-      resumen,
-      datos,
-      modoPago: pagos.modo(),
-      pagoDePrueba: pagos.esTokenDePrueba(),
-      venceHoras: pagos.venceHoras(),
-    });
+    renderPago(res, { resumen, datos });
   },
 
   // Crea el pedido (descuenta el stock y vacía el carrito) y lo manda a pagar:
   // con tarjeta → Mercado Pago; con transferencia → página con los datos
   async confirmar(req, res) {
     if (["tarjeta", "transferencia"].includes(req.body.medio)) carrito.fijarMedioPago(req.session, req.body.medio);
-    if (pagos.modo() === "desactivado") carrito.fijarMedioPago(req.session, "transferencia");
+    if (soloTransferencia()) carrito.fijarMedioPago(req.session, "transferencia");
     const resumen = await carrito.resumen(req.session);
     const datos = req.session.checkout?.datos;
-    if (!resumen.items.length) return res.redirect("/carrito");
-    if (!datos) return res.redirect("/checkout/datos");
+    if (!resumen.items.length || !datos) {
+      comprobantes.descartar(req.file);
+      return res.redirect(resumen.items.length ? "/checkout/datos" : "/carrito");
+    }
+
+    // Por transferencia el comprobante es obligatorio
+    if (resumen.medioPago === "transferencia" && (req.errorComprobante || !req.file)) {
+      comprobantes.descartar(req.file);
+      return renderPago(res, {
+        resumen, datos, status: 422,
+        errorComprobante: req.errorComprobante || "Adjuntá el comprobante de la transferencia para confirmar la compra",
+      });
+    }
 
     let pedido;
     try {
-      pedido = await pedidos.crearDesdeCarrito(resumen, datos, req.session.usuarioLogueado);
+      pedido = await pedidos.crearDesdeCarrito(resumen, { ...datos, comprobante: req.file?.filename || null }, req.session.usuarioLogueado);
     } catch (error) {
+      comprobantes.descartar(req.file);
       if (!error.sinStock) throw error;
       req.session.flash = `${error.message}. Revisá tu carrito.`;
       return res.redirect("/carrito");
@@ -129,7 +153,7 @@ module.exports = {
     recordarPedido(req, pedido.numero);
 
     if (pedido.medioPago === "transferencia") {
-      req.session.flash = `¡Gracias! Tu pedido #${pedido.numero} quedó reservado. Te pasamos los datos para transferir.`;
+      req.session.flash = `¡Gracias! Recibimos tu pedido #${pedido.numero} y el comprobante. Te avisamos cuando confirmemos el pago.`;
       return res.redirect(`/pedido/${pedido.numero}`);
     }
 

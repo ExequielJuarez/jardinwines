@@ -1,40 +1,201 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
-<% const e = errores; const v = (k) => datos[k] ?? ''; %>
+<%
+  const e = errores;
+  const v = (k) => datos[k] ?? '';
+  const err = (k) => e[k] ? `<span class="campo__error">${e[k].msg}</span>` : '';
+  const tiposElegidos = String(v('tiposVino')).split(',').map((t) => t.trim()).filter(Boolean);
+  const wspClub = 'https://wa.me/549' + club.contacto.whatsapp.replace(/\D/g, '');
+%>
 
 <%# ─────── Banner del club (el mismo del inicio; los textos se editan en src/data/club.js) ─────── %>
-<%- include('partials/club-banner', { club, link: '', h1: true }) %>
+<%- include('partials/club-banner', { club, link: '#suscribirse', h1: true }) %>
 
-<div class="contenedor club">
-  <%# ─────── Formulario / confirmación ─────── %>
-  <section class="club-sec club-form" id="suscribirse" aria-labelledby="club-suscribirse">
+<div class="club">
+  <%# ─────── Mucho más que una suscripción ─────── %>
+  <section class="contenedor club-comunidad" aria-labelledby="club-comunidad">
+    <div class="club-comunidad__txt">
+      <p class="club-pre">Comunidad Jardín Wines</p>
+      <h2 class="club-h2" id="club-comunidad"><%= club.comunidad.titulo %></h2>
+      <% club.comunidad.texto.forEach((t) => { %><p><%- negrita(t) %></p><% }) %>
+      <p class="club-comunidad__lema"><%= club.lema %></p>
+    </div>
+    <img class="club-comunidad__foto" src="<%= club.comunidad.foto %>" alt="Selección de vinos de Jardín Wines" loading="lazy">
+  </section>
+
+  <%# ─────── Elegí cómo ser parte ─────── %>
+  <section class="club-banda" aria-labelledby="club-ser-parte">
+    <div class="contenedor">
+      <p class="club-pre club-pre--centro">Membresías</p>
+      <h2 class="club-h2 club-h2--centro" id="club-ser-parte">Elegí cómo ser parte</h2>
+      <div class="club-membresias">
+        <article class="club-membresia">
+          <h3><%= club.gratuita.titulo %></h3>
+          <p class="club-membresia__bajada"><%= club.gratuita.bajada %></p>
+          <p><%= club.gratuita.nota %></p>
+          <p class="club-membresia__pie"><%= club.gratuita.pie %></p>
+          <a href="?plan=gratuita#suscribirse" class="club-btn club-btn--linea" data-plan="gratuita">Sumarme gratis</a>
+        </article>
+        <article class="club-membresia club-membresia--mensual">
+          <h3><%= club.mensual.titulo %></h3>
+          <p class="club-membresia__bajada"><%= club.mensual.bajada %></p>
+          <p class="club-membresia__sub">Las membresías incluyen:</p>
+          <ul class="club-check">
+            <% club.incluye.forEach((i) => { %><li><%- ico('tilde') %><%= i %></li><% }) %>
+          </ul>
+          <p class="club-membresia__pie"><%= club.mensual.pie %></p>
+          <a href="#planes" class="club-btn club-btn--oro">Ver planes</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <%# ─────── ¿Cómo funciona? ─────── %>
+  <section class="contenedor club-pasos-sec" aria-labelledby="club-como">
+    <p class="club-pre club-pre--centro">Tu selección mensual, a tu medida</p>
+    <h2 class="club-h2 club-h2--centro" id="club-como">¿Cómo funciona?</h2>
+    <ol class="club-pasos">
+      <% club.pasos.forEach((p, i) => { %>
+        <li><span class="club-pasos__n"><%= i + 1 %></span><h3><%= p.titulo %></h3><p><%= p.texto %></p></li>
+      <% }) %>
+    </ol>
+  </section>
+
+  <%# ─────── Planes ─────── %>
+  <section class="contenedor club-planes-sec" id="planes" aria-labelledby="club-planes">
+    <p class="club-pre club-pre--centro">Membresía mensual</p>
+    <h2 class="club-h2 club-h2--centro" id="club-planes">Elegí tu plan</h2>
+    <div class="club-planes">
+      <% club.planes.forEach((p) => { %>
+        <article class="club-plan <%= p.destacado ? 'club-plan--destacado' : '' %>">
+          <% if (p.destacado) { %><span class="club-plan__marca">El más elegido</span><% } %>
+          <p class="club-plan__lema"><%= p.lema %></p>
+          <h3 class="club-plan__nombre">Plan <%= p.nombre %></h3>
+          <p class="club-plan__bajada"><%= p.bajada %></p>
+          <p class="club-plan__texto"><%= p.texto %></p>
+          <ul class="club-plan__precios">
+            <% club.botellas.forEach((n) => { %>
+              <li><a href="?plan=<%= p.id %>-<%= n %>#suscribirse" data-plan="<%= p.id %>-<%= n %>"><span><%= n %> botellas</span><strong><%= precioCorto(p.precios[n]) %></strong><em>Elegir →</em></a></li>
+            <% }) %>
+          </ul>
+          <p class="club-plan__mes">por mes</p>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <%# ─────── ¿Cómo recibís tus etiquetas? ─────── %>
+  <section class="contenedor club-entrega" aria-labelledby="club-entrega">
+    <img class="club-entrega__foto" src="<%= club.entrega.foto %>" alt="Box del Club Wines" loading="lazy">
+    <div class="club-entrega__txt">
+      <h2 class="club-h2" id="club-entrega"><%= club.entrega.titulo %></h2>
+      <p><%- negrita(club.entrega.texto) %></p>
+    </div>
+  </section>
+
+  <%# ─────── Formulario (las mismas preguntas del formulario de Google) ─────── %>
+  <section class="contenedor club-form-sec" id="suscribirse" aria-labelledby="club-suscribirse">
+    <div class="club-form">
     <% if (listo) { %>
       <div class="club-listo" role="status">
         <span class="club-listo__icono"><%- ico("copa") %></span>
-        <h2 class="titulo" id="club-suscribirse">¡Gracias, <%= listo.nombre %>!</h2>
-        <p>Ya estás anotado en el <strong>Club Wines</strong>. Te vamos a contactar para darte la bienvenida y contarte cómo sigue.</p>
+        <h2 class="club-h2" id="club-suscribirse">¡Gracias, <%= listo.nombre.split(' ')[0] %>!</h2>
+        <p>Recibimos tu inscripción al <strong>Club Wines</strong><%= listo.plan ? ' (' + listo.plan.texto + ')' : '' %>. Te vamos a contactar para darte la bienvenida y contarte cómo sigue.</p>
         <div class="club-listo__btns">
           <a class="btn btn--volt" href="/productos">Ver productos</a>
           <a class="btn btn--linea" href="/">Volver al inicio</a>
         </div>
       </div>
     <% } else { %>
-      <h2 class="club-sec__titulo titulo" id="club-suscribirse">Suscribite</h2>
-      <p class="apagado">Completá tus datos y listo. Te contactamos para confirmar tu suscripción.</p>
+      <header class="club-form__cab">
+        <p class="club-pre club-pre--centro">Club Wines · Jardín Wines</p>
+        <h2 class="club-h2 club-h2--centro" id="club-suscribirse">Formulario de inscripción</h2>
+        <p class="apagado">Completá tus datos y te contactamos para confirmar tu membresía. Los planes son <strong>mensuales</strong>. <span class="club-obligatorio">*</span> Obligatorio</p>
+      </header>
       <form action="/club#suscribirse" method="POST" class="club-form__campos" novalidate>
-        <% if (e.general) { %><div class="aviso aviso--error" role="alert"><%= e.general.msg %></div><% } %>
-        <div class="grilla-form">
-          <%- include('partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', valor: v('nombre'), errores: e, atributos: 'autocomplete="given-name" maxlength="40" required' }) %>
-          <%- include('partials/campo', { nombre: 'apellido', etiqueta: 'Apellido', valor: v('apellido'), errores: e, atributos: 'autocomplete="family-name" maxlength="40" required' }) %>
-          <%- include('partials/campo', { nombre: 'dni', etiqueta: 'DNI', valor: v('dni'), errores: e, atributos: 'inputmode="numeric" maxlength="10" placeholder="Sin puntos" required' }) %>
-          <%- include('partials/campo', { nombre: 'direccion', etiqueta: 'Dirección', valor: v('direccion'), errores: e, clase: 'completo', atributos: 'autocomplete="street-address" maxlength="160" placeholder="Calle, número, piso y ciudad" required' }) %>
-        </div>
-        <button type="submit" class="btn btn--volt club-form__btn">Suscribirse</button>
+        <% if (e.general) { %><div class="aviso aviso--error" role="alert"><%= e.general.msg %></div><% } else if (Object.keys(e).length) { %><div class="aviso aviso--error" role="alert">Revisá los campos marcados.</div><% } %>
+
+        <fieldset class="club-bloque">
+          <legend>Tus datos</legend>
+          <div class="grilla-form">
+            <div class="campo completo <%= e.nombre ? 'campo--error' : '' %>"><label for="c-nombre">Nombre y apellido <span class="club-obligatorio">*</span></label><input id="c-nombre" name="nombre" value="<%= v('nombre') %>" autocomplete="name" maxlength="80" required><%- err('nombre') %></div>
+            <div class="campo <%= e.email ? 'campo--error' : '' %>"><label for="c-email">Correo electrónico <span class="club-obligatorio">*</span></label><input id="c-email" name="email" type="email" value="<%= v('email') %>" autocomplete="email" maxlength="120" required><%- err('email') %></div>
+            <div class="campo <%= e.celular ? 'campo--error' : '' %>"><label for="c-celular">Celular de contacto <span class="club-obligatorio">*</span></label><input id="c-celular" name="celular" type="tel" value="<%= v('celular') %>" autocomplete="tel" maxlength="30" placeholder="381 1234567" required><%- err('celular') %></div>
+            <div class="campo completo <%= e.direccion ? 'campo--error' : '' %>"><label for="c-direccion">Dirección completa <span class="club-obligatorio">*</span></label><input id="c-direccion" name="direccion" value="<%= v('direccion') %>" autocomplete="street-address" maxlength="160" placeholder="Calle, número, piso/depto y ciudad" required><%- err('direccion') %></div>
+            <div class="campo completo"><label for="c-horario">Preferencia de horarios para la entrega</label><input id="c-horario" name="horarioEntrega" value="<%= v('horarioEntrega') %>" maxlength="120" placeholder="Ej: lunes a viernes de 18 a 21"></div>
+            <div class="campo <%= e.nacimiento ? 'campo--error' : '' %>"><label for="c-nacimiento">Fecha de nacimiento <span class="club-obligatorio">*</span></label><input id="c-nacimiento" name="nacimiento" type="date" value="<%= v('nacimiento') %>" autocomplete="bday" required><%- err('nacimiento') %></div>
+            <div class="campo"><label for="c-instagram">Instagram</label><input id="c-instagram" name="instagram" value="<%= v('instagram') %>" maxlength="60" placeholder="@usuario"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="club-bloque">
+          <legend>Tus gustos</legend>
+          <div class="club-pregunta">
+            <p class="club-pregunta__titulo">¿Qué tipo de vinos preferís?</p>
+            <div class="club-opciones">
+              <% club.form.tiposVino.forEach((t) => { %><label class="club-opcion"><input type="checkbox" name="tiposVino" value="<%= t %>" <%= tiposElegidos.includes(t) ? 'checked' : '' %>><span><%= t %></span></label><% }) %>
+            </div>
+          </div>
+          <div class="club-pregunta">
+            <p class="club-pregunta__titulo">¿Te interesa recibir fichas técnicas y maridajes?</p>
+            <div class="club-opciones">
+              <% club.form.fichas.forEach((t) => { %><label class="club-opcion"><input type="radio" name="fichas" value="<%= t %>" <%= v('fichas') === t ? 'checked' : '' %>><span><%= t === 'SI' ? 'Sí' : 'No' %></span></label><% }) %>
+            </div>
+          </div>
+          <div class="club-pregunta">
+            <p class="club-pregunta__titulo">¿Preferís elegir los varietales o que te sorprendamos?</p>
+            <div class="club-opciones">
+              <% Object.entries(club.form.eleccion).forEach(([k, t]) => { %><label class="club-opcion"><input type="radio" name="eleccion" value="<%= k %>" <%= v('eleccion') === k ? 'checked' : '' %>><span><%= t %></span></label><% }) %>
+            </div>
+          </div>
+          <div class="club-pregunta <%= e.experiencia ? 'club-pregunta--error' : '' %>">
+            <p class="club-pregunta__titulo">Nivel de experiencia en el mundo del vino <span class="club-obligatorio">*</span></p>
+            <div class="club-opciones">
+              <% Object.entries(club.form.experiencia).forEach(([k, t]) => { %><label class="club-opcion"><input type="radio" name="experiencia" value="<%= k %>" <%= v('experiencia') === k ? 'checked' : '' %> required><span><%= t %></span></label><% }) %>
+            </div>
+            <%- err('experiencia') %>
+          </div>
+        </fieldset>
+
+        <fieldset class="club-bloque <%= e.plan ? 'club-pregunta--error' : '' %>">
+          <legend>Plan de suscripción <span class="club-obligatorio">*</span></legend>
+          <div class="club-elegir">
+            <% club.planes.forEach((p) => { %>
+              <div class="club-elegir__fila">
+                <p class="club-elegir__plan"><%= p.nombre %></p>
+                <% club.botellas.forEach((n) => { const c = p.id + '-' + n; %>
+                  <label class="club-elegir__op"><input type="radio" name="plan" value="<%= c %>" <%= v('plan') === c ? 'checked' : '' %> required><span><b><%= n %> botellas</b><small><%= precioCorto(p.precios[n]) %>/mes</small></span></label>
+                <% }) %>
+              </div>
+            <% }) %>
+            <label class="club-elegir__op club-elegir__op--gratis"><input type="radio" name="plan" value="gratuita" <%= v('plan') === 'gratuita' ? 'checked' : '' %> required><span><b>Membresía gratuita</b><small>Sin cuota mensual · Sin compromiso</small></span></label>
+          </div>
+          <%- err('plan') %>
+        </fieldset>
+
+        <button type="submit" class="club-btn club-btn--lleno club-form__btn">Enviar inscripción</button>
       </form>
     <% } %>
+    </div>
+  </section>
+
+  <%# ─────── ¿No sabés qué plan elegir? ─────── %>
+  <section class="club-contacto" aria-labelledby="club-contacto">
+    <div class="contenedor club-contacto__in">
+      <div>
+        <h2 class="club-h2" id="club-contacto"><%= club.contacto.titulo %></h2>
+        <p><%= club.contacto.texto %></p>
+      </div>
+      <ul class="club-contacto__datos">
+        <li><a href="<%= wspClub %>?text=<%= encodeURIComponent('¡Hola Jardín Wines! Quiero info sobre el Club Wines') %>" target="_blank" rel="noopener"><%- ico('chat') %>WhatsApp: <%= club.contacto.whatsapp %></a></li>
+        <li><a href="https://instagram.com/<%= club.contacto.instagram.replace('@', '') %>" target="_blank" rel="noopener"><%- ico('instagram') %>Instagram: <%= club.contacto.instagram %></a></li>
+        <li><span><%- ico('pin') %><%= club.contacto.direccion %></span></li>
+      </ul>
+    </div>
   </section>
 </div>
 
 <%- include('partials/footer') %>
+<script src="/js/club.js"></script>
 </body>
 </html>

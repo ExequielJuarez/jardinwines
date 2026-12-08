@@ -18,3 +18,26 @@
   .club-adm__tabla td[data-titulo]::before { content: attr(data-titulo) ": "; font-size: 12px; font-weight: 700; color: var(--apagado); }
   .club-adm__acciones { justify-content: flex-start; padding-top: 8px !important; }
 }
+
+/* Vencimiento mensual */
+.club-aviso { display: block; padding: 12px 16px; border-radius: 12px; background: #fdf1e3; border: 1px solid #f0c890; color: #7a4a10; font-size: 14px; }
+.club-aviso strong { font-size: 16px; }
+.club-aviso:hover { background: #fbe7cf; }
+.club-vence { font-size: 13.5px; }
+.club-vence--pronto { color: #a8670f; font-weight: 700; }
+.club-vence--vencida { color: #b3261e; font-weight: 700; }
+.club-adm__fila--renovar { background: #fff8ef; }
+
+/* Datos del formulario nuevo */
+.club-adm__tabla td { vertical-align: top; }
+.club-adm__socio { min-width: 200px; }
+.club-adm__socio > *, .club-adm__gustos > * { display: block; margin-bottom: 3px; }
+.club-adm__socio a { font-size: 13px; color: var(--pink, #7d1233); overflow-wrap: anywhere; }
+.club-adm__socio a:hover { text-decoration: underline; }
+.club-adm__socio small, .club-adm__precio { font-size: 12px; color: var(--apagado); }
+.club-adm__plan { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #4a0a1d; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.club-adm__plan--gratis { background: #f3ece6; color: #6b5b60; }
+.club-adm__precio { display: block; margin-top: 4px; }
+.club-adm__gustos { min-width: 170px; font-size: 13px; }
+.club-adm__gustos b { font-weight: 700; }
+@media (max-width: 760px) { .club-adm__socio, .club-adm__gustos { min-width: 0; } }

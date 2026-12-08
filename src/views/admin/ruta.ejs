@@ -1,0 +1,51 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-inicio') %>
+<%
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const fechaCorta = (f) => { const [a, m, d] = String(f).slice(0, 10).split('-'); return `${Number(d)} ${MESES[Number(m) - 1]} ${a}`; };
+%>
+<div class="adm-cab">
+  <div><p class="etiqueta-seccion">Publicaciones</p><h1 class="adm-titulo titulo">Ruta del Vino de Altura</h1></div>
+  <div class="adm-cab__acciones">
+    <a class="btn btn--linea btn--chico" href="/ruta-del-vino" target="_blank" rel="noopener">Ver página</a>
+    <a class="btn btn--linea btn--chico" href="/admin/ruta/nueva?tipo=actividad">+ Actividad</a>
+    <a class="btn btn--volt btn--chico" href="/admin/ruta/nueva">+ Novedad</a>
+  </div>
+</div>
+<p class="apagado" style="max-width:70ch">Lo que publiques acá sale en la página <strong>Ruta del Vino de Altura</strong> de la tienda.
+  Una <strong>novedad</strong> es una noticia (una bodega nueva, la vendimia, un vino que llegó). Una <strong>actividad</strong> tiene día, hora y lugar (una salida, una visita a bodega, una feria) y se oculta sola cuando pasa.</p>
+
+<% if (!lista.length) { %>
+  <div class="panel ruta-adm__vacio">
+    <p><strong>Todavía no hay publicaciones.</strong></p>
+    <p class="apagado">Empezá con una novedad o una actividad.</p>
+    <div><a class="btn btn--volt btn--chico" href="/admin/ruta/nueva">+ Novedad</a> <a class="btn btn--linea btn--chico" href="/admin/ruta/nueva?tipo=actividad">+ Actividad</a></div>
+  </div>
+<% } else { %>
+  <ul class="ruta-adm">
+    <% lista.forEach((p) => { %>
+      <li class="panel ruta-adm__item">
+        <div class="ruta-adm__foto"><% if (p.imagen) { %><img src="<%= p.imagen %>" alt="" loading="lazy"><% } else { %><span>Sin foto</span><% } %></div>
+        <div class="ruta-adm__info">
+          <div class="ruta-adm__marcas">
+            <span class="ruta-adm__tipo ruta-adm__tipo--<%= p.tipo %>"><%= p.tipo === 'actividad' ? 'Actividad' : 'Novedad' %></span>
+            <% if (!p.publicada) { %><span class="ruta-adm__tipo ruta-adm__tipo--borrador">Borrador</span><% } %>
+            <% if (p.pasada) { %><span class="ruta-adm__tipo ruta-adm__tipo--borrador">Ya pasó</span><% } %>
+          </div>
+          <h2 class="ruta-adm__titulo"><%= p.titulo %></h2>
+          <p class="apagado ruta-adm__meta">
+            <% if (p.tipo === 'actividad' && p.fecha) { %><%= fechaCorta(p.fecha) %><%= p.hora ? ' · ' + p.hora + ' hs' : '' %><%= p.lugar ? ' · ' + p.lugar : '' %><% } else { %>Publicada el <%= formatoFecha(p.creadoEn) %><% } %>
+          </p>
+        </div>
+        <div class="ruta-adm__acciones">
+          <% if (p.publicada) { %><a class="btn btn--linea btn--chico" href="<%= p.url %>" target="_blank" rel="noopener">Ver</a><% } %>
+          <a class="btn btn--linea btn--chico" href="/admin/ruta/<%= p.id %>/editar">Editar</a>
+          <form action="/admin/ruta/<%= p.id %>?_method=DELETE" method="POST" onsubmit="return confirm('¿Eliminar “<%= p.titulo.replace(/'/g, '') %>”?')"><button class="btn btn--peligro btn--chico">Eliminar</button></form>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+<%- include('../partials/admin-fin') %>
+</body>
+</html>

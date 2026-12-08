@@ -5,23 +5,56 @@
   const nombres = { pendiente: 'Pendientes', pagado: 'Pagados', enviado: 'Enviados', entregado: 'Entregados', cancelado: 'Cancelados', sin_pagar: 'Sin pagar' };
   const pestañas = [['', 'Todos', total]].concat(estados.map((e) => [e, nombres[e], conteo[e]]), [['sin_pagar', 'Sin pagar', conteo.sin_pagar]]);
 %>
-<div class="adm-cab"><div><p class="etiqueta-seccion">Ventas</p><h1 class="adm-titulo titulo">Pedidos</h1></div></div>
+<div class="adm-cab"><div><p class="etiqueta-seccion">Ventas</p><h1 class="adm-titulo titulo">Pedidos</h1></div>
+  <button type="button" class="btn" id="abrirVentaLocal">+ Venta en el local</button></div>
 
-<form method="GET" class="adm-filtros">
+<%# Venta hecha en el negocio: descuenta el stock de la web para que coincida con el local %>
+<dialog class="venta-local" id="ventaLocal" aria-labelledby="ventaLocalTitulo">
+  <form class="venta-local__form" id="ventaLocalForm">
+    <header class="venta-local__cab">
+      <h2 class="titulo" id="ventaLocalTitulo">Venta en el local</h2>
+      <button type="button" class="venta-local__cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </header>
+    <p class="apagado venta-local__ayuda">Cargá lo que se vendió en el negocio: se descuenta del stock de la web y queda registrado como pedido entregado.</p>
+    <label class="campo"><span class="campo__label">Buscar producto</span>
+      <input type="search" class="campo__input" id="ventaLocalBuscar" placeholder="Nombre del vino, bodega…" autocomplete="off"></label>
+    <ul class="venta-local__resultados" id="ventaLocalResultados" hidden></ul>
+    <table class="venta-local__tabla">
+      <thead><tr><th>Producto</th><th>Precio</th><th>Cant.</th><th>Subtotal</th><th></th></tr></thead>
+      <tbody id="ventaLocalItems"><tr class="venta-local__vacio"><td colspan="5">Todavía no agregaste productos.</td></tr></tbody>
+      <tfoot><tr><th colspan="3">Total</th><th id="ventaLocalTotal">$0</th><th></th></tr></tfoot>
+    </table>
+    <div class="venta-local__fila">
+      <label class="campo"><span class="campo__label">Medio de pago</span>
+        <select class="adm-select" name="medioPago" required>
+          <option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option>
+        </select></label>
+      <label class="campo"><span class="campo__label">Cliente (opcional)</span><input class="campo__input" name="cliente" maxlength="90" placeholder="Venta en el local"></label>
+    </div>
+    <label class="campo"><span class="campo__label">Nota (opcional)</span><input class="campo__input" name="notas" maxlength="300"></label>
+    <footer class="venta-local__pie">
+      <button type="button" class="btn btn--linea" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn" id="ventaLocalGuardar">Registrar venta</button>
+    </footer>
+  </form>
+</dialog>
+
+<form method="GET" class="adm-filtros" data-vivo>
   <input type="hidden" name="estado" value="<%= filtros.estado %>">
   <label class="adm-buscar"><span class="sr-only">Buscar</span><input type="search" name="q" value="<%= filtros.q %>" placeholder="Buscar por número o cliente…"></label>
+  <%- include("../partials/admin-fechas", { f: filtros }) %>
 </form>
-<div class="adm-rango" role="tablist" aria-label="Estado">
-  <% pestañas.forEach(([k, n, c]) => { %><a href="/admin/pedidos?estado=<%= k %><%= filtros.q ? '&q=' + encodeURIComponent(filtros.q) : '' %>" class="filtro-chip <%= filtros.estado === k ? 'activo' : '' %>"><%= n %> <small><%= c %></small></a><% }) %>
+<div class="adm-rango" role="tablist" aria-label="Estado" id="pedidosPestanas" data-vivo-zona>
+  <% pestañas.forEach(([k, n, c]) => { %><a href="/admin/pedidos?estado=<%= k %><%= filtros.q ? '&q=' + encodeURIComponent(filtros.q) : '' %><%= filtros.desde ? '&desde=' + filtros.desde : '' %><%= filtros.hasta ? '&hasta=' + filtros.hasta : '' %>" class="filtro-chip <%= filtros.estado === k ? 'activo' : '' %>"><%= n %> <small><%= c %></small></a><% }) %>
 </div>
 
-<% if (!lista.length) { %><div class="panel"><p class="apagado" style="text-align:center;padding:30px">No hay pedidos con esos filtros.</p></div><% } %>
-<div class="pedidos-lista" id="pedidosLista">
+<div class="pedidos-lista" id="pedidosLista" data-vivo-zona>
+  <% if (!lista.length) { %><div class="panel"><p class="apagado" style="text-align:center;padding:30px">No hay pedidos con esos filtros.</p></div><% } %>
   <% lista.forEach((p) => { const s = situacionPedido(p); %>
     <article class="pedido panel" data-numero="<%= p.numero %>">
       <header class="pedido__cab">
         <div class="pedido__id"><strong class="titulo">#<%= p.numero %></strong><small><%= formatoFecha(p.fecha, true) %></small></div>
-        <div class="pedido__cliente"><strong><%= p.cliente %></strong><small><%= p.email %><%= p.telefono ? ' · ' + p.telefono : '' %></small></div>
+        <div class="pedido__cliente"><strong><%= p.cliente %><% if (p.origen === 'local') { %> <span class="pedido__local">Local</span><% } %><% if (p.comprobante) { %> <span class="pedido__local pedido__comp">Comprobante</span><% } %></strong><small><%= p.email %><%= p.telefono ? ' · ' + p.telefono : '' %></small></div>
         <span class="estado estado--<%= s.clave %>" data-situacion><%= s.texto %></span>
         <strong class="precio"><%= precio(p.total) %></strong>
         <button type="button" class="enlace" data-abrir aria-expanded="false">Detalle</button>
@@ -32,7 +65,7 @@
         </ul>
         <div class="pedido__info">
           <div><span class="campo__label">Entrega</span><p><%= p.entrega === 'retiro' ? 'Retiro en el local' : [p.calle + ' ' + p.altura + (p.piso ? ', ' + p.piso : ''), p.ciudad + ', ' + p.provincia + ' (' + p.codigoPostal + ')'].join(' — ') %></p><% if (p.notas) { %><p class="apagado">“<%= p.notas %>”</p><% } %></div>
-          <div><span class="campo__label">Pago</span><p><%= p.medioPago === 'transferencia' ? 'Transferencia' : 'Tarjeta' %> · <%= p.pagoEstado %><%= p.pagoDetalle ? ' · ' + p.pagoDetalle : '' %></p>
+          <div><span class="campo__label">Pago</span><p><%= { transferencia: 'Transferencia', efectivo: 'Efectivo', tarjeta: 'Tarjeta' }[p.medioPago] %> · <%= p.pagoEstado %><%= p.pagoDetalle ? ' · ' + p.pagoDetalle : '' %></p>
             <% if (p.facturacion === 'facturaA') { %><p class="apagado">Factura A · CUIT <%= p.cuit %> · <%= p.razonSocial %></p><% } %><% if (p.dni) { %><p class="apagado">DNI <%= p.dni %></p><% } %></div>
           <div><span class="campo__label">Importes</span><p>Subtotal <%= precio(p.subtotal) %><% if (p.descuento > 0) { %> · Desc. −<%= precio(p.descuento) %><% } %> · Envío <%= p.envio ? precio(p.envio) : 'gratis' %></p><p class="apagado">Ganancia <span data-ganancia><%= precio(p.ganancia) %></span></p></div>
         </div>
@@ -41,7 +74,8 @@
             <select class="adm-select" data-estado aria-label="Estado del pedido #<%= p.numero %>">
               <% estados.forEach((e) => { %><option value="<%= e %>" <%= p.estado === e ? 'selected' : '' %>><%= e.charAt(0).toUpperCase() + e.slice(1) %></option><% }) %>
             </select></label>
-          <a class="btn btn--linea btn--chico" href="/admin/pedidos/<%= p.numero %>/comprobante" target="_blank" rel="noopener">Comprobante</a>
+          <% if (p.comprobante) { %><a class="btn btn--chico" href="/admin/pedidos/<%= p.numero %>/comprobante-pago" target="_blank" rel="noopener">Ver comprobante de pago</a><% } %>
+          <a class="btn btn--linea btn--chico" href="/admin/pedidos/<%= p.numero %>/comprobante" target="_blank" rel="noopener">Imprimir pedido</a>
         </footer>
       </div>
     </article>
@@ -49,5 +83,7 @@
 </div>
 <%- include('../partials/admin-fin') %>
 <script src="/js/admin-pedidos.js"></script>
+<script src="/js/admin-venta-local.js"></script>
+<script src="/js/admin-buscar-vivo.js"></script>
 </body>
 </html>

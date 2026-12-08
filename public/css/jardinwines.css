@@ -628,7 +628,7 @@ html.edad-abierta, html.edad-abierta body { overflow: hidden; }
 /* ═══════════ Estilo minimalista: bordes rectos, menos sombras, líneas finas ═══════════
    Todo queda con esquinas cuadradas salvo lo que tiene que ser redondo
    (logo, contadores, botón de favoritos, WhatsApp, avatar y radios/checkbox). */
-*:not(.marca-img):not(.contador):not(.cuenta__inicial):not(.adm-usuario__inicial):not(.whatsapp):not(.jw-card__fav):not(input[type="radio"]):not(input[type="checkbox"]):not(.jw-footer__logo):not(.jw-footer__logo img):not(.jw-card):not(.jw-add):not(.jw-card__off):not([class*="club-"]):not([class*="cata-"]):not([class*="catas-"]):not([class*="reserva"]):not(.club-incluye__lista > li):not(.jw-carrusel-prod__flecha):not(.adm-nav__n):not(.reserva__campo > input):not(.reserva__campo > select):not(.club-beneficio > i) {
+*:not(.marca-img):not(.contador):not(.cuenta__inicial):not(.adm-usuario__inicial):not(.whatsapp):not(.jw-card__fav):not(input[type="radio"]):not(input[type="checkbox"]):not(.jw-footer__logo):not(.jw-footer__logo img):not(.jw-card):not(.jw-add):not(.jw-card__off):not([class*="club-"]):not([class*="cata-"]):not([class*="catas-"]):not([class*="ruta-"]):not([class*="regalos-"]):not([class*="local-sec"]):not([class*="reserva"]):not(.club-incluye__lista > li):not(.jw-carrusel-prod__flecha):not(.adm-nav__n):not(.reserva__campo > input):not(.reserva__campo > select):not(.club-beneficio > i) {
   border-radius: 0 !important;
 }
 :root { --radio: 0px; }
@@ -975,3 +975,22 @@ span.jw-card__antes { text-decoration: none; }
 .adm-nav__n[hidden] { display: none; }
 .adm-nav__n.salta { animation: adm-salta 0.6s ease; }
 @keyframes adm-salta { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.45); } }
+
+/* Partidas limitadas: marca dorada sobre la foto de la tarjeta */
+.jw-card__img { position: relative; }
+.jw-card__limitada { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; background: #4a0a1d; color: #e9c46a; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 600px) { .jw-card__limitada { font-size: 9px; padding: 2px 6px; left: 6px; bottom: 6px; } }
+.jw-bajada { margin: -4px 0 14px; max-width: 70ch; color: var(--mute, #6b5b60); font-size: 15px; }
+
+/* Accesos en el menú lateral: solo en el celular (en la PC están en la barra de arriba) */
+.jw-side__atajos { display: none; }
+@media (max-width: 900px) { .jw-side__atajos { display: block; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid rgba(0, 0, 0, 0.08); } }
+/* Barra de accesos más compacta para que entren todos en notebooks */
+@media (max-width: 1440px) {
+  .jw-cats .jw-wrap { gap: 2px; }
+  .jw-cats a { padding: 6px 10px; letter-spacing: 0.02em; font-size: 12px; }
+  .jw-cats__todas { padding-right: 12px; margin-right: 4px; }
+}
+@media (max-width: 1260px) { .jw-cats a { padding: 6px 6px; font-size: 11px; letter-spacing: 0; } .jw-cats__todas { font-size: 11px !important; letter-spacing: 0 !important; } }
+/* Ruta del Vino: migas legibles sobre el fondo bordó */
+.ruta-hero .migas span { color: rgba(247, 239, 230, 0.9); }

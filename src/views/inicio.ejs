@@ -31,21 +31,34 @@
   <%# En el celular el buscador del header se muda acá, arriba de los productos (lo hace /js/jardinwines.js) %>
   <div class="jw-buscador-inicio" id="buscadorInicio"></div>
 
-  <%# ─────── Boxes de regalo ─────── %>
+  <%# ─────── Regalos empresariales (boxes del PDF "Regalos Empresariales 2026") ─────── %>
   <% if (boxes.length) { %>
-  <section class="jw-sec jw-boxes" id="boxes">
-    <div class="jw-boxes__intro">
-      <span class="jw-boxes__script">Regalá algo distinto</span>
-      <h2>Boxes de regalo</h2>
-      <p>Elegí tus vinos favoritos, el tamaño de la caja y sumale copas, bombones, productos gourmet y accesorios. Bolsa de regalo y tarjeta con dedicatoria sin cargo.</p>
-      <div class="jw-boxes__btns">
-        <a class="jw-btn jw-btn--dorado" href="<%= boxes[0].categoriaSlug ? '/categoria/' + boxes[0].categoriaSlug : '/productos' %>">Ver todos los boxes <%- ico("flecha") %></a>
-        <a class="jw-btn jw-btn--borde" href="<%= t.whatsapp %>?text=<%= encodeURIComponent('¡Hola Jardín Wines! Quiero cotizar regalos empresariales') %>" target="_blank" rel="noopener"><%- ico("chat") %>Regalos empresariales</a>
+  <section class="jw-sec regalos-sec" id="boxes" aria-labelledby="regalos-titulo">
+    <div class="regalos-intro">
+      <p class="regalos-pre">Regalos</p>
+      <h2 class="regalos-titulo" id="regalos-titulo">Regalos <span>Empresariales</span></h2>
+      <p class="regalos-bajada">Sorprendé a tu equipo, clientes o colaboradores con un regalo pensado para ellos.</p>
+      <div class="regalos-btns">
+        <a class="regalos-btn regalos-btn--oro" href="<%= boxes[0].categoriaSlug ? '/categoria/' + boxes[0].categoriaSlug : '/productos' %>">Ver todos los boxes <%- ico("flecha") %></a>
+        <a class="regalos-btn regalos-btn--borde" href="<%= wsp('¡Hola Jardín Wines! Quiero solicitar una cotización de regalos empresariales') %>" target="_blank" rel="noopener"><%- ico("mochila") %>Solicitar cotización</a>
       </div>
     </div>
-    <p class="jw-boxes__deslizar" aria-hidden="true">Deslizá para ver todos <%- ico("flecha") %></p>
-    <div class="jw-grid jw-grid--boxes">
-      <% boxes.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
+    <p class="jw-boxes__deslizar regalos-deslizar" aria-hidden="true">Deslizá para ver todos <%- ico("flecha") %></p>
+    <div class="regalos-lista">
+      <% boxes.forEach((p) => { const [tag, ...resto] = p.nombre.split('·'); const titulo = resto.join('·').trim() || p.nombre; %>
+        <article class="regalos-card">
+          <a href="/producto/<%= p.id %>" class="regalos-card__foto" tabindex="-1" aria-hidden="true">
+            <img src="<%= p.imagen || '/img/sin-foto.svg' %>" alt="" loading="lazy" decoding="async">
+            <span class="regalos-card__tag"><%= resto.length ? tag.trim() : 'Box' %></span>
+          </a>
+          <div class="regalos-card__cuerpo">
+            <h3 class="regalos-card__titulo"><a href="/producto/<%= p.id %>"><%= titulo %></a></h3>
+            <p class="regalos-card__texto"><%= p.resumen %></p>
+            <p class="regalos-card__precio">Desde <strong><%= precioCorto(p.precioFinal || p.precio) %></strong></p>
+            <a class="regalos-card__btn" href="<%= wsp('¡Hola Jardín Wines! Quiero solicitar una cotización por el ' + p.nombre.replace('·', '-')) %>" target="_blank" rel="noopener"><%- ico("bolsa") %>Solicitar cotización</a>
+          </div>
+        </article>
+      <% }) %>
     </div>
   </section>
   <% } %>
@@ -61,6 +74,20 @@
         <% promos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
       </div>
       <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--sig" data-prod-sig aria-label="Ver más promos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <% } %>
+
+  <%# ─────── Ingresos: lo último que llegó a la vinoteca (carrusel como Promos) ─────── %>
+  <% if (locals.ingresos && ingresos.length) { %>
+  <section class="jw-sec" id="ingresos">
+    <div class="jw-head"><h2 class="titulo-jw">Ingresos</h2><a class="jw-head__link" href="/productos">Ver todos los productos</a></div>
+    <div class="jw-carrusel-prod" data-carrusel-prod>
+      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--ant" data-prod-ant aria-label="Ver ingresos anteriores" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="jw-carrusel-prod__pista" data-prod-pista>
+        <% ingresos.forEach((p, i) => { %><%- include('partials/tarjeta', { p, indice: i }) %><% }) %>
+      </div>
+      <button type="button" class="jw-carrusel-prod__flecha jw-carrusel-prod__flecha--sig" data-prod-sig aria-label="Ver más ingresos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </section>
   <% } %>
@@ -103,6 +130,33 @@
 
 <%# ─────── Club Wines (al final): el botón lleva al formulario de /club ─────── %>
 <%- include('partials/club-banner', { club, link: '/club#suscribirse' }) %>
+
+<%# ─────── Nuestro local: dirección, horarios, foto y mapa ─────── %>
+<section class="local-sec" aria-labelledby="local-titulo">
+  <svg class="local-sec__parra" viewBox="0 0 200 260" aria-hidden="true">
+    <path d="M0 20 C 40 10, 80 30, 110 60 M110 60 C 120 40, 140 30, 160 34" />
+    <path d="M20 40 C 10 70, 40 90, 60 80 C 80 100, 110 80, 100 60 C 120 50, 110 20, 85 28 C 80 8, 50 8, 48 30 C 30 22, 14 30, 20 40 Z" />
+    <% [[110,90],[128,90],[146,92],[102,108],[120,110],[138,110],[110,128],[128,128],[146,130],[118,146],[136,146],[127,164]].forEach(([x,y]) => { %><circle cx="<%= x %>" cy="<%= y %>" r="9" /><% }) %>
+    <path d="M0 170 C 30 160, 60 190, 50 230 C 30 250, 0 240, 0 240" />
+  </svg>
+  <div class="contenedor local-sec__grid">
+    <div class="local-sec__txt">
+      <p class="local-sec__pre">Nuestro local</p>
+      <h2 class="local-sec__titulo" id="local-titulo">Jardín Wines</h2>
+      <p class="local-sec__sub">Tienda de vinos</p>
+      <p class="local-sec__bajada">Te esperamos en nuestro local, donde vas a encontrar una amplia variedad de vinos y el mejor asesoramiento.</p>
+      <ul class="local-sec__datos">
+        <li><span class="local-sec__ico"><%- ico("pin") %></span><div><strong>Junín 12</strong><small>San Miguel de Tucumán</small></div></li>
+        <li><span class="local-sec__ico"><%- ico("reloj2") %></span><div><strong>Horarios</strong><em><%= t.horarios %></em></div></li>
+      </ul>
+      <a class="local-sec__btn" href="<%= t.mapa %>" target="_blank" rel="noopener"><%- ico("externo") %>Cómo llegar<span aria-hidden="true">→</span></a>
+    </div>
+    <div class="local-sec__media">
+      <img class="local-sec__foto" src="/img/inicio/local-jardinwines.webp" alt="Fachada de Jardín Wines, tienda de vinos en Junín 12" loading="lazy">
+      <iframe class="local-sec__mapa" title="Mapa: Junín 12, San Miguel de Tucumán" src="https://www.google.com/maps?q=Jun%C3%ADn%2012%2C%20San%20Miguel%20de%20Tucum%C3%A1n&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
 
 <%- include('partials/footer') %>
 </body>

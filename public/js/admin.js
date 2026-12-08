@@ -112,3 +112,10 @@
   };
   if ("EventSource" in window) conectar();
 })();
+
+// Formularios que piden confirmación: <form data-confirmar="¿Seguro…?">.
+// El texto va escapado en el atributo (nunca armado dentro de un onsubmit, que permitiría inyectar código).
+document.addEventListener("submit", (e) => {
+  const form = e.target.closest("form[data-confirmar]");
+  if (form && !window.confirm(form.dataset.confirmar)) e.preventDefault();
+}, true);

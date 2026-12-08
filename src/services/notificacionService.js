@@ -90,7 +90,7 @@ async function nuevoSocio(s) {
   await crear({
     tipo: "club",
     titulo: "Nuevo socio del Club Wines",
-    mensaje: `${s.nombre} ${s.apellido} · DNI ${s.dni}`,
+    mensaje: `${s.nombre} · ${s.plan ? s.plan.texto : "sin plan"}`,
     url: "/admin/club?estado=pendiente",
   });
 }

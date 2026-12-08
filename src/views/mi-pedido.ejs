@@ -8,12 +8,16 @@
   const primerNombre = String(p.cliente).split(' ')[0];
   const esTransferencia = p.medioPago === 'transferencia';
   const esperaTransferencia = esTransferencia && p.estado === 'pendiente' && p.pagoEstado !== 'aprobado';
+  // Ya mandó el comprobante: solo falta que el negocio verifique el pago
+  const verificando = esperaTransferencia && Boolean(p.comprobante);
 
   let encabezado, bajada;
   if (resultado === 'aprobado' || (resultado === null && p.pagoEstado === 'aprobado' && p.estado === 'pagado')) {
     encabezado = `¡Gracias, ${primerNombre}!`; bajada = 'Tu pago fue aprobado y ya estamos preparando tu pedido.';
   } else if (resultado === 'rechazado' || (p.pagoEstado === 'rechazado' && p.estado === 'pendiente')) {
     encabezado = 'El pago no se pudo completar'; bajada = motivo || 'No se hizo ningún cobro. Podés intentar de nuevo con otra tarjeta u otro medio.';
+  } else if (verificando) {
+    encabezado = `¡Gracias, ${primerNombre}!`; bajada = 'Recibimos tu pedido y el comprobante de la transferencia. Estamos verificando el pago: te avisamos apenas lo confirmemos.';
   } else if (esperaTransferencia) {
     encabezado = `¡Gracias, ${primerNombre}!`; bajada = 'Tu pedido quedó reservado. Transferí el total a la cuenta de abajo y lo preparamos apenas se acredite.';
   } else if (p.estado === 'pendiente' && p.pagoEstado === 'pendiente' && !p.pagoId && resultado !== 'pendiente') {
@@ -63,7 +67,12 @@
 
   <div class="detalle-grilla">
     <div class="detalle-col">
-      <% if (esperaTransferencia) { %>
+      <% if (verificando) { %>
+        <section class="caja-transferencia">
+          <h2 class="titulo">Comprobante recibido ✓</h2>
+          <p>Tu pedido queda <strong>pendiente</strong> hasta que verifiquemos la transferencia de <strong><%= precio(p.total) %></strong>. Si tenés dudas, escribinos por WhatsApp.</p>
+        </section>
+      <% } else if (esperaTransferencia) { %>
         <section class="caja-transferencia">
           <h2 class="titulo">Datos para transferir</h2>
           <p>Importe a transferir: <strong class="precio" data-copiar-valor="<%= Number(p.total).toFixed(2).replace('.', ',') %>"><%= precio(p.total) %></strong></p>

@@ -1,41 +1,75 @@
 <%- include('../partials/head') %>
 <%- include('../partials/admin-inicio') %>
 <%
-  const nombres = { pendiente: 'Pendientes', activa: 'Activas', baja: 'Bajas' };
-  const pestañas = [['', 'Todas', conteo.total], ['pendiente', 'Pendientes', conteo.pendiente], ['activa', 'Activas', conteo.activa], ['baja', 'Bajas', conteo.baja]];
+  const pestañas = [['', 'Todas', conteo.total], ['renovar', 'Para renovar', conteo.renovar], ['pendiente', 'Pendientes', conteo.pendiente], ['activa', 'Activas', conteo.activa], ['baja', 'Bajas', conteo.baja]];
   const textoEstado = { pendiente: 'Pendiente de pago', activa: 'Activa', baja: 'Dada de baja' };
   const claseEstado = { pendiente: 'estado--alerta', activa: 'estado--ok', baja: '' };
   const volver = new URLSearchParams({ estado: filtro.estado, q: filtro.q }).toString();
+  const dmy = (f) => f ? f.split('-').reverse().join('/') : '';
+  // Texto del vencimiento: la suscripción dura un mes
+  const textoVence = (s) => {
+    if (s.estado !== 'activa' || !s.venceEn) return { txt: '—', clase: '' };
+    if (s.dias < 0) return { txt: `Venció el ${dmy(s.venceEn)} (hace ${-s.dias} ${s.dias === -1 ? 'día' : 'días'})`, clase: 'club-vence--vencida' };
+    if (s.dias === 0) return { txt: 'Vence hoy', clase: 'club-vence--vencida' };
+    if (s.paraRenovar) return { txt: `Vence el ${dmy(s.venceEn)} (en ${s.dias} ${s.dias === 1 ? 'día' : 'días'})`, clase: 'club-vence--pronto' };
+    return { txt: `Hasta el ${dmy(s.venceEn)}`, clase: '' };
+  };
 %>
 <div class="adm-cab">
   <div><p class="etiqueta-seccion">Socios</p><h1 class="adm-titulo titulo">Club Wines</h1></div>
   <a class="btn btn--linea btn--chico" href="/club" target="_blank" rel="noopener">Ver página del club</a>
 </div>
-<p class="apagado" style="max-width:66ch">Personas que se suscribieron desde la página del club. Por ahora no hay pago online: entran como <strong>pendientes</strong>. Cuando confirmes el pago, marcalas como <strong>activas</strong>.</p>
+<p class="apagado" style="max-width:70ch">Los planes Starter, Medium y Premium duran <strong>un mes</strong>; la membresía gratuita no vence. Entran como <strong>pendientes</strong>; cuando confirmes el pago, activalas y corre el mes. Cuando te paguen el mes siguiente, tocá <strong>Renovar 1 mes</strong>.</p>
 
-<form method="GET" class="adm-filtros">
+<% if (conteo.renovar) { %>
+  <a class="club-aviso" href="/admin/club?estado=renovar">
+    <strong><%= conteo.renovar %></strong> <%= conteo.renovar === 1 ? 'socio tiene que renovar' : 'socios tienen que renovar' %> (vencidos o vencen en los próximos días) · Ver →
+  </a>
+<% } %>
+
+<form method="GET" class="adm-filtros" data-vivo>
   <input type="hidden" name="estado" value="<%= filtro.estado %>">
-  <label class="adm-buscar"><span class="sr-only">Buscar</span><input type="search" name="q" value="<%= filtro.q %>" placeholder="Buscar por nombre, apellido, DNI o dirección…"></label>
+  <label class="adm-buscar"><span class="sr-only">Buscar</span><input type="search" name="q" value="<%= filtro.q %>" placeholder="Buscar por nombre, mail, celular, dirección o Instagram…"></label>
+  <%- include("../partials/admin-fechas", { f: filtro }) %>
 </form>
-<div class="adm-rango" role="tablist" aria-label="Estado">
-  <% pestañas.forEach(([k, n, c]) => { %><a href="/admin/club?estado=<%= k %><%= filtro.q ? '&q=' + encodeURIComponent(filtro.q) : '' %>" class="filtro-chip <%= filtro.estado === k ? 'activo' : '' %>"><%= n %> <small><%= c %></small></a><% }) %>
+<div class="adm-rango" role="tablist" aria-label="Estado" id="clubPestanas" data-vivo-zona>
+  <% pestañas.forEach(([k, n, c]) => { %><a href="/admin/club?estado=<%= k %><%= filtro.q ? '&q=' + encodeURIComponent(filtro.q) : '' %><%= filtro.desde ? '&desde=' + filtro.desde : '' %><%= filtro.hasta ? '&hasta=' + filtro.hasta : '' %>" class="filtro-chip <%= filtro.estado === k ? 'activo' : '' %>"><%= n %> <small><%= c %></small></a><% }) %>
 </div>
 
+<div id="clubResultados" data-vivo-zona>
 <% if (!lista.length) { %>
-  <div class="panel"><p class="apagado" style="text-align:center;padding:30px"><%= conteo.total ? 'No hay suscripciones con esos filtros.' : 'Todavía no hay suscriptos al club.' %></p></div>
+  <div class="panel"><p class="apagado" style="text-align:center;padding:30px"><%= filtro.estado === 'renovar' ? 'Nadie tiene que renovar por ahora.' : conteo.total ? 'No hay suscripciones con esos filtros.' : 'Todavía no hay suscriptos al club.' %></p></div>
 <% } else { %>
   <div class="panel club-adm">
     <table class="club-adm__tabla">
-      <thead><tr><th>Socio</th><th>DNI</th><th>Dirección</th><th>Fecha</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+      <thead><tr><th>Socio</th><th>Plan</th><th>Gustos</th><th>Entrega</th><th>Alta</th><th>Estado</th><th>Vencimiento</th><th><span class="sr-only">Acciones</span></th></tr></thead>
       <tbody>
-        <% lista.forEach((s) => { %>
-          <tr>
-            <td data-titulo="Socio"><strong><%= s.nombre %> <%= s.apellido %></strong></td>
-            <td data-titulo="DNI"><%= s.dni %></td>
-            <td data-titulo="Dirección"><%= s.direccion %></td>
-            <td data-titulo="Fecha"><%= formatoFecha(s.fecha, true) %></td>
+        <% lista.forEach((s) => { const v = textoVence(s); %>
+          <tr class="<%= s.paraRenovar ? 'club-adm__fila--renovar' : '' %>">
+            <td data-titulo="Socio" class="club-adm__socio">
+              <strong><%= s.nombre %></strong>
+              <% if (s.email) { %><a href="mailto:<%= s.email %>"><%= s.email %></a><% } %>
+              <% if (s.celular) { %><a href="https://wa.me/549<%= s.celular.replace(/\D/g, '').replace(/^0/, '') %>" target="_blank" rel="noopener"><%= s.celular %></a><% } %>
+              <small><%= [s.nacimiento ? 'Nació el ' + dmy(s.nacimiento) : '', s.instagram, s.dni ? 'DNI ' + s.dni : ''].filter(Boolean).join(' · ') %></small>
+            </td>
+            <td data-titulo="Plan"><% if (s.plan) { %><span class="club-adm__plan <%= s.gratuita ? 'club-adm__plan--gratis' : '' %>"><%= s.plan.texto %></span><% if (!s.gratuita) { %><small class="club-adm__precio"><%= precioCorto(s.plan.precio) %>/mes</small><% } %><% } else { %><span class="apagado">—</span><% } %></td>
+            <td data-titulo="Gustos" class="club-adm__gustos">
+              <% if (s.tiposVino) { %><span>Vinos: <b><%= s.tiposVino %></b></span><% } %>
+              <% if (s.experiencia) { %><span>Nivel: <b><%= s.experiencia %></b></span><% } %>
+              <% if (s.eleccion) { %><span><b><%= s.eleccion %></b></span><% } %>
+              <% if (s.fichas) { %><span>Fichas y maridajes: <b><%= s.fichas === 'SI' ? 'Sí' : 'No' %></b></span><% } %>
+            </td>
+            <td data-titulo="Entrega" class="club-adm__gustos"><span><%= s.direccion %></span><% if (s.horarioEntrega) { %><span>Horario: <b><%= s.horarioEntrega %></b></span><% } %></td>
+            <td data-titulo="Alta"><%= formatoFecha(s.fecha) %></td>
             <td data-titulo="Estado"><span class="estado <%= claseEstado[s.estado] %>"><%= textoEstado[s.estado] %></span></td>
+            <td data-titulo="Vencimiento"><span class="club-vence <%= v.clase %>"><%= v.txt %></span></td>
             <td class="club-adm__acciones">
+              <% if (s.estado === 'activa' && !s.gratuita) { %>
+                <form action="/admin/club/<%= s.id %>/renovar" method="POST">
+                  <input type="hidden" name="volver" value="<%= volver %>">
+                  <button class="btn btn--chico <%= s.paraRenovar ? 'btn--volt' : 'btn--linea' %>">Renovar 1 mes</button>
+                </form>
+              <% } %>
               <% [['activa', 'Activar'], ['pendiente', 'Pendiente'], ['baja', 'Dar de baja']].filter(([k]) => k !== s.estado).forEach(([k, txt]) => { %>
                 <form action="/admin/club/<%= s.id %>?_method=PATCH" method="POST">
                   <input type="hidden" name="estado" value="<%= k %>">
@@ -50,6 +84,8 @@
     </table>
   </div>
 <% } %>
+</div>
 <%- include('../partials/admin-fin') %>
+<script src="/js/admin-buscar-vivo.js"></script>
 </body>
 </html>

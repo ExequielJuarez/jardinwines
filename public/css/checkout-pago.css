@@ -1,1 +1,18 @@
 /* Los estilos del paso de pago comparten checkout-datos.css */
+
+/* ─────── Transferencia: datos de la cuenta y comprobante ─────── */
+.transf { display: grid; gap: 4px; padding: 18px 20px; background: #fff; box-shadow: inset 3px 0 0 var(--bordo, #6b0f2a), 0 1px 3px rgba(27, 21, 23, 0.06); }
+.transf__total { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; font-size: 14px; }
+.transf__total strong { font-size: 24px; color: var(--bordo, #6b0f2a); }
+.transf__datos { display: grid; margin: 0; }
+.transf__datos > div { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #eee3e6; }
+.transf__datos dt { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #7a6a6e; }
+.transf__datos dd { margin: 0; font-weight: 700; word-break: break-all; }
+.transf__archivo { position: relative; display: grid; gap: 6px; margin-top: 16px; padding: 18px; border: 2px dashed #d8c3c9; background: #fdf9fa; cursor: pointer; text-align: center; transition: border-color 0.2s, background 0.2s; }
+.transf__archivo:hover, .transf__archivo:focus-within { border-color: var(--bordo, #6b0f2a); background: #fbf1f4; }
+.transf__archivo--error { border-color: #b3261e; }
+.transf__archivo input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.transf__elegir { font-weight: 700; color: var(--bordo, #6b0f2a); }
+.transf__archivo small { color: #7a6a6e; }
+.transf__nota { margin: 12px 0 0; font-size: 13px; }
+@media (max-width: 560px) { .transf__datos > div { grid-template-columns: 80px minmax(0, 1fr) auto; } }

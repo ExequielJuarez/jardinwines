@@ -73,8 +73,9 @@ async function crear(datos, usuarioId = null) {
   return solicitud;
 }
 
-async function listar() {
-  const filas = await db.Arrepentimiento.findAll({ order: [["estado", "ASC"], ["creado_en", "DESC"]] });
+async function listar(rango) {
+  const enRango = require("../helpers/rangoFechas").condicion(rango);
+  const filas = await db.Arrepentimiento.findAll({ where: enRango ? { creado_en: enRango } : {}, order: [["estado", "ASC"], ["creado_en", "DESC"]] });
   return filas.map(plano);
 }
 

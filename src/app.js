@@ -19,11 +19,26 @@ const puerto = Number(process.env.PORT) || 3000;
 // (misma red Wi-Fi) con la IP de la compu. HOST=127.0.0.1 la deja solo para esta compu.
 const host = process.env.HOST || "0.0.0.0";
 
+// Cabeceras de seguridad básicas (sin dependencias extra)
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff", // el navegador no "adivina" el tipo de archivo
+    "X-Frame-Options": "SAMEORIGIN", // nadie puede meter la tienda en un iframe ajeno
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  });
+  if (req.secure) res.set("Strict-Transport-Security", "max-age=15552000");
+  next();
+});
+
+// La carpeta de stock tiene el Excel, CSV y JSON de la carga de productos: solo se sirven las fotos
+app.use("/img/productos/stock", (req, res, next) => (/\.(webp|jpe?g|png|avif|gif)$/i.test(req.path) ? next() : res.status(404).end()));
 app.use(express.static(path.join(__dirname, "../public")));
 // Navegadores que piden /favicon.ico igual reciben el ícono
 app.get("/favicon.ico", (req, res) => res.redirect(301, "/img/favicon.svg"));
-app.use(express.urlencoded({ extended: false }));
-app.use(express.json());
+app.use(express.urlencoded({ extended: false, limit: "200kb" }));
+app.use(express.json({ limit: "200kb" }));
 app.use(methodOverride("_method"));
 
 app.set("view engine", "ejs");
@@ -62,11 +77,11 @@ Object.assign(app.locals, require("./helpers/situacionPedido"));
 Object.assign(app.locals, require("./helpers/roles"));
 // Textos editables del inicio: *palabra* → cursiva (ya escapado)
 app.locals.textoRico = require("./services/inicioService").textoRico;
-// $4,7 M · $865 mil · $950 (para tarjetas y ejes del panel)
+// $4,7 M · $865.000 · $6.500 (para tarjetas y ejes del panel).
+// Debajo del millón se muestra el monto exacto: redondear a "mil" confundía ($6.500 → "$7 mil").
 app.locals.formatoCompacto = (n) => {
   const abs = Math.abs(n);
-  if (abs >= 1e6) return `$${(n / 1e6).toLocaleString("es-AR", { maximumFractionDigits: 1 })} M`;
-  if (abs >= 1e3) return `$${Math.round(n / 1e3).toLocaleString("es-AR")} mil`;
+  if (abs >= 1e6) return `$${(n / 1e6).toLocaleString("es-AR", { maximumFractionDigits: 2 })} M`;
   return `$${Math.round(n).toLocaleString("es-AR")}`;
 };
 app.locals.formatoPorcentaje = (n) => `${(n * 100).toLocaleString("es-AR", { maximumFractionDigits: 1 })}%`;

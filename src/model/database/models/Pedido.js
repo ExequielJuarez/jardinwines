@@ -24,7 +24,9 @@ module.exports = (sequelize, DataTypes) => {
       facturacion: { type: DataTypes.ENUM("consumidor", "facturaA"), allowNull: false, defaultValue: "consumidor" },
       cuit: DataTypes.STRING(13),
       razonSocial: DataTypes.STRING(120),
-      medioPago: { type: DataTypes.ENUM("tarjeta", "transferencia"), allowNull: false, defaultValue: "tarjeta" },
+      medioPago: { type: DataTypes.ENUM("tarjeta", "transferencia", "efectivo"), allowNull: false, defaultValue: "tarjeta" },
+      origen: { type: DataTypes.ENUM("web", "local"), allowNull: false, defaultValue: "web" },
+      comprobante: DataTypes.STRING(120), // comprobante de transferencia (archivo privado)
       cuponCodigo: DataTypes.STRING(30),
       estado: {
         type: DataTypes.ENUM("pendiente", "pagado", "enviado", "entregado", "cancelado"),

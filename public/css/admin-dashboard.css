@@ -10,3 +10,5 @@
 /* Gráfico: solo ingresos, en bordó */
 .barra__ing { background: var(--bordo, #7d1233); opacity: 0.85; }
 .barra:hover .barra__ing, .barra:focus .barra__ing { opacity: 1; }
+.alertas-stock__mas { display: block; width: 100%; margin-top: 14px; }
+.alertas-stock li[hidden] { display: none; }

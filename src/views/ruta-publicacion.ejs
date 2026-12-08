@@ -1,0 +1,101 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%
+  const esActividad = p.tipo === 'actividad';
+  const wsp = (texto) => tienda.whatsapp + '?text=' + encodeURIComponent(texto);
+  const linkWsp = wsp('¡Hola Jardín Wines! Quiero consultar por: ' + p.titulo);
+  const corto = p.titulo.split(':')[0].trim();
+  const linea = [(esActividad ? 'Actividad' : 'Novedad') + (p.categoria ? ' • ' + p.categoria : ''), esActividad ? p.fechaTexto : '', p.textoFoto].filter(Boolean).join(' · ');
+%>
+
+<%# Cabecera bordó %>
+<section class="ruta-hero ruta-hero--nota">
+  <div class="contenedor ruta-angosto">
+    <nav class="migas" aria-label="Migas de pan"><a href="/">Inicio</a><span>/</span><a href="/ruta-del-vino"><%= ruta.titulo %></a><span>/</span><span aria-current="page" class="ruta-migas__actual"><%= corto %></span></nav>
+    <a href="/ruta-del-vino" class="ruta-volver-claro">← Volver a <%= ruta.titulo %></a>
+    <p class="ruta-hero__pre"><%= linea %></p>
+    <h1 class="ruta-hero__titulo"><%= p.titulo %></h1>
+    <% if (p.copete || p.resumen) { %><p class="ruta-hero__bajada"><%- p.copeteHtml || p.resumenHtml %></p><% } %>
+  </div>
+</section>
+
+<div class="contenedor ruta-angosto ruta-nota">
+  <% if (p.imagen) { %><img class="ruta-nota__foto" src="<%= p.imagen %>" alt="<%= p.titulo %>"><% } %>
+
+  <div class="ruta-nota__grilla">
+    <article class="ruta-caja ruta-nota__cuerpo">
+      <% if (p.listaChips.length) { %>
+        <ul class="ruta-chips">
+          <% p.listaChips.forEach((c) => { %><li class="ruta-chip"><%- ico(c.icono) %><%= c.texto %></li><% }) %>
+        </ul>
+        <hr class="ruta-linea">
+      <% } %>
+
+      <div class="ruta-texto">
+        <% p.bloques.forEach((b) => { %>
+          <% if (b.tipo === 'p') { %><p><%- b.html %></p>
+          <% } else if (b.tipo === 'h') { %><h2><%- b.html %></h2>
+          <% } else if (b.tipo === 'itinerario') { %>
+            <ol class="ruta-itinerario">
+              <% b.items.forEach((i) => { %>
+                <li><span class="ruta-itinerario__hora"><%= i.hora %> hs</span><div><strong><%- i.titulo %></strong><% if (i.html) { %><p><%- i.html %></p><% } %></div></li>
+              <% }) %>
+            </ol>
+          <% } else if (b.tipo === 'incluye') { %>
+            <ul class="ruta-incluye">
+              <% b.items.forEach((i) => { %><li><%- ico('tilde') %><span><%- i.html %></span></li><% }) %>
+            </ul>
+          <% } else if (b.tipo === 'recuadro') { %>
+            <div class="ruta-recuadro">
+              <% b.items.forEach((i) => { %><div><h3><%- i.titulo %></h3><% if (i.html) { %><p><%- i.html %></p><% } %></div><% }) %>
+            </div>
+          <% } %>
+        <% }) %>
+      </div>
+
+      <footer class="ruta-nota__pie">
+        <a href="/ruta-del-vino" class="ruta-volver">← Volver a todas las publicaciones</a>
+        <a href="<%= linkWsp %>" class="ruta-btn ruta-btn--wsp" target="_blank" rel="noopener"><%- ico('chat') %>Consultar por WhatsApp</a>
+      </footer>
+    </article>
+
+    <aside class="ruta-nota__lateral">
+      <% if (p.listaFicha.length) { %>
+        <section class="ruta-caja ruta-ficha">
+          <h2><%= p.fichaTitulo || (esActividad ? 'Ficha de la salida' : 'Datos clave') %></h2>
+          <dl>
+            <% p.listaFicha.forEach((f) => { %><div><dt><%= f.etiqueta %></dt><dd><%= f.valor %></dd></div><% }) %>
+          </dl>
+        </section>
+      <% } %>
+      <section class="ruta-cta">
+        <p class="ruta-cta__pre">Atención personalizada</p>
+        <h2><%= p.ctaTitulo || (esActividad ? 'Reservá tu lugar' : 'Consultanos') %></h2>
+        <p><%= p.ctaTexto || 'Escribinos directo por WhatsApp y te respondemos con todos los detalles.' %></p>
+        <a href="<%= linkWsp %>" class="ruta-btn ruta-btn--wsp ruta-btn--bloque" target="_blank" rel="noopener"><%- ico('chat') %>Escribir por WhatsApp</a>
+      </section>
+    </aside>
+  </div>
+
+  <% if (otras.length) { %>
+  <section class="ruta-otras" aria-labelledby="ruta-otras">
+    <header class="ruta-otras__cab">
+      <h2 id="ruta-otras">Otras publicaciones de la Ruta</h2>
+      <a href="/ruta-del-vino" class="ruta-volver">Ver todas →</a>
+    </header>
+    <div class="ruta-otras__lista">
+      <% otras.forEach((o) => { %>
+        <a href="<%= o.url %>" class="ruta-mini">
+          <span class="ruta-mini__foto"><% if (o.imagen) { %><img src="<%= o.imagen %>" alt="" loading="lazy"><% } else { %><%- ico('uva') %><% } %></span>
+          <span class="ruta-mini__info">
+            <small><%= o.tipo === 'actividad' ? 'Actividad' : 'Novedad' %><%= o.categoria ? ' • ' + o.categoria : '' %></small>
+            <strong><%= o.titulo %></strong>
+            <em><%= o.tipo === 'actividad' ? 'Ver actividad completa' : 'Leer artículo completo' %> →</em>
+          </span>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

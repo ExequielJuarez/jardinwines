@@ -28,6 +28,8 @@ function cantidadTotal(session) {
 async function agregar(session, { id, cantidad = 1, color = null, talle = null }) {
   const producto = await productoService.obtener(id);
   if (!producto) return { ok: false, mensaje: "Producto no encontrado" };
+  // Las catas no se compran por el carrito: se reservan en /catas (con nombre, DNI y WhatsApp)
+  if (producto.categoriaSlug === "catas") return { ok: false, mensaje: "Las catas se reservan desde la página de Catas" };
   if (producto.stock <= 0) return { ok: false, mensaje: "Este producto no tiene stock por ahora" };
 
   const carrito = obtener(session);

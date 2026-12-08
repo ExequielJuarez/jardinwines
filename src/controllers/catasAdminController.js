@@ -48,14 +48,16 @@ const imagenes = (req) => ({
 });
 
 async function render(res, req, { cata = null, datos, errores = {}, status = 200 }) {
-  res.status(status).render("admin/cata-form", await base(req, { titulo: cata ? "Editar cata" : "Nueva cata", estilo: ["admin", "catas", "admin-catas"], cata, datos, errores }));
+  res.status(status).render("admin/cata-form", await base(req, { titulo: cata ? "Editar cata" : "Nueva cata", estilo: ["admin", "admin-producto-form", "catas", "admin-catas"], cata, datos, errores }));
 }
 
 module.exports = {
   async listar(req, res) {
     const [catas, reservados] = await Promise.all([cataService.listar(), cataService.lugaresReservados()]);
     catas.forEach((c) => (c.vendidas = reservados[c.id] || 0));
-    res.render("admin/catas", await base(req, { titulo: "Catas", estilo: ["admin", "catas", "admin-catas"], proximas: catas.filter((c) => !c.pasada), pasadas: catas.filter((c) => c.pasada).reverse() }));
+    const rango = require("../helpers/rangoFechas").leer(req.query);
+    const enRango = catas.filter((c) => (!rango.desde || String(c.fecha) >= rango.desde) && (!rango.hasta || String(c.fecha) <= rango.hasta));
+    res.render("admin/catas", await base(req, { titulo: "Catas", estilo: ["admin", "catas", "admin-catas"], filtros: rango, proximas: enRango.filter((c) => !c.pasada), pasadas: enRango.filter((c) => c.pasada).reverse() }));
   },
 
   async nueva(req, res) {
@@ -107,7 +109,7 @@ module.exports = {
   // Cancelar (devuelve los lugares) o volver a confirmar una reserva
   async cambiarEstadoReserva(req, res) {
     const r = await cataService.cambiarEstadoReserva(req.params.id, req.body.estado);
-    const cataId = String(req.body.cata || "").replace(/D/g, "");
+    const cataId = String(req.body.cata || "").replace(/\D/g, "");
     if (r.error === "sinLugar") req.session.flash = "No quedan cupos para volver a confirmar esa reserva.";
     else if (r.error) req.session.flash = "No se pudo actualizar la reserva.";
     else req.session.flash = `Reserva de ${r.reserva.nombre} ${r.reserva.apellido} ${r.reserva.estado === "cancelada" ? "cancelada: se liberaron " + r.reserva.lugares + (r.reserva.lugares === 1 ? " lugar" : " lugares") : "confirmada otra vez"}.`;

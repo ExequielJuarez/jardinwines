@@ -9,6 +9,10 @@
 </div>
 <p class="apagado" style="max-width:68ch">Así se ven las catas en la tienda. Los cupos <strong>no</strong> se muestran al público (la tarjeta dice “Cupos limitados”). La gente reserva con un formulario (nombre, apellido, DNI y WhatsApp) que te llega por WhatsApp; cada reserva descuenta sus lugares y, cuando se llenan, la cata aparece como agotada. Las catas que ya pasaron se ocultan solas de la tienda.</p>
 
+<form method="GET" class="adm-filtros" data-vivo>
+  <%- include("../partials/admin-fechas", { f: filtros }) %>
+</form>
+
 <% const bloque = (titulo, lista, vacio) => { %>
   <h2 class="adm-catas__sub titulo"><%= titulo %> <small><%= lista.length %></small></h2>
   <% if (!lista.length) { %>
@@ -35,8 +39,12 @@
   <% } %>
 <% } %>
 
-<% bloque('Próximas', proximas, 'No hay catas programadas. Creá la primera con “+ Nueva cata”.') %>
-<% if (pasadas.length) { bloque('Ya pasaron', pasadas, '') } %>
+<div id="catasLista" data-vivo-zona>
+<% const conFechas = filtros.desde || filtros.hasta; %>
+<% bloque('Próximas', proximas, conFechas ? 'No hay catas próximas en esas fechas.' : 'No hay catas programadas. Creá la primera con “+ Nueva cata”.') %>
+<% if (pasadas.length || conFechas) { bloque('Ya pasaron', pasadas, 'No hay catas pasadas en esas fechas.') } %>
+</div>
+<script src="/js/admin-buscar-vivo.js" defer></script>
 
 <%- include('../partials/admin-fin') %>
 </body>

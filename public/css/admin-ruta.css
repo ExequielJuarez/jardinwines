@@ -1,0 +1,40 @@
+/* Panel → Ruta del Vino: lista de publicaciones y formulario */
+.adm-cab { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.adm-cab__acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.ruta-adm { display: grid; gap: 12px; }
+.ruta-adm__item { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 14px; }
+.ruta-adm__foto { width: 120px; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; background: #f3ece6; color: var(--apagado); font-size: 12px; }
+.ruta-adm__foto img { width: 100%; height: 100%; object-fit: cover; }
+.ruta-adm__info { display: grid; gap: 4px; min-width: 0; }
+.ruta-adm__marcas { display: flex; gap: 6px; flex-wrap: wrap; }
+.ruta-adm__tipo { padding: 2px 8px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: #4a0a1d; color: #fff; }
+.ruta-adm__tipo--actividad { background: #b8860b; }
+.ruta-adm__tipo--borrador { background: #e8e1db; color: #6b5b60; }
+.ruta-adm__titulo { font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
+.ruta-adm__meta { font-size: 13px; }
+.ruta-adm__acciones { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ruta-adm__acciones form { margin: 0; }
+.ruta-adm__vacio { text-align: center; padding: 34px 20px; justify-items: center; }
+
+.ruta-form__tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ruta-form__tipo { display: flex; gap: 10px; align-items: flex-start; padding: 14px; border: 2px solid var(--linea); cursor: pointer; }
+.ruta-form__tipo:has(input:checked) { border-color: #4a0a1d; background: #fbf5f2; }
+.ruta-form__tipo input { margin-top: 3px; accent-color: #4a0a1d; }
+.ruta-form__tipo span { display: grid; gap: 2px; }
+.ruta-form__tipo small { color: var(--apagado); font-size: 12.5px; }
+.ruta-form__foto { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 12px; background: #241318; }
+.ruta-form__foto[hidden] { display: none; }
+
+@media (max-width: 700px) {
+  .ruta-adm__item { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+  .ruta-adm__foto { width: 84px; }
+  .ruta-adm__acciones { grid-column: 1 / -1; justify-content: flex-start; }
+  .ruta-form__tipos { grid-template-columns: 1fr; }
+}
+.ruta-form__barra { display: flex; flex-wrap: wrap; gap: 6px; }
+.ruta-form__texto { font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; line-height: 1.6; }
+.ruta-form__ayuda { font-size: 13px; color: var(--apagado); }
+.ruta-form__ayuda summary { cursor: pointer; font-weight: 700; color: #4a0a1d; }
+.ruta-form__ayuda ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.ruta-form__ayuda code { padding: 1px 5px; background: #f3ece6; font-size: 12px; }

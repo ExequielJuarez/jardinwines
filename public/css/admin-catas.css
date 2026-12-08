@@ -4,11 +4,11 @@
 .adm-catas__sub { margin: 28px 0 14px; font-size: 22px; }
 .adm-catas__sub small { margin-left: 6px; font-size: 14px; color: var(--apagado); }
 
-.adm-cata { display: grid; gap: 10px; align-content: start; }
+.adm-cata { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; min-width: 0; }
 .adm-cata .cata-card:hover { transform: none; }
 .adm-cata__datos { display: flex; gap: 16px; flex-wrap: wrap; padding: 10px 14px; background: #fff; border-radius: 12px; font-size: 13.5px; color: var(--apagado); }
 .adm-cata__datos strong { color: var(--papel, #2b161c); font-size: 15px; }
-.adm-cata__acciones { display: flex; gap: 8px; }
+.adm-cata__acciones { display: flex; flex-wrap: wrap; gap: 8px; }
 .adm-cata__acciones form { margin: 0; }
 
 .adm-cata-form__foto { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 12px; border-radius: 12px; background: #241318; }

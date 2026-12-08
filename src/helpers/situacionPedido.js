@@ -19,6 +19,8 @@ function situacionPedido(p) {
     return { clave: "curso", texto: "Pago aprobado", detalle: "Estamos preparando tu pedido." };
   }
   if (p.medioPago === "transferencia") {
+    // Con comprobante adjunto: el negocio tiene que verificar el pago y marcarlo pagado o cancelado
+    if (p.comprobante) return { clave: "alerta", texto: "Pendiente · verificando pago", detalle: "Recibimos el comprobante: lo preparamos apenas confirmemos la transferencia." };
     return { clave: "alerta", texto: "Esperando la transferencia", detalle: "Lo preparamos apenas se acredite." };
   }
   if (p.pagoEstado === "rechazado") {

@@ -13,6 +13,14 @@
     <button type="button" data-cerrar-cats aria-label="Cerrar categorías">✕</button>
   </div>
   <a href="/productos" class="jw-si <%= activo === 'productos' ? 'on' : '' %>"><i><%- ico("bolsa") %></i>Todos los productos</a>
+  <%# Accesos de la barra de arriba (en el celular esa barra no se ve) %>
+  <div class="jw-side__atajos">
+    <a href="/#promos" class="jw-si"><i><%- ico("fuego") %></i>Promos</a>
+    <a href="/partidas-limitadas" class="jw-si <%= activo === 'limitadas' ? 'on' : '' %>"><i><%- ico("botella") %></i>Partidas limitadas</a>
+    <a href="/club" class="jw-si <%= activo === 'club' ? 'on' : '' %>"><i><%- ico("estrella") %></i>Club Wines</a>
+    <a href="/catas" class="jw-si <%= activo === 'catas' ? 'on' : '' %>"><i><%- ico("copa") %></i>Catas</a>
+    <a href="/ruta-del-vino" class="jw-si <%= activo === 'ruta' ? 'on' : '' %>"><i><%- ico("uva") %></i>Ruta del Vino de Altura</a>
+  </div>
   <div class="jw-side__lista <%= abierta ? 'abierta' : '' %>" id="jwSideLista">
     <% cats.forEach((c, i) => { %>
       <a href="<%= c.url %>" class="jw-si <%= i >= VISIBLES ? 'jw-si--extra' : '' %> <%= activo === c.slug ? 'on' : '' %>"><i><%- c.icono %></i><%= c.nombre %><em><%= c.cantidad || '' %></em></a>

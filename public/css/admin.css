@@ -163,3 +163,36 @@ body.adm-body { display: block; background: #f4f4f6; }
 .adm-main > *, .panel > *, .panel label, .panel input, .panel select, .panel textarea { min-width: 0; max-width: 100%; }
 .migas { flex-wrap: wrap; }
 @media (max-width: 600px) { .panel { padding: 16px; } }
+
+/* Barra del panel a todo lo ancho: logo pegado a la izquierda, cuenta a la derecha,
+   y el menú en el medio sin cortarse (si no entra, se desliza desde el principio) */
+.adm-top__fila { max-width: none; padding-inline: 18px; gap: 16px; }
+.adm-nav { justify-content: flex-start; }
+.adm-nav > a:first-child { margin-left: auto; }
+.adm-nav > a:last-child { margin-right: auto; }
+@media (max-width: 1600px) {
+  .adm-nav { gap: 2px; }
+  .adm-nav a { padding: 9px 11px; gap: 6px; letter-spacing: 0.02em; }
+}
+@media (max-width: 1400px) {
+  .adm-nav a { padding: 8px 9px; font-size: 11px; }
+  .adm-nav a svg { width: 15px; height: 15px; }
+}
+/* Si no entra al lado del logo, el menú baja a su propia fila completa */
+@media (max-width: 1500px) {
+  .adm-top__fila { flex-wrap: wrap; height: auto !important; padding-block: 10px; row-gap: 10px; }
+  .adm-top__der { margin-left: auto; }
+  .adm-nav { order: 3; flex: 1 1 100%; }
+}
+
+/* Buscadores en tiempo real: mientras llegan los resultados la lista se atenúa */
+[data-vivo-zona] { transition: opacity 0.15s; }
+.adm-buscando [data-vivo-zona] { opacity: 0.55; }
+
+/* ── Filtro por fecha (desde / hasta) ── */
+.adm-fechas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.adm-fechas label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.adm-fechas input[type="date"] { width: auto; padding-right: 10px; background-image: none; min-width: 150px; }
+.adm-fechas__ir { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #5a0a1f; color: #fff; font-weight: 700; cursor: pointer; }
+.adm-fechas__limpiar { font-size: 13px; }
+@media (max-width: 560px) { .adm-fechas { width: 100%; } .adm-fechas label { flex: 1 1 140px; } .adm-fechas input[type="date"] { width: 100%; min-width: 0; } }

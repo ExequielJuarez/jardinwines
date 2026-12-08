@@ -1,6 +1,6 @@
 // Club Wines
 //   Público:  GET /club (beneficios + formulario) · POST /club (suscribirse)
-//   Panel:    GET /admin/club (suscriptos) · PATCH /admin/club/:id (cambiar estado)
+//   Panel:    GET /admin/club (suscriptos) · PATCH /admin/club/:id (cambiar estado) · POST /admin/club/:id/renovar (un mes más)
 const club = require("../data/club");
 const clubService = require("../services/clubService");
 const productoService = require("../services/productoService");
@@ -9,13 +9,46 @@ const notificaciones = require("../services/notificacionService");
 
 const MAX_POR_HORA = 5;
 
+const limpio = (t, max) => String(t || "").trim().replace(/\s+/g, " ").slice(0, max);
+const una = (lista) => (Array.isArray(lista) ? lista : lista ? [lista] : []);
+
+// Lee el formulario (las mismas preguntas del formulario de Google)
+function leer(b) {
+  const tipos = una(b.tiposVino).filter((t) => club.form.tiposVino.includes(t));
+  return {
+    email: limpio(b.email, 120).toLowerCase(),
+    nombre: limpio(b.nombre, 80),
+    celular: limpio(b.celular, 30),
+    direccion: limpio(b.direccion, 160),
+    horarioEntrega: limpio(b.horarioEntrega, 120),
+    nacimiento: limpio(b.nacimiento, 10),
+    instagram: limpio(b.instagram, 60),
+    tiposVino: tipos.includes("Todos") ? "Todos" : tipos.join(", "),
+    fichas: club.form.fichas.includes(b.fichas) ? b.fichas : "",
+    eleccion: club.form.eleccion[b.eleccion] ? b.eleccion : "",
+    experiencia: club.form.experiencia[b.experiencia] ? b.experiencia : "",
+    plan: club.codigosPlan().includes(b.plan) ? b.plan : "",
+  };
+}
+
+function edad(nacimiento) {
+  const n = new Date(nacimiento + "T12:00:00");
+  const h = new Date();
+  return h.getFullYear() - n.getFullYear() - (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate()) ? 1 : 0);
+}
+
 function validar(d) {
-  const errores = {};
-  if (d.nombre.length < 2 || d.nombre.length > 40) errores.nombre = { msg: "Ingresá tu nombre" };
-  if (d.apellido.length < 2 || d.apellido.length > 40) errores.apellido = { msg: "Ingresá tu apellido" };
-  if (!/^\d{7,8}$/.test(d.dni)) errores.dni = { msg: "Ingresá tu DNI (7 u 8 números, sin puntos)" };
-  if (d.direccion.length < 5 || d.direccion.length > 160) errores.direccion = { msg: "Ingresá tu dirección (calle, número y ciudad)" };
-  return errores;
+  const e = {};
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) e.email = { msg: "Ingresá un correo válido" };
+  if (d.nombre.length < 5 || !d.nombre.includes(" ")) e.nombre = { msg: "Ingresá tu nombre y apellido" };
+  if (d.celular.replace(/\D/g, "").length < 8) e.celular = { msg: "Ingresá tu celular con característica" };
+  if (d.direccion.length < 5) e.direccion = { msg: "Ingresá tu dirección completa" };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.nacimiento) || isNaN(new Date(d.nacimiento))) e.nacimiento = { msg: "Ingresá tu fecha de nacimiento" };
+  else if (edad(d.nacimiento) < 18) e.nacimiento = { msg: "Tenés que ser mayor de 18 años" };
+  else if (edad(d.nacimiento) > 110) e.nacimiento = { msg: "Revisá la fecha" };
+  if (!d.experiencia) e.experiencia = { msg: "Elegí tu nivel de experiencia" };
+  if (!d.plan) e.plan = { msg: "Elegí un plan" };
+  return e;
 }
 
 function renderClub(res, { datos = {}, errores = {}, listo = null, status = 200 } = {}) {
@@ -23,6 +56,9 @@ function renderClub(res, { datos = {}, errores = {}, listo = null, status = 200 
     titulo: "Club Wines",
     descripcion: club.bajada,
     estilo: "club",
+    planPorCodigo: club.planPorCodigo,
+    negrita: require("../helpers/rutaTexto").enLinea,
+    codigosPlan: club.codigosPlan(),
     navActivo: "club",
     club,
     datos,
@@ -34,17 +70,12 @@ function renderClub(res, { datos = {}, errores = {}, listo = null, status = 200 
 module.exports = {
   ver(req, res) {
     const u = req.session.usuarioLogueado;
-    renderClub(res, { datos: u ? { nombre: u.nombre || "", apellido: u.apellido || "" } : {} });
+    const plan = club.codigosPlan().includes(req.query.plan) ? req.query.plan : "";
+    renderClub(res, { datos: { plan, ...(u ? { nombre: [u.nombre, u.apellido].filter(Boolean).join(" "), email: u.email || "" } : {}) } });
   },
 
   async suscribir(req, res) {
-    const b = req.body;
-    const datos = {
-      nombre: String(b.nombre || "").trim().replace(/\s+/g, " "),
-      apellido: String(b.apellido || "").trim().replace(/\s+/g, " "),
-      dni: String(b.dni || "").replace(/\D/g, ""),
-      direccion: String(b.direccion || "").trim().replace(/\s+/g, " "),
-    };
+    const datos = leer(req.body);
 
     const errores = validar(datos);
     if (Object.keys(errores).length) return renderClub(res, { datos, errores, status: 422 });
@@ -58,7 +89,7 @@ module.exports = {
 
     const r = await clubService.suscribir({ ...datos, usuarioId: req.session.usuarioLogueado?.id || null });
     if (r.yaExiste) {
-      return renderClub(res, { datos, errores: { dni: { msg: "Ese DNI ya está suscripto al Club Wines." } }, status: 409 });
+      return renderClub(res, { datos, errores: { email: { msg: "Ese correo ya está anotado en el Club Wines." } }, status: 409 });
     }
     req.session.clubEnvios.push(ahora);
     notificaciones.nuevoSocio(r.suscripcion); // aviso en vivo en el panel
@@ -69,8 +100,9 @@ module.exports = {
   async verAdmin(req, res) {
     const estado = String(req.query.estado || "");
     const q = String(req.query.q || "").slice(0, 60);
+    const rango = require("../helpers/rangoFechas").leer(req.query);
     const [lista, conteo, totalProductos, pedidosPendientes] = await Promise.all([
-      clubService.listar({ estado, q }),
+      clubService.listar({ estado, q, rango }),
       clubService.conteo(),
       productoService.total(),
       pedidoService.pendientes(),
@@ -84,14 +116,26 @@ module.exports = {
       pedidosPendientes,
       lista,
       conteo,
-      filtro: { estado, q },
+      filtro: { estado, q, ...rango },
     });
   },
 
   async cambiarEstado(req, res) {
     const s = await clubService.cambiarEstado(req.params.id, req.body.estado);
     const nombres = { pendiente: "pendiente", activa: "activa", baja: "dada de baja" };
-    req.session.flash = s ? `${s.nombre} ${s.apellido}: suscripción ${nombres[s.estado]}.` : "No se pudo actualizar la suscripción.";
-    res.redirect("/admin/club" + (req.body.volver ? "?" + String(req.body.volver).replace(/[^\w=&%-]/g, "") : ""));
+    const vence = s && s.estado === "activa" && s.venceEn ? ` hasta el ${s.venceEn.split("-").reverse().join("/")}` : "";
+    req.session.flash = s ? `${s.nombre}: suscripción ${nombres[s.estado]}${vence}.` : "No se pudo actualizar la suscripción.";
+    res.redirect(volverA(req));
+  },
+
+  // Cobraste el mes siguiente: se suma un mes al vencimiento
+  async renovar(req, res) {
+    const s = await clubService.renovar(req.params.id);
+    req.session.flash = s ? `${s.nombre}: renovada hasta el ${s.venceEn.split("-").reverse().join("/")}.` : "No se pudo renovar (la membresía gratuita no vence).";
+    res.redirect(volverA(req));
   },
 };
+
+function volverA(req) {
+  return "/admin/club" + (req.body.volver ? "?" + String(req.body.volver).replace(/[^\w=&%-]/g, "") : "");
+}

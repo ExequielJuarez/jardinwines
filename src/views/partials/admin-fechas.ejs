@@ -1,0 +1,7 @@
+<%# Filtro por fecha (desde / hasta) de los listados del panel. Funciona con el buscador en vivo. %>
+<div class="adm-fechas" role="group" aria-label="Filtrar por fecha">
+  <label><span>Desde</span><input type="date" name="desde" value="<%= f.desde || '' %>" class="adm-select"></label>
+  <label><span>Hasta</span><input type="date" name="hasta" value="<%= f.hasta || '' %>" class="adm-select"></label>
+  <button type="submit" class="adm-fechas__ir">Filtrar</button>
+  <button type="button" class="enlace adm-fechas__limpiar" data-limpiar-fechas>Limpiar fechas</button>
+</div>

@@ -219,10 +219,11 @@ module.exports = {
   // ── Pedidos ────────────────────────────────────────────────
   async pedidos(req, res) {
     const { estado = "", q = "" } = req.query;
+    const rango = require("../helpers/rangoFechas").leer(req.query);
     // Antes de listar, se pregunta a Mercado Pago por las compras con tarjeta sin
     // confirmar: las que ya se pagaron pasan solas a "Pagado"
     await pagoService.revisarSinPagarRapido();
-    const [lista, conteo] = await Promise.all([pedidoService.listar({ estado, q }), pedidoService.conteoPorEstado()]);
+    const [lista, conteo] = await Promise.all([pedidoService.listar({ estado, q, rango }), pedidoService.conteoPorEstado(rango)]);
     res.render(
       "admin/pedidos",
       await base(req, {
@@ -230,7 +231,7 @@ module.exports = {
         estilo: ["admin", "admin-pedidos"],
         seccion: "pedidos",
         lista,
-        filtros: { estado, q },
+        filtros: { estado, q, ...rango },
         estados: pedidoService.ESTADOS,
         conteo,
         // "Todos" no incluye las compras con tarjeta sin pagar (tienen su pestaña)
@@ -276,5 +277,60 @@ module.exports = {
       stockMovido, // + unidades devueltas al stock, − unidades descontadas
       pendientes: await pedidoService.pendientes(),
     });
+  },
+
+  // ── Comprobante de transferencia que adjuntó el cliente (archivo privado) ──
+  async comprobantePago(req, res) {
+    const numero = Number(req.params.numero);
+    const pedido = Number.isInteger(numero) ? await pedidoService.obtener(numero) : null;
+    const ruta = require("../middlewares/subirComprobante").rutaDe(pedido?.comprobante);
+    if (!ruta) {
+      req.session.flash = "Ese pedido no tiene comprobante adjunto.";
+      return res.redirect("/admin/pedidos");
+    }
+    // Se muestra en el navegador (foto o PDF) y no queda guardado en cachés compartidas
+    res.set("Cache-Control", "private, no-store");
+    res.sendFile(ruta, { headers: { "Content-Disposition": `inline; filename="comprobante-pedido-${pedido.numero}${require("path").extname(ruta)}"` } });
+  },
+
+  // ── Venta en el local: buscador de productos del formulario ──
+  async ventaLocalBuscar(req, res) {
+    const db = require("../model/database/models");
+    const { Op } = db.Sequelize;
+    const q = String(req.query.q || "").trim().slice(0, 60);
+    if (q.length < 2) return res.json({ ok: true, productos: [] });
+    const palabras = q.split(/\s+/).filter(Boolean);
+    const productos = await db.Producto.findAll({
+      where: { [Op.and]: palabras.map((p) => ({ nombre: { [Op.like]: `%${p}%` } })) },
+      attributes: ["id", "nombre", "precio", "stock"],
+      order: [["nombre", "ASC"]],
+      limit: 12,
+    });
+    res.json({ ok: true, productos: productos.map((p) => ({ id: p.id, nombre: p.nombre, precio: Number(p.precio), stock: p.stock })) });
+  },
+
+  // ── Venta en el local: guarda la venta y descuenta el stock ──
+  async ventaLocal(req, res) {
+    const medios = ["efectivo", "tarjeta", "transferencia"];
+    const medioPago = medios.includes(req.body.medioPago) ? req.body.medioPago : null;
+    const items = (Array.isArray(req.body.items) ? req.body.items : [])
+      .map((i) => ({ id: Number(i.id), cantidad: Number(i.cantidad) }))
+      .filter((i) => Number.isInteger(i.id) && Number.isInteger(i.cantidad) && i.cantidad > 0 && i.cantidad <= 999);
+    if (!items.length) return res.status(400).json({ ok: false, mensaje: "Agregá al menos un producto" });
+    if (!medioPago) return res.status(400).json({ ok: false, mensaje: "Elegí el medio de pago" });
+    // Si se repite un producto se suman las cantidades
+    const juntos = Object.values(items.reduce((a, i) => ((a[i.id] = { id: i.id, cantidad: (a[i.id]?.cantidad || 0) + i.cantidad }), a), {}));
+    try {
+      const venta = await pedidoService.ventaLocal({
+        items: juntos,
+        medioPago,
+        cliente: String(req.body.cliente || "").trim().slice(0, 90),
+        notas: String(req.body.notas || "").trim().slice(0, 300),
+      });
+      res.json({ ok: true, ...venta });
+    } catch (error) {
+      if (!error.mensaje) throw error;
+      res.status(409).json({ ok: false, mensaje: error.mensaje });
+    }
   },
 };

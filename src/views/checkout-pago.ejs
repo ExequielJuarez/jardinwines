@@ -7,7 +7,7 @@
   <h1 class="pagina__titulo titulo">Pago</h1>
 
   <div class="checkout__grilla">
-    <form action="/checkout/confirmar" method="POST" class="checkout__form" id="formPago">
+    <form action="/checkout/confirmar" method="POST" class="checkout__form" id="formPago" enctype="multipart/form-data">
       <fieldset class="bloque-form">
         <legend><span>1</span> Cómo pagás</legend>
         <div class="opciones-entrega">
@@ -19,16 +19,38 @@
           <% } %>
           <label class="opcion">
             <input type="radio" name="medio" value="transferencia" <%= r.medioPago === 'transferencia' || !tarjetaOk ? 'checked' : '' %>>
-            <span><strong>Transferencia bancaria</strong><small>10% de descuento · Te pasamos los datos al confirmar</small></span>
+            <span><strong>Transferencia bancaria</strong><small>10% de descuento · Transferí a la cuenta de abajo y adjuntá el comprobante</small></span>
             <span class="opcion__extra">−10%</span>
           </label>
         </div>
         <% if (!tarjetaOk) { %><p class="aviso">Por ahora aceptamos solo transferencia. Pronto sumamos tarjetas.</p><% } %>
-        <p class="apagado" style="font-size:13px">Reservamos tu pedido por <%= venceHoras %> hs mientras se acredita el pago.</p>
+      </fieldset>
+
+      <%# Transferencia: datos de la cuenta + comprobante obligatorio. El pedido queda
+          "pendiente" hasta que el negocio confirma el pago (o lo cancela). %>
+      <fieldset class="bloque-form" id="bloqueTransferencia">
+        <legend><span>2</span> Transferí y adjuntá el comprobante</legend>
+        <div class="transf">
+          <p class="transf__total">Total a transferir <strong data-copiar-valor="<%= Number(r.total).toFixed(2).replace('.', ',') %>"><%= precio(r.total) %></strong><button type="button" class="enlace" data-copiar>Copiar</button></p>
+          <dl class="transf__datos">
+            <div><dt>Alias</dt><dd data-copiar-valor="<%= transferencia.alias %>"><%= transferencia.alias %></dd><button type="button" class="enlace" data-copiar>Copiar</button></div>
+            <div><dt>CBU / CVU</dt><dd data-copiar-valor="<%= transferencia.cbu %>"><%= transferencia.cbu %></dd><button type="button" class="enlace" data-copiar>Copiar</button></div>
+            <div><dt>Titular</dt><dd><%= transferencia.titular %></dd></div>
+            <div><dt>Banco</dt><dd><%= transferencia.banco %></dd></div>
+          </dl>
+        </div>
+        <label class="transf__archivo <%= locals.errorComprobante ? 'transf__archivo--error' : '' %>">
+          <span class="campo__label">Comprobante de la transferencia</span>
+          <input type="file" name="comprobante" id="comprobante" accept="image/jpeg,image/png,image/webp,application/pdf" <%= tarjetaOk ? '' : 'required' %>>
+          <span class="transf__elegir" id="comprobanteNombre">Elegí la captura o el PDF del comprobante</span>
+          <small>Foto (JPG, PNG) o PDF, hasta 5 MB.</small>
+        </label>
+        <% if (locals.errorComprobante) { %><p class="campo__error" role="alert"><%= errorComprobante %></p><% } %>
+        <p class="apagado transf__nota">Tu pedido queda <strong>pendiente</strong> hasta que verifiquemos el pago. Te avisamos cuando esté confirmado.</p>
       </fieldset>
 
       <fieldset class="bloque-form">
-        <legend><span>2</span> Datos de tu compra</legend>
+        <legend><span>3</span> Datos de tu compra</legend>
         <div class="revision">
           <div><span>Contacto</span><strong><%= datos.nombre %> <%= datos.apellido %></strong><small><%= datos.email %> · <%= datos.telefono %></small></div>
           <div>
@@ -42,7 +64,7 @@
 
       <div class="checkout__acciones">
         <a href="/checkout/datos" class="btn btn--linea">Volver</a>
-        <button type="submit" class="btn btn--volt" id="btnConfirmar">Confirmar y pagar <%= precio(r.total) %></button>
+        <button type="submit" class="btn btn--volt" id="btnConfirmar"><%= tarjetaOk ? 'Confirmar y pagar ' + precio(r.total) : 'Enviar pedido y comprobante' %></button>
       </div>
       <p class="checkout__legal">Al confirmar aceptás los <a href="/terminos" target="_blank" class="enlace">términos y condiciones</a> y la <a href="/privacidad" target="_blank" class="enlace">política de privacidad</a>.</p>
     </form>

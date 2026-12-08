@@ -12,3 +12,33 @@
 .pedido__pie { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
 .pedido__estado { display: grid; gap: 6px; }
 @media (max-width: 900px) { .pedido__cab { grid-template-columns: 1fr auto; } .pedido__info { grid-template-columns: 1fr; } }
+
+/* ─────── Venta en el local ─────── */
+.adm-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pedido__local { display: inline-block; margin-left: 6px; padding: 2px 8px; background: #f3e3c2; color: #6b4a10; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: middle; }
+.venta-local { width: min(760px, 94vw); max-height: 92vh; padding: 0; border: 0; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
+.venta-local::backdrop { background: rgba(20, 5, 10, 0.55); }
+.venta-local__form { display: grid; gap: 14px; padding: 24px 26px; }
+.venta-local__cab { display: flex; align-items: center; justify-content: space-between; }
+.venta-local__cab h2 { margin: 0; font-size: 24px; }
+.venta-local__cerrar { border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: inherit; }
+.venta-local__ayuda { margin: -6px 0 0; font-size: 14px; }
+.venta-local .campo { display: grid; gap: 6px; }
+.venta-local .campo__input, .venta-local .adm-select { width: 100%; }
+.venta-local__resultados { margin: -8px 0 0; padding: 0; list-style: none; border: 1px solid #e6dcdf; max-height: 240px; overflow-y: auto; }
+.venta-local__resultados button { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 0; border-bottom: 1px solid #f0e8ea; background: #fff; text-align: left; cursor: pointer; font: inherit; }
+.venta-local__resultados button:hover:not(:disabled) { background: #fbf3f5; }
+.venta-local__resultados button:disabled { opacity: 0.5; cursor: not-allowed; }
+.venta-local__resultados small { white-space: nowrap; color: #7a6a6e; }
+.venta-local__nada { padding: 10px 12px; color: #7a6a6e; }
+.venta-local__tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.venta-local__tabla th, .venta-local__tabla td { padding: 9px 8px; border-bottom: 1px solid #eee3e6; text-align: left; vertical-align: middle; }
+.venta-local__tabla td small { display: block; color: #7a6a6e; font-size: 12px; }
+.venta-local__tabla tfoot th { border-bottom: 0; font-size: 16px; }
+.venta-local__tabla input { width: 70px; padding: 6px 8px; border: 1px solid #d9ccd0; font: inherit; }
+.venta-local__vacio td { color: #7a6a6e; text-align: center; padding: 18px; }
+.venta-local__quitar { border: 0; background: none; font-size: 20px; cursor: pointer; color: #8c0f26; }
+.venta-local__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.venta-local__pie { display: flex; justify-content: flex-end; gap: 10px; }
+@media (max-width: 560px) { .venta-local__fila { grid-template-columns: 1fr; } .venta-local__form { padding: 18px; } }
+.pedido__comp { background: #e3efe0; color: #2f5a24; }

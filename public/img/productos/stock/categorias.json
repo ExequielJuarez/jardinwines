@@ -1,0 +1,146 @@
+[
+  {
+    "nombre": "Vinos tintos",
+    "slug": "vinos-tintos",
+    "orden": 1,
+    "productos": 161
+  },
+  {
+    "nombre": "Vinos blancos",
+    "slug": "vinos-blancos",
+    "orden": 2,
+    "productos": 69
+  },
+  {
+    "nombre": "Vinos rosados",
+    "slug": "vinos-rosados",
+    "orden": 3,
+    "productos": 10
+  },
+  {
+    "nombre": "Espumantes",
+    "slug": "espumantes",
+    "orden": 4,
+    "productos": 27
+  },
+  {
+    "nombre": "Sidras",
+    "slug": "sidras",
+    "orden": 5,
+    "productos": 6
+  },
+  {
+    "nombre": "Cervezas",
+    "slug": "cervezas",
+    "orden": 6,
+    "productos": 22
+  },
+  {
+    "nombre": "Whisky",
+    "slug": "whisky",
+    "orden": 7,
+    "productos": 9
+  },
+  {
+    "nombre": "Vodka",
+    "slug": "vodka",
+    "orden": 8,
+    "productos": 18
+  },
+  {
+    "nombre": "Gin",
+    "slug": "gin",
+    "orden": 9,
+    "productos": 5
+  },
+  {
+    "nombre": "Ron",
+    "slug": "ron",
+    "orden": 10,
+    "productos": 4
+  },
+  {
+    "nombre": "Tequila",
+    "slug": "tequila",
+    "orden": 11,
+    "productos": 1
+  },
+  {
+    "nombre": "Fernet",
+    "slug": "fernet",
+    "orden": 12,
+    "productos": 4
+  },
+  {
+    "nombre": "Aperitivos y vermut",
+    "slug": "aperitivos-y-vermut",
+    "orden": 13,
+    "productos": 8
+  },
+  {
+    "nombre": "Licores",
+    "slug": "licores",
+    "orden": 14,
+    "productos": 20
+  },
+  {
+    "nombre": "Aguas",
+    "slug": "aguas",
+    "orden": 15,
+    "productos": 5
+  },
+  {
+    "nombre": "Gaseosas, jugos y tónicas",
+    "slug": "gaseosas-jugos-y-tonicas",
+    "orden": 16,
+    "productos": 13
+  },
+  {
+    "nombre": "Energizantes",
+    "slug": "energizantes",
+    "orden": 17,
+    "productos": 3
+  },
+  {
+    "nombre": "Papas fritas",
+    "slug": "papas-fritas",
+    "orden": 18,
+    "productos": 7
+  },
+  {
+    "nombre": "Snacks Sadrin y frutos secos",
+    "slug": "snacks-sadrin-y-frutos-secos",
+    "orden": 19,
+    "productos": 5
+  },
+  {
+    "nombre": "Alfajores",
+    "slug": "alfajores",
+    "orden": 20,
+    "productos": 3
+  },
+  {
+    "nombre": "Almacén",
+    "slug": "almacen",
+    "orden": 21,
+    "productos": 10
+  },
+  {
+    "nombre": "Copas y vasos",
+    "slug": "copas-y-vasos",
+    "orden": 22,
+    "productos": 12
+  },
+  {
+    "nombre": "Sacacorchos y accesorios",
+    "slug": "sacacorchos-y-accesorios",
+    "orden": 23,
+    "productos": 16
+  },
+  {
+    "nombre": "Cajas y estuches",
+    "slug": "cajas-y-estuches",
+    "orden": 24,
+    "productos": 7
+  }
+]

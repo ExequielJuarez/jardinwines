@@ -41,7 +41,7 @@
             <td data-titulo="Reservó"><%= formatoFecha(r.fecha, true) %></td>
             <td data-titulo="Estado"><span class="estado <%= r.estado === 'confirmada' ? 'estado--ok' : '' %>"><%= r.estado === 'confirmada' ? 'Confirmada' : 'Cancelada' %></span></td>
             <td class="adm-res__acciones">
-              <form action="/admin/reservas-catas/<%= r.id %>?_method=PATCH" method="POST" <%- r.estado === 'confirmada' ? `onsubmit="return confirm('¿Cancelar la reserva de ${r.nombre.replace(/['"]/g, '')}? Se liberan ${r.lugares} ${r.lugares === 1 ? 'lugar' : 'lugares'}.')"` : '' %>>
+              <form action="/admin/reservas-catas/<%= r.id %>?_method=PATCH" method="POST" <% if (r.estado === 'confirmada') { %>data-confirmar="<%= `¿Cancelar la reserva de ${r.nombre}? Se liberan ${r.lugares} ${r.lugares === 1 ? 'lugar' : 'lugares'}.` %>"<% } %>>
                 <input type="hidden" name="estado" value="<%= r.estado === 'confirmada' ? 'cancelada' : 'confirmada' %>">
                 <input type="hidden" name="cata" value="<%= cata.id %>">
                 <button class="btn btn--chico <%= r.estado === 'confirmada' ? 'btn--peligro' : 'btn--linea' %>"><%= r.estado === 'confirmada' ? 'Cancelar' : 'Volver a confirmar' %></button>

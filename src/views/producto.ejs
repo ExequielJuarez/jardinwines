@@ -8,8 +8,6 @@
   const conTransferencia = Math.round(p.precioFinal * (1 - descuentoTransferencia));
   const textoWsp = encodeURIComponent('¡Hola Jardín Wines! Quiero consultar por: ' + p.nombre);
   const conDescuento = p.descuento > 0 && p.precioFinal < p.precio;
-  // % que se ahorra llevando 6 o más (precio por caja vs. precio por unidad, ambos con descuento)
-  const ahorro = p.precioFinal > p.precioMayor ? Math.round((1 - p.precioMayor / p.precioFinal) * 100) : 0;
 %>
 
 <div class="contenedor">
@@ -43,11 +41,9 @@
     <h1 class="ficha__nombre titulo"><%= p.nombre %></h1>
     <p class="ficha__resumen"><%= p.resumen %></p>
 
-    <div class="precios-jw precios-jw--ficha <%= ahorro ? '' : 'precios-jw--unico' %>">
+    <div class="precios-jw precios-jw--ficha precios-jw--unico">
       <div><small>Por unidad<% if (conDescuento) { %> <em>-<%= p.descuento %>%</em><% } %></small><% if (conDescuento) { %><s class="ficha__antes"><%= precio(p.precio) %></s><% } %><b><%= precio(p.precioFinal) %></b></div>
-      <div class="precios-jw__mayor"><small>Precio por caja<% if (ahorro) { %> <em>-<%= ahorro %>%</em><% } %></small><b><%= precio(p.precioMayor) %></b></div>
     </div>
-    <p class="ficha__mayor-aviso"><%- ico("caja") %><span>Llevando <strong>6 o más botellas</strong> (iguales o surtidas) pagás <strong>todo al precio por caja</strong>.</span></p>
     <div class="ficha__precio-extra">
       <span class="apagado">Pagás por transferencia bancaria</span>
     </div>

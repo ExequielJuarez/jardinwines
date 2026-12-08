@@ -57,8 +57,7 @@
     contadorCarrito(r.cantidad);
     btn.textContent = "✓ Agregado";
     setTimeout(() => (btn.textContent = texto), 1400);
-    const falta = r.resumen.faltaMayorista;
-    toast(falta ? `Agregado. Sumá ${falta} ${falta === 1 ? "botella" : "botellas"} más para precio por caja` : "¡Agregado! Ya tenés precio por caja");
+    toast("¡Agregado al carrito!");
   });
 })();
 

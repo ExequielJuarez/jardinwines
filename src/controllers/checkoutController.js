@@ -127,21 +127,15 @@ module.exports = {
       return res.redirect(resumen.items.length ? "/checkout/datos" : "/carrito");
     }
 
-    // Por transferencia el comprobante es obligatorio
-    if (resumen.medioPago === "transferencia" && (req.errorComprobante || !req.file)) {
-      comprobantes.descartar(req.file);
-      return renderPago(res, {
-        resumen, datos, status: 422,
-        errorComprobante: req.errorComprobante || "Adjuntá el comprobante de la transferencia para confirmar la compra",
-      });
-    }
+    // Ya no se pide comprobante ni se muestran datos bancarios: el negocio
+    // contacta al cliente por WhatsApp para coordinar el pago
+    comprobantes.descartar(req.file);
 
     let pedido;
     try {
-      pedido = await pedidos.crearDesdeCarrito(resumen, { ...datos, comprobante: req.file?.filename || null }, req.session.usuarioLogueado);
+      pedido = await pedidos.crearDesdeCarrito(resumen, { ...datos, comprobante: null }, req.session.usuarioLogueado);
     } catch (error) {
-      comprobantes.descartar(req.file);
-      if (!error.sinStock) throw error;
+        if (!error.sinStock) throw error;
       req.session.flash = `${error.message}. Revisá tu carrito.`;
       return res.redirect("/carrito");
     }
@@ -153,7 +147,7 @@ module.exports = {
     recordarPedido(req, pedido.numero);
 
     if (pedido.medioPago === "transferencia") {
-      req.session.flash = `¡Gracias! Recibimos tu pedido #${pedido.numero} y el comprobante. Te avisamos cuando confirmemos el pago.`;
+      req.session.flash = `¡Gracias! Recibimos tu pedido #${pedido.numero}. Te contactamos por WhatsApp.`;
       return res.redirect(`/pedido/${pedido.numero}`);
     }
 

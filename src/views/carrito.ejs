@@ -14,14 +14,6 @@
   <% } else { %>
   <div class="carrito">
     <div class="carrito__lista">
-      <%# Barra del precio por caja (desde 6 botellas, iguales o surtidas) %>
-      <div class="envio-barra <%= r.mayorista ? 'envio-barra--ok' : '' %>" id="envioBarra">
-        <p id="envioTexto">
-          <% if (r.mayorista) { %>✓ <strong>¡Precio por caja activado!</strong> Ahorrás <strong><%= precio(r.ahorroMayorista) %></strong><% } else { %>Sumá <strong><%= r.faltaMayorista %> <%= r.faltaMayorista === 1 ? 'botella' : 'botellas' %></strong> más (iguales o surtidas) para pagar <strong>precio por caja</strong><% } %>
-        </p>
-        <div class="envio-barra__riel"><span id="envioProgreso" style="width: <%= Math.min(100, r.cantidad / r.mayoristaDesde * 100) %>%"></span></div>
-      </div>
-
       <ul class="items" id="items">
         <% r.items.forEach((i) => { const p = i.producto; %>
           <li class="item" data-clave="<%= i.clave %>">
@@ -33,7 +25,7 @@
                 <% if (i.talle && i.color) { %> · <% } %>
                 <% if (i.color) { %><%= i.color %><% } %>
               </p>
-              <span class="item__unitario" data-unitario><% if (i.precioUnitario < i.precioMinorista) { %><s><%= precio(i.precioMinorista) %></s> <% } %><%= precio(i.precioUnitario) %> c/u<% if (r.mayorista) { %> · por caja<% } %></span>
+              <span class="item__unitario" data-unitario><% if (i.precioUnitario < i.precioMinorista) { %><s><%= precio(i.precioMinorista) %></s> <% } %><%= precio(i.precioUnitario) %> c/u</span>
               <div class="item__acciones">
                 <div class="cantidad cantidad--chica">
                   <button type="button" data-menos aria-label="Menos">−</button>
@@ -83,7 +75,7 @@
 
       <dl class="totales">
         <div id="filaMinorista" <%= r.ahorroMayorista ? '' : 'hidden' %>><dt>Precio por unidad</dt><dd><s data-r="subtotalMinorista"><%= precio(r.subtotalMinorista) %></s></dd></div>
-        <div><dt>Subtotal<%= r.mayorista ? ' por caja' : '' %></dt><dd data-r="subtotal"><%= precio(r.subtotal) %></dd></div>
+        <div><dt>Subtotal</dt><dd data-r="subtotal"><%= precio(r.subtotal) %></dd></div>
         <div id="filaCupon" <%= r.descuentoCupon ? '' : 'hidden' %>><dt>Cupón</dt><dd class="resaltado">−<span data-r="descuentoCupon"><%= precio(r.descuentoCupon) %></span></dd></div>
         <div><dt>Envío</dt><dd data-r="envio"><%= r.envio === null ? 'A calcular' : (r.envio === 0 ? 'Gratis' : precio(r.envio)) %></dd></div>
         <div class="totales__total"><dt>Total</dt><dd class="precio precio--grande" data-r="total"><%= precio(r.total) %></dd></div>

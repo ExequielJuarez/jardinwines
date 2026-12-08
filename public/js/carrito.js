@@ -14,10 +14,6 @@
     fijar('[data-r="envio"]', r.envio === null ? "A calcular" : r.envio === 0 ? "Gratis" : peso(r.envio));
     fijar('[data-r="total"]', peso(r.total));
     $("#filaCupon").hidden = !r.descuentoCupon;
-    // Precio por caja desde 6 botellas
-    $("#envioProgreso").style.width = Math.min(100, (r.cantidad / r.mayoristaDesde) * 100) + "%";
-    $("#envioBarra").classList.toggle("envio-barra--ok", r.mayorista);
-    $("#envioTexto").innerHTML = r.mayorista ? `✓ <strong>¡Precio por caja activado!</strong> Ahorrás <strong>${peso(r.ahorroMayorista)}</strong>` : `Sumá <strong>${r.faltaMayorista} ${r.faltaMayorista === 1 ? "botella" : "botellas"}</strong> más (iguales o surtidas) para pagar <strong>precio por caja</strong>`;
     fijar('[data-r="subtotalMinorista"]', peso(r.subtotalMinorista));
     $("#filaMinorista").hidden = !r.ahorroMayorista;
     $("#formCp").hidden = r.entrega === "retiro" || r.envioGratis;
@@ -30,7 +26,7 @@
       fila.querySelector("input").value = i.cantidad;
       fila.querySelector("[data-subtotal]").textContent = peso(i.subtotal);
       const u = fila.querySelector("[data-unitario]");
-      if (u) u.innerHTML = (i.precioUnitario < i.precioMinorista ? `<s>${peso(i.precioMinorista)}</s> ` : "") + `${peso(i.precioUnitario)} c/u` + (r.mayorista ? " · por caja" : "");
+      if (u) u.innerHTML = (i.precioUnitario < i.precioMinorista ? `<s>${peso(i.precioMinorista)}</s> ` : "") + `${peso(i.precioUnitario)} c/u`;
     });
     // Filas que ya no están
     const claves = new Set(r.items.map((i) => i.clave));

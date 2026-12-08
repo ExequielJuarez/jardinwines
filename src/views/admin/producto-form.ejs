@@ -28,7 +28,6 @@
         <div class="campo"><label for="f-etiqueta">Etiqueta (opcional)</label><input id="f-etiqueta" name="etiqueta" value="<%= v('etiqueta') %>" maxlength="24" placeholder="Nuevo, Más vendido…"><% if (e.etiqueta) { %><span class="campo__error"><%= e.etiqueta.msg %></span><% } %></div>
         <div class="campo <%= e.stock ? 'campo--error' : '' %>"><label for="f-stock">Stock</label><input id="f-stock" name="stock" type="number" min="0" value="<%= v('stock', 0) %>"><% if (e.stock) { %><span class="campo__error"><%= e.stock.msg %></span><% } %></div>
         <div class="campo <%= e.precio ? 'campo--error' : '' %>"><label for="f-precio">Precio por unidad ($)</label><input id="f-precio" name="precio" type="number" min="1" step="any" value="<%= v('precio') %>" required><% if (e.precio) { %><span class="campo__error"><%= e.precio.msg %></span><% } %></div>
-        <div class="campo <%= e.precioMayor ? 'campo--error' : '' %>"><label for="f-precio-mayor">Precio por caja ($)</label><input id="f-precio-mayor" name="precioMayor" type="number" min="0" step="any" value="<%= v('precioMayor') %>"><% if (e.precioMayor) { %><span class="campo__error"><%= e.precioMayor.msg %></span><% } else { %><span class="campo__ayuda">Se cobra en todo el pedido desde 6 botellas (iguales o surtidas). Vacío: igual al minorista.</span><% } %></div>
         <div class="campo <%= e.costo ? 'campo--error' : '' %>"><label for="f-costo">Costo ($)</label><input id="f-costo" name="costo" type="number" min="0" step="any" value="<%= v('costo') %>" required><% if (e.costo) { %><span class="campo__error"><%= e.costo.msg %></span><% } else { %><span class="campo__ayuda" id="margenTxt">Lo que te cuesta cada unidad. Sirve para calcular la ganancia.</span><% } %></div>
       </div>
     </section>
@@ -60,7 +59,7 @@
         <div class="pf__atajos" role="group" aria-label="Descuentos rápidos">
           <% [0, 10, 15, 20, 25, 30, 50].forEach((n) => { %><button type="button" class="filtro-chip" data-descuento="<%= n %>"><%= n ? n + '%' : 'Sin descuento' %></button><% }) %>
         </div>
-        <p class="campo__ayuda" id="descuentoTxt">Con descuento, en la tienda el precio sale tachado con el nuevo al lado, y el carrito cobra con descuento (también el precio por caja).</p>
+        <p class="campo__ayuda" id="descuentoTxt">Con descuento, en la tienda el precio sale tachado con el nuevo al lado, y el carrito cobra con descuento.</p>
       </div>
     </section>
 

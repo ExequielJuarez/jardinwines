@@ -12,9 +12,9 @@ const MAX_IMAGENES = 8;
 // Valores por defecto para productos cargados sin ficha completa
 const POR_DEFECTO = {
   cuotas: 6,
-  resumen: "Llevando 6 o más botellas (iguales o surtidas) pagás el precio por caja.",
+  resumen: "",
   descripcion: ["¿Dudas sobre este vino o querés una recomendación? Escribinos por WhatsApp y te asesoramos."],
-  destacados: ["Precio por caja desde 6 botellas surtidas", "Envíos a domicilio en San Miguel de Tucumán", "Retiro en Junín 12, San Miguel de Tucumán"],
+  destacados: ["Envíos a domicilio en San Miguel de Tucumán", "Retiro en Junín 12, San Miguel de Tucumán"],
 };
 
 // Precio con el descuento aplicado (redondeado a pesos)

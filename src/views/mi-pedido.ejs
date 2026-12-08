@@ -4,10 +4,6 @@
   const precio = (n) => formatoPrecio(n).replace(',00', '');
   const p = pedido;
   const primerNombre = String(p.cliente).split(' ')[0];
-  const esTransferencia = p.medioPago === 'transferencia';
-  const esperaTransferencia = esTransferencia && p.estado === 'pendiente' && p.pagoEstado !== 'aprobado';
-  // Ya mandó el comprobante: solo falta que el negocio verifique el pago
-  const verificando = esperaTransferencia && Boolean(p.comprobante);
 
   // El cliente no ve el estado del pedido (pago, envío): solo el agradecimiento y que lo contactamos por WhatsApp
   const cancelado = p.estado === 'cancelado';
@@ -35,20 +31,6 @@
 
   <div class="detalle-grilla">
     <div class="detalle-col">
-      <% if (esperaTransferencia && !verificando) { %>
-        <section class="caja-transferencia">
-          <h2 class="titulo">Datos para transferir</h2>
-          <p>Importe a transferir: <strong class="precio" data-copiar-valor="<%= Number(p.total).toFixed(2).replace('.', ',') %>"><%= precio(p.total) %></strong></p>
-          <dl class="datos-banco">
-            <div><dt>Alias</dt><dd data-copiar-valor="<%= transferencia.alias %>"><%= transferencia.alias %></dd><button type="button" class="enlace" data-copiar>Copiar</button></div>
-            <div><dt>CBU / CVU</dt><dd data-copiar-valor="<%= transferencia.cbu %>"><%= transferencia.cbu %></dd><button type="button" class="enlace" data-copiar>Copiar</button></div>
-            <div><dt>Titular</dt><dd><%= transferencia.titular %></dd></div>
-            <div><dt>Banco</dt><dd><%= transferencia.banco %></dd></div>
-          </dl>
-          <p class="apagado">Poné <strong class="texto-papel">#<%= p.numero %></strong> en el concepto y mandanos el comprobante por WhatsApp<% if (tienda.whatsapp) { %> (<a class="enlace" href="<%= tienda.whatsapp %>" target="_blank" rel="noopener">abrir chat</a>)<% } %>. Reservamos tu pedido por <%= venceHoras %> hs.</p>
-        </section>
-      <% } %>
-
       <section class="caja">
         <h2 class="caja__titulo">Productos</h2>
         <ul class="mini-items mini-items--grande">

@@ -11,7 +11,7 @@ const COSTO_ENVIO = 6500;
 const DESCUENTO_TRANSFERENCIA = 0;
 const MAX_POR_ITEM = 20;
 const CUOTAS = 6;
-// Desde esta cantidad de unidades (iguales o surtidas) todo el pedido va a precio por caja
+// La oferta "precio por caja" ya no existe: todo se cobra al precio por unidad
 const MAYORISTA_DESDE = 6;
 
 function obtener(session) {
@@ -126,7 +126,7 @@ async function resumen(session) {
   carrito.items = carrito.items.filter((i) => porId.has(i.id));
 
   const unidades = carrito.items.reduce((acc, i) => acc + i.cantidad, 0);
-  const mayorista = unidades >= MAYORISTA_DESDE;
+  const mayorista = false; // sin precio por caja
   const items = carrito.items.map((i) => {
     const producto = porId.get(i.id);
     const precioMinorista = Number(producto.precio);
@@ -157,9 +157,9 @@ async function resumen(session) {
     // Precio por caja
     mayorista,
     mayoristaDesde: MAYORISTA_DESDE,
-    faltaMayorista: Math.max(0, MAYORISTA_DESDE - unidades),
+    faltaMayorista: 0,
     subtotalMinorista,
-    ahorroMayorista: subtotalMinorista - subtotal,
+    ahorroMayorista: 0,
     cupon,
     descuentoCupon,
     medioPago: "transferencia",

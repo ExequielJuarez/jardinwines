@@ -9,11 +9,11 @@
 %>
 
 <%# ─────── Banner del club (el mismo del inicio; los textos se editan en src/data/club.js) ─────── %>
-<%- include('partials/club-banner', { club, link: '#suscribirse', h1: true }) %>
+<%- include('partials/club-banner', { club, link: '#comunidad', h1: true }) %>
 
 <div class="club">
   <%# ─────── Mucho más que una suscripción ─────── %>
-  <section class="contenedor club-comunidad" aria-labelledby="club-comunidad">
+  <section class="contenedor club-comunidad" id="comunidad" aria-labelledby="club-comunidad">
     <div class="club-comunidad__txt">
       <p class="club-pre">Comunidad Jardín Wines</p>
       <h2 class="club-h2" id="club-comunidad"><%= club.comunidad.titulo %></h2>

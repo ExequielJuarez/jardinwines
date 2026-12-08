@@ -228,3 +228,6 @@
   .club-incluye__lista { grid-template-columns: 1fr; gap: 9px; }
   .club-incluye__lista li { justify-content: flex-start; gap: 14px; min-height: 0; padding: 11px 22px; text-align: left; font-size: 14.5px; }
 }
+
+/* "Quiero ser socio" lleva a "Mucho más que una suscripción": que no quede tapada por el encabezado */
+.club-comunidad { scroll-margin-top: calc(var(--alto-header, 140px) + 10px); }

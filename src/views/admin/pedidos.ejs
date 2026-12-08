@@ -3,7 +3,23 @@
 <%
   const precio = (n) => formatoPrecio(n).replace(',00', '');
   const nombres = { pendiente: 'Pendientes', pagado: 'Pagados', enviado: 'Enviados', entregado: 'Entregados', cancelado: 'Cancelados', sin_pagar: 'Sin pagar' };
-  const pestañas = [['', 'Todos', total]].concat(estados.map((e) => [e, nombres[e], conteo[e]]), [['sin_pagar', 'Sin pagar', conteo.sin_pagar]]);
+  // Los empleados solo manejan Pendiente y Pagado; las otras pestañas aparecen solo si hay pedidos en ese estado
+  const pestañas = [['', 'Todos', total]].concat(estados.map((e) => [e, nombres[e], conteo[e]]), [['sin_pagar', 'Sin pagar', conteo.sin_pagar]])
+    .filter(([k, , c]) => ['', 'pendiente', 'pagado'].includes(k) || c > 0 || filtros.estado === k);
+  const ESTADOS_ADMIN = ['pendiente', 'pagado'];
+  // WhatsApp al cliente con el pedido ya escrito (si el número no tiene código de país, se asume Argentina)
+  const wsp = (n) => { let x = String(n || '').replace(/[^0-9]/g, ''); if (!x) return ''; if (!x.startsWith('54')) x = '549' + x.replace(/^0/, ''); return 'https://wa.me/' + x; };
+  const wspPedido = (p) => {
+    const link = wsp(p.telefono);
+    if (!link) return '';
+    const lineas = [
+      `¡Hola ${String(p.cliente).split(' ')[0]}! Te escribimos de Jardín Wines por tu pedido #${p.numero}:`,
+      ...p.items.map((i) => `• ${i.cantidad} × ${i.nombre} — ${precio(i.precio * i.cantidad)}`),
+      `Total: ${precio(p.total)}`,
+      p.entrega === 'retiro' ? 'Entrega: retiro en el local' : `Envío a: ${p.calle} ${p.altura}, ${p.ciudad}`,
+    ];
+    return link + '?text=' + encodeURIComponent(lineas.join('\n'));
+  };
 %>
 <div class="adm-cab"><div><p class="etiqueta-seccion">Ventas</p><h1 class="adm-titulo titulo">Pedidos</h1></div>
   <button type="button" class="btn" id="abrirVentaLocal">+ Venta en el local</button></div>
@@ -72,8 +88,9 @@
         <footer class="pedido__pie">
           <label class="pedido__estado"><span class="campo__label">Estado del pedido</span>
             <select class="adm-select" data-estado aria-label="Estado del pedido #<%= p.numero %>">
-              <% estados.forEach((e) => { %><option value="<%= e %>" <%= p.estado === e ? 'selected' : '' %>><%= e.charAt(0).toUpperCase() + e.slice(1) %></option><% }) %>
+              <% ESTADOS_ADMIN.concat(ESTADOS_ADMIN.includes(p.estado) ? [] : [p.estado]).forEach((e) => { %><option value="<%= e %>" <%= p.estado === e ? 'selected' : '' %>><%= e.charAt(0).toUpperCase() + e.slice(1) %></option><% }) %>
             </select></label>
+          <% if (wspPedido(p)) { %><a class="btn btn--chico pedido__wsp" href="<%= wspPedido(p) %>" target="_blank" rel="noopener">Contactar por WhatsApp</a><% } %>
           <% if (p.comprobante) { %><a class="btn btn--chico" href="/admin/pedidos/<%= p.numero %>/comprobante-pago" target="_blank" rel="noopener">Ver comprobante de pago</a><% } %>
           <a class="btn btn--linea btn--chico" href="/admin/pedidos/<%= p.numero %>/comprobante" target="_blank" rel="noopener">Imprimir pedido</a>
         </footer>

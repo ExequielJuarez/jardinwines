@@ -1,19 +1,11 @@
 // Catas (tienda): página /catas y reserva de lugares.
-// POST /catas/:id/reservar (JSON): guarda la reserva, descuenta los cupos y devuelve
-// el link de WhatsApp con el mensaje listo para enviar a la vinoteca.
+// POST /catas/:id/reservar (JSON): guarda la reserva como "pendiente", descuenta los cupos
+// y avisa en el panel. No se manda nada por WhatsApp: el negocio contacta a la persona desde el panel.
 const cataService = require("../services/cataService");
-const datosTienda = require("../helpers/tienda");
 const notificaciones = require("../services/notificacionService");
 
 const MAX_POR_HORA = 6;
 const MAX_LUGARES = 10;
-const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-
-const fechaLarga = (f) => {
-  const d = new Date(String(f).slice(0, 10) + "T12:00:00");
-  return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
-};
 
 function leer(body) {
   const d = {
@@ -63,22 +55,7 @@ module.exports = {
     req.session.reservasCatas.push(ahora);
     notificaciones.nuevaReserva(r.reserva, r.cata); // aviso en vivo en el panel
 
-    // Mensaje para la vinoteca por WhatsApp
     const { reserva, cata } = r;
-    const texto = [
-      `¡Hola Jardín Wines! Quiero confirmar mi reserva #${reserva.id} 🍷`,
-      ``,
-      `Cata: ${cata.titulo}`,
-      `Fecha: ${fechaLarga(cata.fecha)}, ${cata.hora} hs`,
-      `Lugares: ${reserva.lugares}`,
-      ``,
-      `Nombre: ${reserva.nombre} ${reserva.apellido}`,
-      `DNI: ${reserva.dni}`,
-      `WhatsApp: ${reserva.whatsapp}`,
-    ].join("\n");
-    const tienda = datosTienda();
-    const whatsapp = tienda.whatsapp ? `${tienda.whatsapp}?text=${encodeURIComponent(texto)}` : "";
-
-    res.status(201).json({ ok: true, reserva: { id: reserva.id, lugares: reserva.lugares }, whatsapp, agotada: cata.agotada });
+    res.status(201).json({ ok: true, reserva: { id: reserva.id, lugares: reserva.lugares }, agotada: cata.agotada });
   },
 };

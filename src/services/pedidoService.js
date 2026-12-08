@@ -10,6 +10,9 @@ const ESTADOS = db.Pedido.ESTADOS;
 // En el panel van aparte ("Sin pagar") y no cuentan como pendientes ni como ventas.
 const SIN_PAGAR = { medioPago: "tarjeta", estado: "pendiente", pagoEstado: { [Op.ne]: "aprobado" } };
 const NO_SIN_PAGAR = { [Op.not]: SIN_PAGAR };
+// Lo que cuenta como venta en las métricas: solo pedidos ya aprobados (pagados o más adelante).
+// Un pedido pendiente no suma hasta que el admin lo marca como pagado.
+const VENDIDOS = ["pagado", "enviado", "entregado"];
 
 function plano(p) {
   const x = p.get({ plain: true });
@@ -62,7 +65,7 @@ async function pendientes() {
 // Cambia el estado de un pedido y mantiene el stock al día:
 //   · al CANCELAR se devuelven al stock las unidades del pedido
 //   · al REACTIVAR un cancelado se vuelven a descontar (si alcanza el stock)
-// Las métricas no cuentan los cancelados, así que la venta sale sola de las estadísticas.
+// Las métricas solo cuentan pedidos pagados, así que un cancelado sale solo de las estadísticas.
 // Devuelve { pedido, stockMovido } o lanza un error con .mensaje si no se puede.
 async function cambiarEstado(id, estado) {
   if (!ESTADOS.includes(estado)) return null;
@@ -352,11 +355,11 @@ async function metricas(dias = 30) {
 
   const [validos, anteriores] = await Promise.all([
     db.Pedido.findAll({
-      where: { creado_en: { [Op.gte]: desde }, estado: { [Op.ne]: "cancelado" }, ...NO_SIN_PAGAR },
+      where: { creado_en: { [Op.gte]: desde }, estado: VENDIDOS },
       include: [{ association: "items" }],
     }),
     db.Pedido.findAll({
-      where: { creado_en: { [Op.gte]: antesDesde, [Op.lt]: desde }, estado: { [Op.ne]: "cancelado" }, ...NO_SIN_PAGAR },
+      where: { creado_en: { [Op.gte]: antesDesde, [Op.lt]: desde }, estado: VENDIDOS },
       attributes: ["ganancia"],
       raw: true,
     }),
@@ -414,7 +417,7 @@ async function metricas(dias = 30) {
 async function ventasDeProducto(id) {
   const filas = await db.PedidoItem.findAll({
     where: { productoId: id },
-    include: [{ association: "pedido", attributes: ["id", "creado_en", "estado"], where: { estado: { [Op.ne]: "cancelado" }, ...NO_SIN_PAGAR } }],
+    include: [{ association: "pedido", attributes: ["id", "creado_en", "estado"], where: { estado: VENDIDOS } }],
     order: [[{ model: db.Pedido, as: "pedido" }, "creado_en", "DESC"]],
   });
   const ventas = filas.map((f) => {

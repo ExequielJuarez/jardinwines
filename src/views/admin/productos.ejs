@@ -7,7 +7,7 @@
 </div>
 
 <section class="kpis kpis--3">
-  <article class="kpi"><span class="kpi__t">Unidades en stock</span><strong class="kpi__n" data-resumen="unidades"><%= stockResumen.unidades %></strong><small>a precio de venta <span data-resumen="valorVenta"><%= formatoCompacto(stockResumen.valorVenta) %></span></small></article>
+  <article class="kpi"><span class="kpi__t">Unidades en stock</span><strong class="kpi__n" data-resumen="unidades"><%= stockResumen.unidades %></strong></article>
   <a class="kpi kpi--link" href="/admin/productos?stock=bajo"><span class="kpi__t">Stock bajo (≤ <%= STOCK_BAJO %>)</span><strong class="kpi__n" data-resumen="bajo"><%= stockResumen.bajo.length %></strong><small>productos por reponer</small></a>
   <a class="kpi kpi--link" href="/admin/productos?stock=sin"><span class="kpi__t">Sin stock</span><strong class="kpi__n" data-resumen="sin"><%= stockResumen.sinStock.length %></strong><small>agotados</small></a>
 </section>
@@ -48,7 +48,12 @@
             </div>
             <span class="estado <%= p.stock === 0 ? 'estado--cancelado' : (p.stock <= STOCK_BAJO ? 'estado--alerta' : 'estado--ok') %> stock-estado" data-stock-estado><%= p.stock === 0 ? 'Sin stock' : (p.stock <= STOCK_BAJO ? 'Bajo' : 'OK') %></span>
           </td>
-          <td class="num"><a class="btn btn--linea btn--chico" href="/admin/productos/<%= p.id %>/editar">Editar</a></td>
+          <td class="num adm-prod__acciones">
+            <a class="btn btn--linea btn--chico" href="/admin/productos/<%= p.id %>/editar">Editar</a>
+            <form action="/admin/productos/<%= p.id %>?_method=DELETE" method="POST" data-confirmar="<%= `¿Eliminar "${p.nombre}"? Esta acción no se puede deshacer.` %>">
+              <button class="btn btn--peligro btn--chico">Eliminar</button>
+            </form>
+          </td>
         </tr>
       <% }) %>
       <% if (!lista.length) { %><tr><td colspan="8" class="apagado" style="text-align:center;padding:40px">No hay productos con esos filtros.</td></tr><% } %>

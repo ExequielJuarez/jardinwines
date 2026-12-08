@@ -7,6 +7,9 @@
   const cuando = `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]} · ${cata.hora} hs`;
   // Link de WhatsApp a la persona (si escribió el número sin código de país, se asume Argentina)
   const wsp = (n) => { let x = String(n).replace(/\D/g, ''); if (!x.startsWith('54')) x = '549' + x.replace(/^0/, ''); return 'https://wa.me/' + x; };
+  // Mensaje ya escrito para contactar a la persona por su reserva
+  const wspReserva = (r) => wsp(r.whatsapp) + '?text=' + encodeURIComponent(`¡Hola ${r.nombre}! Te escribimos de Jardín Wines por tu reserva #${r.id} para "${cata.titulo}" (${cuando}), ${r.lugares} ${r.lugares === 1 ? 'lugar' : 'lugares'}.`);
+  const ESTADOS = { pendiente: ['Pendiente', 'estado--alerta'], confirmada: ['Confirmada', 'estado--ok'], cancelada: ['Cancelada', ''] };
 %>
 <nav class="migas" style="padding:0"><a href="/admin/catas">Catas</a><span>/</span><span aria-current="page">Reservas</span></nav>
 <div class="adm-cab">
@@ -19,6 +22,7 @@
 
 <div class="adm-res__resumen">
   <div><strong><%= totales.lugares %></strong><span>lugares reservados</span></div>
+  <div><strong><%= totales.pendientes %></strong><span>pendientes de confirmar</span></div>
   <div><strong><%= cata.cupos %></strong><span>cupos libres</span></div>
   <div><strong><%= totales.reservas %></strong><span><%= totales.reservas === 1 ? 'reserva' : 'reservas' %></span></div>
   <div><strong><%= precioCorto(totales.lugares * cata.precio) %></strong><span>a cobrar (<%= precioCorto(cata.precio) %> c/u)</span></div>
@@ -39,13 +43,29 @@
             <td data-titulo="WhatsApp"><a class="enlace" href="<%= wsp(r.whatsapp) %>" target="_blank" rel="noopener"><%= r.whatsapp %></a></td>
             <td data-titulo="Lugares"><%= r.lugares %></td>
             <td data-titulo="Reservó"><%= formatoFecha(r.fecha, true) %></td>
-            <td data-titulo="Estado"><span class="estado <%= r.estado === 'confirmada' ? 'estado--ok' : '' %>"><%= r.estado === 'confirmada' ? 'Confirmada' : 'Cancelada' %></span></td>
+            <td data-titulo="Estado"><span class="estado <%= ESTADOS[r.estado][1] %>"><%= ESTADOS[r.estado][0] %></span></td>
             <td class="adm-res__acciones">
-              <form action="/admin/reservas-catas/<%= r.id %>?_method=PATCH" method="POST" <% if (r.estado === 'confirmada') { %>data-confirmar="<%= `¿Cancelar la reserva de ${r.nombre}? Se liberan ${r.lugares} ${r.lugares === 1 ? 'lugar' : 'lugares'}.` %>"<% } %>>
-                <input type="hidden" name="estado" value="<%= r.estado === 'confirmada' ? 'cancelada' : 'confirmada' %>">
-                <input type="hidden" name="cata" value="<%= cata.id %>">
-                <button class="btn btn--chico <%= r.estado === 'confirmada' ? 'btn--peligro' : 'btn--linea' %>"><%= r.estado === 'confirmada' ? 'Cancelar' : 'Volver a confirmar' %></button>
-              </form>
+              <a class="btn btn--chico adm-res__wsp" href="<%= wspReserva(r) %>" target="_blank" rel="noopener">WhatsApp</a>
+              <% if (r.estado === 'pendiente') { %>
+                <form action="/admin/reservas-catas/<%= r.id %>?_method=PATCH" method="POST">
+                  <input type="hidden" name="estado" value="confirmada">
+                  <input type="hidden" name="cata" value="<%= cata.id %>">
+                  <button class="btn btn--chico btn--volt">Confirmar</button>
+                </form>
+              <% } %>
+              <% if (r.estado !== 'cancelada') { %>
+                <form action="/admin/reservas-catas/<%= r.id %>?_method=PATCH" method="POST" data-confirmar="<%= `¿Cancelar la reserva de ${r.nombre}? Se liberan ${r.lugares} ${r.lugares === 1 ? 'lugar' : 'lugares'}.` %>">
+                  <input type="hidden" name="estado" value="cancelada">
+                  <input type="hidden" name="cata" value="<%= cata.id %>">
+                  <button class="btn btn--chico btn--peligro">Cancelar</button>
+                </form>
+              <% } else { %>
+                <form action="/admin/reservas-catas/<%= r.id %>?_method=PATCH" method="POST">
+                  <input type="hidden" name="estado" value="pendiente">
+                  <input type="hidden" name="cata" value="<%= cata.id %>">
+                  <button class="btn btn--chico btn--linea">Reactivar</button>
+                </form>
+              <% } %>
             </td>
           </tr>
         <% }) %>

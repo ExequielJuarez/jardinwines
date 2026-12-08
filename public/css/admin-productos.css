@@ -10,3 +10,7 @@ a.kpi--link:hover { border-color: var(--volt); transform: translate(-3px, -3px);
 .stock-ctl input::-webkit-outer-spin-button, .stock-ctl input::-webkit-inner-spin-button { appearance: none; margin: 0; }
 .stock-estado { margin-left: 8px; }
 @media (max-width: 700px) { .kpis--3 { grid-template-columns: 1fr; } }
+
+/* Acciones de cada producto: Editar y Eliminar */
+.adm-prod__acciones { white-space: nowrap; }
+.adm-prod__acciones form { display: inline-block; margin: 0 0 0 4px; }

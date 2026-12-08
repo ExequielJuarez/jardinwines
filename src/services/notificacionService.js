@@ -120,11 +120,12 @@ async function marcarSeccionLeida(seccion) {
 }
 
 async function listar(limite = 15) {
-  const [filas, noLeidas] = await Promise.all([
+  const [filas, noLeidas, secciones] = await Promise.all([
     db.Notificacion.findAll({ order: [["creado_en", "DESC"], ["id", "DESC"]], limit: limite }),
     db.Notificacion.count({ where: { leida: false } }),
+    porSeccion(),
   ]);
-  return { notificaciones: filas.map(plano), noLeidas };
+  return { notificaciones: filas.map(plano), noLeidas, secciones };
 }
 
 async function noLeidas() {

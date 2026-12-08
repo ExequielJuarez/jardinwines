@@ -112,7 +112,15 @@ module.exports = {
     const cataId = String(req.body.cata || "").replace(/\D/g, "");
     if (r.error === "sinLugar") req.session.flash = "No quedan cupos para volver a confirmar esa reserva.";
     else if (r.error) req.session.flash = "No se pudo actualizar la reserva.";
-    else req.session.flash = `Reserva de ${r.reserva.nombre} ${r.reserva.apellido} ${r.reserva.estado === "cancelada" ? "cancelada: se liberaron " + r.reserva.lugares + (r.reserva.lugares === 1 ? " lugar" : " lugares") : "confirmada otra vez"}.`;
+    else {
+      const { nombre, apellido, lugares, estado } = r.reserva;
+      const que = {
+        confirmada: "confirmada",
+        cancelada: `cancelada: se liberaron ${lugares} ${lugares === 1 ? "lugar" : "lugares"}`,
+        pendiente: "reactivada (queda pendiente)",
+      }[estado];
+      req.session.flash = `Reserva de ${nombre} ${apellido} ${que}.`;
+    }
     res.redirect(cataId ? `/admin/catas/${cataId}/reservas` : "/admin/catas");
   },
 

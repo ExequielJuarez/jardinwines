@@ -15,7 +15,7 @@
 .adm-cata-form__foto[hidden] { display: none; }
 
 /* Reservas de una cata */
-.adm-res__resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.adm-res__resumen { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
 .adm-res__resumen > div { display: grid; gap: 2px; padding: 16px 18px; background: #fff; border-radius: 14px; }
 .adm-res__resumen strong { font-size: 24px; color: var(--papel, #2b161c); }
 .adm-res__resumen span { font-size: 12.5px; color: var(--apagado); }
@@ -42,3 +42,10 @@
   .adm-top, .adm-cab__acciones, .migas, .adm-res__acciones, .toast, .whatsapp { display: none !important; }
   .adm-res__tabla th:last-child { display: none; }
 }
+
+/* Reservas: botón para escribirle a la persona por WhatsApp */
+.adm-res__acciones { white-space: nowrap; }
+.adm-res__acciones > a, .adm-res__acciones form { display: inline-block; margin: 2px 0 2px 4px; vertical-align: top; }
+@media (max-width: 760px) { .adm-res__acciones { white-space: normal; } .adm-res__acciones > a, .adm-res__acciones form { margin: 2px 4px 2px 0; } }
+.adm-res__wsp { background: #25a35a; border-color: #25a35a; color: #fff; }
+.adm-res__wsp:hover { background: #1e8a4c; border-color: #1e8a4c; color: #fff; }

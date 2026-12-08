@@ -63,9 +63,9 @@ async function datosProducto(d) {
 
 const datosCata = (d) => ({ fecha: d.fecha, hora: d.hora, sommelier: d.sommelier || null, bodegas: d.bodegas || null, cupos: d.cupos });
 
-// Lugares confirmados de una cata
+// Lugares ocupados de una cata (reservas pendientes y confirmadas)
 async function reservados(cataId, t) {
-  const n = await db.CataReserva.sum("lugares", { where: { cataId, estado: "confirmada" }, transaction: t });
+  const n = await db.CataReserva.sum("lugares", { where: { cataId, estado: ["pendiente", "confirmada"] }, transaction: t });
   return Number(n) || 0;
 }
 
@@ -96,7 +96,8 @@ async function eliminar(id) {
 }
 
 // ── Reservas (formulario "Reservar mi lugar") ────────────────
-// Reserva lugares en una cata: descuenta los cupos en la misma transacción,
+// Reserva lugares en una cata (queda "pendiente" hasta que la confirma el admin):
+// descuenta los cupos en la misma transacción,
 // así dos personas no pueden quedarse con el último lugar.
 // Devuelve { reserva, cata } o { error: "agotada" | "sinLugar" | "pasada" | "noExiste", quedan }
 async function reservar(cataId, { nombre, apellido, dni, whatsapp, lugares }) {
@@ -108,7 +109,7 @@ async function reservar(cataId, { nombre, apellido, dni, whatsapp, lugares }) {
     if (!producto || producto.stock <= 0) return { error: "agotada" };
     if (producto.stock < lugares) return { error: "sinLugar", quedan: producto.stock };
     await producto.update({ stock: producto.stock - lugares }, { transaction: t });
-    const reserva = await db.CataReserva.create({ cataId: cata.id, nombre, apellido, dni, whatsapp, lugares }, { transaction: t });
+    const reserva = await db.CataReserva.create({ cataId: cata.id, nombre, apellido, dni, whatsapp, lugares, estado: "pendiente" }, { transaction: t });
     return { reserva: reserva.get({ plain: true }) };
   }).then(async (r) => (r.reserva ? { ...r, cata: await obtener(cataId) } : r));
 }
@@ -124,32 +125,46 @@ async function reservas(cataId) {
   if (!cata) return null;
   const filas = await db.CataReserva.findAll({ where: { cataId: cata.id }, order: [["id", "DESC"]] });
   const lista = filas.map(planoReserva);
-  const confirmadas = lista.filter((r) => r.estado === "confirmada");
-  return { cata, lista, totales: { reservas: confirmadas.length, lugares: confirmadas.reduce((a, r) => a + r.lugares, 0) } };
+  // Activas = pendientes + confirmadas (las dos ocupan lugares)
+  const activas = lista.filter((r) => r.estado !== "cancelada");
+  const pendientes = lista.filter((r) => r.estado === "pendiente");
+  return {
+    cata,
+    lista,
+    totales: {
+      reservas: activas.length,
+      lugares: activas.reduce((a, r) => a + r.lugares, 0),
+      pendientes: pendientes.length,
+      lugaresConfirmados: lista.filter((r) => r.estado === "confirmada").reduce((a, r) => a + r.lugares, 0),
+    },
+  };
 }
 
-// Lugares reservados (confirmados) por cata: { [cataId]: n }
+// Lugares ocupados (reservas pendientes y confirmadas) por cata: { [cataId]: n }
 async function lugaresReservados() {
   const filas = await db.CataReserva.findAll({
     attributes: ["cataId", [db.sequelize.fn("SUM", db.sequelize.col("lugares")), "lugares"]],
-    where: { estado: "confirmada" },
+    where: { estado: ["pendiente", "confirmada"] },
     group: ["cataId"],
     raw: true,
   });
   return Object.fromEntries(filas.map((f) => [f.cataId, Number(f.lugares)]));
 }
 
-// Cancelar / volver a confirmar una reserva: devuelve o vuelve a tomar los lugares
+// Confirmar, cancelar o volver a pendiente una reserva.
+// Cancelar devuelve los lugares; sacarla de "cancelada" los vuelve a tomar (si quedan).
 async function cambiarEstadoReserva(id, estado) {
-  if (!["confirmada", "cancelada"].includes(estado)) return { error: "estado" };
+  if (!["pendiente", "confirmada", "cancelada"].includes(estado)) return { error: "estado" };
   return db.sequelize.transaction(async (t) => {
     const r = await db.CataReserva.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
     if (!r) return { error: "noExiste" };
     if (r.estado === estado) return { reserva: planoReserva(r) };
     const cata = await db.Cata.findByPk(r.cataId, { transaction: t });
     const producto = await db.Producto.findByPk(cata.productoId, { transaction: t, lock: t.LOCK.UPDATE });
-    if (estado === "confirmada" && producto.stock < r.lugares) return { error: "sinLugar", reserva: planoReserva(r) };
-    await producto.update({ stock: producto.stock + (estado === "cancelada" ? r.lugares : -r.lugares) }, { transaction: t });
+    const libera = estado === "cancelada";
+    const toma = r.estado === "cancelada";
+    if (toma && producto.stock < r.lugares) return { error: "sinLugar", reserva: planoReserva(r) };
+    if (libera || toma) await producto.update({ stock: producto.stock + (libera ? r.lugares : -r.lugares) }, { transaction: t });
     await r.update({ estado }, { transaction: t });
     return { reserva: planoReserva(r) };
   });

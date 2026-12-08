@@ -221,6 +221,13 @@ module.exports = async function actualizarBase() {
     console.log("   + tabla cata_reservas");
   }
 
+  // Reservas de catas: estado "pendiente" (la reserva queda pendiente hasta que el admin la confirma)
+  const { estado: estadoReserva } = await qi.describeTable("cata_reservas");
+  if (estadoReserva && !/pendiente/i.test(estadoReserva.type)) {
+    await qi.sequelize.query("ALTER TABLE cata_reservas MODIFY estado ENUM('pendiente', 'confirmada', 'cancelada') NOT NULL DEFAULT 'pendiente'");
+    console.log("   + estado pendiente en cata_reservas");
+  }
+
   // catas.cupos: límite total (antes solo existía el stock de la entrada)
   const columnasCatas = await qi.describeTable("catas");
   if (!columnasCatas.cupos) {

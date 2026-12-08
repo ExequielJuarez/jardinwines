@@ -46,15 +46,14 @@
       </div>
 
       <p class="reserva__aviso" data-r-error role="alert" hidden></p>
-      <button type="submit" class="reserva__enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/></svg><span>Enviar reserva</span></button>
-      <p class="reserva__nota">Al enviar se abre WhatsApp con tu reserva para confirmarla con nosotros.</p>
+      <button type="submit" class="reserva__enviar"><span>Enviar reserva</span></button>
+      <p class="reserva__nota">Tu reserva queda pendiente: te escribimos por WhatsApp para confirmarla.</p>
     </form>
 
     <div class="reserva__listo" data-r-listo hidden>
       <span class="reserva__ok">✓</span>
-      <h2 class="reserva__titulo">¡Reserva guardada!</h2>
-      <p>Te guardamos <strong data-r-lugares></strong>. Si WhatsApp no se abrió solo, tocá el botón para enviarnos tu reserva.</p>
-      <a class="reserva__enviar" data-r-wsp href="#" target="_blank" rel="noopener"><span>Enviar por WhatsApp</span></a>
+      <h2 class="reserva__titulo">¡Reserva recibida!</h2>
+      <p>Te guardamos <strong data-r-lugares></strong>. Tu reserva queda <strong>pendiente</strong>: en breve te escribimos por WhatsApp para confirmarla.</p>
       <button type="button" class="reserva__otra" data-cerrar-reserva>Listo</button>
     </div>
   </div>

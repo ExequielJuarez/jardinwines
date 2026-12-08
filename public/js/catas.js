@@ -73,12 +73,9 @@
       return;
     }
 
-    // Reserva guardada: se abre WhatsApp con el mensaje
+    // Reserva guardada (pendiente): el negocio la ve en el panel y contacta a la persona
     const lugares = r.reserva.lugares;
     modal.querySelector("[data-r-lugares]").textContent = `${lugares} ${lugares === 1 ? "lugar" : "lugares"}`;
-    const linkWsp = modal.querySelector("[data-r-wsp]");
-    linkWsp.href = r.whatsapp || "#";
-    linkWsp.hidden = !r.whatsapp;
     form.reset();
     form.hidden = true;
     listo.hidden = false;
@@ -87,7 +84,6 @@
       botonOrigen.textContent = "Agotada";
       botonOrigen.closest(".cata-card")?.querySelector(".cata-card__cupos")?.replaceChildren("Agotada");
     }
-    if (r.whatsapp) window.open(r.whatsapp, "_blank", "noopener");
   });
 
   // Viniendo del inicio con "Reservar mi lugar" (/catas?reservar=ID): se abre el formulario de esa cata

@@ -11,7 +11,8 @@ module.exports = (sequelize, DataTypes) => {
       dni: { type: DataTypes.STRING(8), allowNull: false },
       whatsapp: { type: DataTypes.STRING(20), allowNull: false },
       lugares: { type: DataTypes.TINYINT.UNSIGNED, allowNull: false, defaultValue: 1 },
-      estado: { type: DataTypes.ENUM("confirmada", "cancelada"), allowNull: false, defaultValue: "confirmada" },
+      // pendiente: recién hecha desde la web (ya ocupa sus lugares) · confirmada: la confirmó el admin
+      estado: { type: DataTypes.ENUM("pendiente", "confirmada", "cancelada"), allowNull: false, defaultValue: "pendiente" },
     },
     { tableName: "cata_reservas" }
   );

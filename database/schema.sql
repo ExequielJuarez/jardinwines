@@ -420,7 +420,7 @@ CREATE TABLE cata_reservas (
   dni         VARCHAR(8)        NOT NULL,
   whatsapp    VARCHAR(20)       NOT NULL,
   lugares     TINYINT UNSIGNED  NOT NULL DEFAULT 1,
-  estado      ENUM('confirmada', 'cancelada') NOT NULL DEFAULT 'confirmada',
+  estado      ENUM('pendiente', 'confirmada', 'cancelada') NOT NULL DEFAULT 'pendiente',
   creado_en   DATETIME          NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),

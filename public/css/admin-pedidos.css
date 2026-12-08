@@ -42,3 +42,7 @@
 .venta-local__pie { display: flex; justify-content: flex-end; gap: 10px; }
 @media (max-width: 560px) { .venta-local__fila { grid-template-columns: 1fr; } .venta-local__form { padding: 18px; } }
 .pedido__comp { background: #e3efe0; color: #2f5a24; }
+
+/* Botón para escribirle al cliente por WhatsApp */
+.pedido__wsp { background: #25a35a; border-color: #25a35a; color: #fff; }
+.pedido__wsp:hover { background: #1e8a4c; border-color: #1e8a4c; color: #fff; }

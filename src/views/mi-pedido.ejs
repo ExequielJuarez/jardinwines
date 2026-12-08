@@ -3,30 +3,16 @@
 <%
   const precio = (n) => formatoPrecio(n).replace(',00', '');
   const p = pedido;
-  const s = situacionPedido(p);
-  const pasos = pasosPedido(p);
   const primerNombre = String(p.cliente).split(' ')[0];
   const esTransferencia = p.medioPago === 'transferencia';
   const esperaTransferencia = esTransferencia && p.estado === 'pendiente' && p.pagoEstado !== 'aprobado';
   // Ya mandó el comprobante: solo falta que el negocio verifique el pago
   const verificando = esperaTransferencia && Boolean(p.comprobante);
 
-  let encabezado, bajada;
-  if (resultado === 'aprobado' || (resultado === null && p.pagoEstado === 'aprobado' && p.estado === 'pagado')) {
-    encabezado = `¡Gracias, ${primerNombre}!`; bajada = 'Tu pago fue aprobado y ya estamos preparando tu pedido.';
-  } else if (resultado === 'rechazado' || (p.pagoEstado === 'rechazado' && p.estado === 'pendiente')) {
-    encabezado = 'El pago no se pudo completar'; bajada = motivo || 'No se hizo ningún cobro. Podés intentar de nuevo con otra tarjeta u otro medio.';
-  } else if (verificando) {
-    encabezado = `¡Gracias, ${primerNombre}!`; bajada = 'Recibimos tu pedido y el comprobante de la transferencia. Estamos verificando el pago: te avisamos apenas lo confirmemos.';
-  } else if (esperaTransferencia) {
-    encabezado = `¡Gracias, ${primerNombre}!`; bajada = 'Tu pedido quedó reservado. Transferí el total a la cuenta de abajo y lo preparamos apenas se acredite.';
-  } else if (p.estado === 'pendiente' && p.pagoEstado === 'pendiente' && !p.pagoId && resultado !== 'pendiente') {
-    encabezado = 'Falta pagar tu pedido'; bajada = `Lo tenemos reservado por ${venceHoras} hs. Pagalo con tarjeta cuando quieras desde esta página.`;
-  } else if (resultado === 'pendiente' || (p.estado === 'pendiente' && p.pagoEstado === 'pendiente')) {
-    encabezado = 'Tu pago está en proceso'; bajada = 'Mercado Pago está revisando el pago. Te avisamos por email cuando se acredite; no hace falta que pagues de nuevo.';
-  } else {
-    encabezado = `Pedido #${p.numero}`; bajada = s.detalle;
-  }
+  // El cliente no ve el estado del pedido (pago, envío): solo el agradecimiento y que lo contactamos por WhatsApp
+  const cancelado = p.estado === 'cancelado';
+  const encabezado = cancelado ? 'Pedido cancelado' : `¡Gracias por tu compra, ${primerNombre}!`;
+  const bajada = cancelado ? 'Este pedido se canceló y no se va a cobrar. Si tenés dudas, escribinos por WhatsApp.' : 'Nos vamos a poner en contacto con vos por WhatsApp para coordinar tu pedido.';
 %>
 <section class="contenedor pagina">
   <nav class="migas" aria-label="Ruta">
@@ -39,40 +25,17 @@
     <p class="etiqueta-seccion">Pedido #<%= p.numero %> · <%= formatoFecha(p.fecha, true) %></p>
     <h1 class="pagina__titulo titulo"><%= encabezado %></h1>
     <p class="pagina__sub"><%= bajada %></p>
-    <span class="estado estado--<%= s.clave %>"><%= s.texto %></span>
   </header>
 
-  <% if (sePuedePagar || sePuedeCancelar) { %>
+  <% if (sePuedePagar) { %>
     <div class="pedido-acciones">
-      <% if (sePuedePagar) { %>
-        <form action="/pedido/<%= p.numero %>/pagar" method="POST"><button class="btn btn--volt"><%= p.pagoEstado === 'rechazado' ? 'Intentar de nuevo' : 'Pagar ahora' %> · <%= precio(p.total) %></button></form>
-      <% } %>
-      <% if (sePuedeCancelar) { %>
-        <form action="/pedido/<%= p.numero %>/cancelar" method="POST" onsubmit="return confirm('¿Cancelar este pedido?')"><button class="btn btn--linea">Cancelar pedido</button></form>
-      <% } %>
+      <form action="/pedido/<%= p.numero %>/pagar" method="POST"><button class="btn btn--volt"><%= p.pagoEstado === 'rechazado' ? 'Intentar de nuevo' : 'Pagar ahora' %> · <%= precio(p.total) %></button></form>
     </div>
-  <% } %>
-
-  <% if (p.estado !== 'cancelado') { %>
-    <ol class="linea-tiempo" aria-label="Seguimiento">
-      <% pasos.forEach((paso) => { %>
-        <li class="<%= paso.hecho ? 'hecho' : '' %> <%= paso.actual ? 'actual' : '' %>">
-          <span class="linea-tiempo__punto"></span>
-          <strong><%= paso.texto %></strong>
-          <small><%= paso.fecha && paso.hecho ? formatoFecha(paso.fecha, true) : '' %></small>
-        </li>
-      <% }) %>
-    </ol>
   <% } %>
 
   <div class="detalle-grilla">
     <div class="detalle-col">
-      <% if (verificando) { %>
-        <section class="caja-transferencia">
-          <h2 class="titulo">Comprobante recibido ✓</h2>
-          <p>Tu pedido queda <strong>pendiente</strong> hasta que verifiquemos la transferencia de <strong><%= precio(p.total) %></strong>. Si tenés dudas, escribinos por WhatsApp.</p>
-        </section>
-      <% } else if (esperaTransferencia) { %>
+      <% if (esperaTransferencia && !verificando) { %>
         <section class="caja-transferencia">
           <h2 class="titulo">Datos para transferir</h2>
           <p>Importe a transferir: <strong class="precio" data-copiar-valor="<%= Number(p.total).toFixed(2).replace('.', ',') %>"><%= precio(p.total) %></strong></p>
@@ -87,7 +50,7 @@
       <% } %>
 
       <section class="caja">
-        <h2 class="caja__titulo">Prendas</h2>
+        <h2 class="caja__titulo">Productos</h2>
         <ul class="mini-items mini-items--grande">
           <% p.items.forEach((i) => { %>
             <li>
@@ -109,7 +72,7 @@
           <div><dt>Envío</dt><dd><%= p.envio > 0 ? precio(p.envio) : 'Gratis' %></dd></div>
           <div class="totales__total"><dt>Total</dt><dd class="precio"><%= precio(p.total) %></dd></div>
         </dl>
-        <p class="apagado" style="font-size:13px"><%= p.medioPago === 'transferencia' ? 'Transferencia bancaria' : 'Tarjeta · Mercado Pago' %><%= p.pagoDetalle ? ' — ' + p.pagoDetalle : '' %></p>
+        <p class="apagado" style="font-size:13px"><%= p.medioPago === 'transferencia' ? 'Transferencia bancaria' : 'Tarjeta · Mercado Pago' %></p>
       </section>
       <section class="caja">
         <h2 class="caja__titulo"><%= p.entrega === 'retiro' ? 'Retiro en el local' : 'Envío a' %></h2>

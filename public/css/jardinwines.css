@@ -877,19 +877,7 @@ body { background: var(--marfil); }
 .cupon .btn:hover, .cupon button:hover { background: var(--bordo); }
 .resumen-lateral { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 
-/* ═══════════ Botón de tema (panel de categorías) ═══════════ */
-.jw-tema { display: flex; align-items: center; gap: 12px; width: calc(100% - 40px); margin: 4px 20px 24px; padding: 12px 14px; background: #241c1f; border: 1px solid #3a2f32; color: #eee5dc; text-align: left; transition: border-color 0.2s, background 0.2s; }
-.jw-tema:hover { border-color: var(--oro); }
-.jw-tema__muestra { display: flex; flex: none; }
-.jw-tema__muestra i { width: 18px; height: 18px; border: 1px solid rgba(255, 255, 255, 0.25); }
-.jw-tema__muestra i:first-child { background: #7d1233; }
-.jw-tema__muestra i:last-child { margin-left: -6px; background: #1b1517; }
-.jw-tema__txt { display: grid; flex: 1; line-height: 1.25; }
-.jw-tema__txt small { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #b9aaa0; }
-.jw-tema__txt b { font-family: var(--ff-titulo); font-size: 16px; font-weight: 600; color: #fff; }
-.jw-tema__cambiar { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oro); }
-
-/* ═══════════ Tema "Bordó": el diseño anterior (header bordó, fondo crema, pie bordó oscuro) ═══════════ */
+/* ═══════════ Tema "Bordó" (el único de la tienda; va fijo en <html class="tema-bordo">) (header bordó, fondo crema, pie bordó oscuro) ═══════════ */
 html.tema-bordo {
   --negro: #7d1233;
   --negro-2: #4a0a1d;
@@ -921,10 +909,9 @@ html.tema-bordo .jw-news { background: linear-gradient(100deg, var(--navy), var(
 html.tema-bordo .jw-footer__legal, html.tema-bordo .jw-footer__copy { border-top-color: rgba(255, 255, 255, 0.12); }
 html.tema-bordo .jw-side__cab { border-bottom-color: var(--oro); }
 html.tema-bordo .jw-si { border-bottom-color: rgba(255, 255, 255, 0.08); }
-html.tema-bordo .jw-si em, html.tema-bordo .jw-tema { background: rgba(255, 255, 255, 0.07); }
+html.tema-bordo .jw-si em { background: rgba(255, 255, 255, 0.07); }
 html.tema-bordo .jw-si:hover, html.tema-bordo .jw-si.on { background: rgba(255, 255, 255, 0.08); }
 html.tema-bordo .jw-si.on::before, html.tema-bordo .jw-si:hover::before { background: var(--oro); }
-html.tema-bordo .jw-tema { border-color: rgba(255, 255, 255, 0.15); }
 html.tema-bordo .resumen .btn--linea, html.tema-bordo .cp__fila button, html.tema-bordo .cupon button { background: var(--navy); }
 
 /* "Todas las categorías": al pasar el mouse solo cambia el texto a dorado (sin fondo amarillo) */

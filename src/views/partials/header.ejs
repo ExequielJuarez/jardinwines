@@ -64,7 +64,7 @@
       <%# Accesos fijos; el resto de las categorías está en "Todas las categorías" %>
       <% const boxes = cats.find(c => c.slug === 'boxes-de-regalo'); %>
       <a href="/productos" class="<%= locals.navActivo === 'productos' ? 'on' : '' %>">Todos los productos</a>
-      <a href="/promos"><%- ico("fuego") %>Promos</a>
+      <a href="/categoria/promos"><%- ico("fuego") %>Promos</a>
       <a href="/partidas-limitadas" class="<%= locals.navActivo === 'limitadas' ? 'on' : '' %>">Partidas limitadas</a>
       <% if (boxes) { %><a href="<%= boxes.url %>" class="<%= locals.navActivo === boxes.slug ? 'on' : '' %>">Boxes de regalo</a><% } %>
       <a href="/club" class="<%= locals.navActivo === 'club' ? 'on' : '' %>">Club</a>

@@ -30,8 +30,6 @@ const COLUMNAS = {
     limitada: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
     // Ingreso: lo marca el admin y sale en la sección "Ingresos" del inicio
     ingreso: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
-    // Promo: lo marca el admin y sale en "Promos de la semana" y en /promos
-    promo: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
   },
   pedido_items: {
     talle: { type: DataTypes.STRING(10) },
@@ -163,6 +161,18 @@ module.exports = async function actualizarBase() {
     const [[{ ultimo }]] = await qi.sequelize.query("SELECT COALESCE(MAX(orden), 0) AS ultimo FROM categorias");
     await qi.sequelize.query("INSERT INTO categorias (nombre, slug, orden) VALUES ('Catas', 'catas', ?)", { replacements: [ultimo + 1] });
     console.log("   + categoría Catas");
+  }
+
+  // Categoría "Promos": un producto cargado en esta categoría sale en "Promos de la semana"
+  // del inicio y en el botón Promos del menú. Va en el menú justo después de Boxes de regalo.
+  const [[promos]] = await qi.sequelize.query("SELECT id FROM categorias WHERE slug = 'promos' OR nombre = 'Promos'");
+  if (!promos) {
+    const [[boxes]] = await qi.sequelize.query("SELECT orden FROM categorias WHERE slug = 'boxes-de-regalo'");
+    const [[{ ultimo }]] = await qi.sequelize.query("SELECT COALESCE(MAX(orden), 0) AS ultimo FROM categorias");
+    const lugar = boxes ? boxes.orden + 1 : ultimo + 1;
+    await qi.sequelize.query("UPDATE categorias SET orden = orden + 1 WHERE orden >= ?", { replacements: [lugar] });
+    await qi.sequelize.query("INSERT INTO categorias (nombre, slug, orden) VALUES ('Promos', 'promos', ?)", { replacements: [lugar] });
+    console.log("   + categoría Promos");
   }
 
   // Club Wines: suscripciones desde /club (se ven en Panel → Club)

@@ -76,7 +76,6 @@ function plano(p) {
     precioMayor: conDescuento(x.precioMayor && Number(x.precioMayor) > 0 ? Math.min(Number(x.precioMayor), Number(x.precio)) : Number(x.precio), x.descuento),
     limitada: Boolean(x.limitada),
     ingreso: Boolean(x.ingreso),
-    promo: Boolean(x.promo),
     creadoEn: x.creado_en || x.creadoEn || null,
     costo: x.costo,
     stock: x.stock,
@@ -259,7 +258,6 @@ async function datosParaGuardar(datos) {
     descuento: Math.min(90, Math.max(0, parseInt(datos.descuento, 10) || 0)),
     limitada: [true, "true", "1", "on"].includes(datos.limitada),
     ingreso: [true, "true", "1", "on"].includes(datos.ingreso),
-    promo: [true, "true", "1", "on"].includes(datos.promo),
     costo: Number(datos.costo),
     stock: Math.max(0, parseInt(datos.stock, 10) || 0),
     talles: null, // los vinos no tienen talles

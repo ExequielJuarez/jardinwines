@@ -27,9 +27,6 @@ const claveValidator = require("../validations/claveValidator");
 // Las entradas de las catas son productos de la categoría "Catas": tienen su propia página (/catas)
 const cataService = require("../services/cataService");
 const noEsCata = (p) => p.categoriaSlug !== "catas";
-// Promos: marcadas como "Promo" en el panel o con descuento; primero las de más descuento
-const esPromo = (p) => p.promo || p.descuento > 0;
-const ordenPromo = (a, b) => (b.descuento || 0) - (a.descuento || 0) || b.id - a.id;
 
 // ── INICIO ─────────────────────────────────────────────────
 // Portada: boxes de regalo, promos (carrusel), próximas catas y el Club Wines
@@ -39,8 +36,8 @@ router.get("/", async (req, res) => {
   const conStock = catalogo.filter((p) => p.stock > 0);
   const conFoto = conStock.filter((p) => p.imagen);
   const esBox = (p) => /box|regalo/i.test(p.categoriaSlug || "");
-  // Promos: las que el admin marcó como "Promo" y las que tienen descuento (con stock)
-  const promos = conStock.filter(esPromo).sort(ordenPromo).slice(0, 12);
+  // Promos: los productos cargados en la categoría "Promos" (con stock), los más nuevos primero
+  const promos = conStock.filter((p) => p.categoriaSlug === "promos").sort((a, b) => b.id - a.id).slice(0, 12);
   const boxes = conStock.filter(esBox).slice(0, 4);
   // Vinos tintos (con stock y foto): los más nuevos primero
   const masNuevo = (a, b) => new Date(b.creadoEn || 0) - new Date(a.creadoEn || 0) || b.id - a.id;
@@ -178,31 +175,8 @@ const rutaController = require("../controllers/rutaController");
 router.get("/ruta-del-vino", rutaController.ver);
 router.get("/ruta-del-vino/:slug", rutaController.verUna);
 
-// ── PROMOS: productos marcados como "Promo" en el panel o con descuento ──
-router.get("/promos", async (req, res) => {
-  const [todos, menu] = await Promise.all([productoService.listar(), categoriaService.menu()]);
-  const productos = todos.filter((p) => esPromo(p) && noEsCata(p)).sort(ordenPromo);
-  res.render("catalogo", {
-    titulo: "Promos",
-    descripcion: "Promos y descuentos de la semana en Jardín Wines.",
-    estilo: "catalogo",
-    navActivo: "promos",
-    modo: "categoria",
-    busqueda: "",
-    categoria: { nombre: "Promos", slug: "promos" },
-    sinAvisoCaja: true,
-    bajada: "Las promos y descuentos de la semana. Aprovechalas mientras haya stock.",
-    productos,
-    colores: await coloresDe(productos),
-    grupo: {
-      titulo: "Categoría",
-      campo: "categoria",
-      opciones: menu
-        .map((c) => ({ valor: c.nombre, nombre: c.nombre, cantidad: productos.filter((p) => p.categoria === c.nombre).length }))
-        .filter((o) => o.cantidad > 0),
-    },
-  });
-});
+// Las promos son la categoría "Promos"
+router.get("/promos", (req, res) => res.redirect(301, "/categoria/promos"));
 
 // ── PARTIDAS LIMITADAS: vinos marcados como "partida limitada" en el panel ──
 router.get("/partidas-limitadas", async (req, res) => {

@@ -119,7 +119,6 @@ CREATE TABLE productos (
   descuento       TINYINT UNSIGNED  NOT NULL DEFAULT 0 COMMENT 'descuento en % (0 = sin descuento): el precio sale tachado y se cobra con descuento',
   limitada        TINYINT(1)        NOT NULL DEFAULT 0 COMMENT 'partida limitada (página /partidas-limitadas)',
   ingreso         TINYINT(1)        NOT NULL DEFAULT 0 COMMENT 'sale en "Ingresos" del inicio',
-  promo           TINYINT(1)        NOT NULL DEFAULT 0 COMMENT 'sale en "Promos de la semana" y en /promos',
   costo           DECIMAL(12, 2)    NOT NULL DEFAULT 0,
   stock           INT UNSIGNED      NOT NULL DEFAULT 0,
   talles          VARCHAR(80)       NULL COMMENT 'talles en venta, ej: S,M,L,XL (NULL: sin talle)',

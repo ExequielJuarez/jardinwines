@@ -8,7 +8,7 @@
   const entero = (n) => '$' + Math.floor(Number(n)).toLocaleString('es-AR');
   const centavos = (n) => String(Math.round((Number(n) % 1) * 100)).padStart(2, '0');
 %>
-<article class="tarjeta jw-card" data-id="<%= p.id %>" data-precio="<%= p.precioFinal %>" data-grupo="<%= (locals.grupoCampo === 'categoria') ? p.categoria : p.subcategoriaSlug %>" data-colores="<%= p.colores.map(c => c.valor).join(',') %>" data-talles="<%= p.talles.join(',') %>" data-stock="<%= p.stock > 0 ? 1 : 0 %>">
+<article class="tarjeta jw-card" data-id="<%= p.id %>" data-cat-orden="<%= p.categoriaOrden ?? 999 %>" data-precio="<%= p.precioFinal %>" data-grupo="<%= (locals.grupoCampo === 'categoria') ? p.categoria : p.subcategoriaSlug %>" data-colores="<%= p.colores.map(c => c.valor).join(',') %>" data-talles="<%= p.talles.join(',') %>" data-stock="<%= p.stock > 0 ? 1 : 0 %>">
   <% if (conDescuento && !agotado) { %><span class="jw-card__promo jw-card__promo--off">-<%= p.descuento %>%</span><% } else if (p.etiqueta && !agotado) { %><span class="jw-card__promo"><%= p.etiqueta %></span><% } %>
 
   <button type="button" class="jw-card__fav" data-fav="<%= p.id %>" aria-pressed="<%= esFav %>" aria-label="Guardar en favoritos">

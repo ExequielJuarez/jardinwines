@@ -151,7 +151,8 @@ router.get("/buscar", async (req, res) => {
 router.get("/insumos", (req, res) => res.redirect(301, "/productos"));
 router.get("/productos", async (req, res) => {
   const [todos, menu] = await Promise.all([productoService.listar(), categoriaService.menu()]);
-  const productos = todos.filter(noEsCata);
+  // Primero los vinos (orden de las categorías del menú) y, dentro de cada una, lo más nuevo
+  const productos = todos.filter(noEsCata).sort((a, b) => a.categoriaOrden - b.categoriaOrden || b.id - a.id);
   res.render("catalogo", {
     titulo: "Todos los productos",
     estilo: "catalogo",

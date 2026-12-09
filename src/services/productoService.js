@@ -31,7 +31,7 @@ const listaDeTalles = (v) => {
 };
 
 const incluir = [
-  { association: "categoria", attributes: ["id", "nombre", "slug"] },
+  { association: "categoria", attributes: ["id", "nombre", "slug", "orden"] },
   { association: "color", attributes: ["id", "valor", "nombre", "hex"] },
   { association: "imagenes", attributes: ["id", "ruta", "orden"] },
   { association: "colores", attributes: ["id", "valor", "nombre", "hex"], through: { attributes: ["orden"] } },
@@ -59,6 +59,8 @@ function plano(p) {
     categoriaId: x.categoriaId,
     categoria: x.categoria?.nombre || "",
     categoriaSlug: x.categoria?.slug || "",
+    // Orden de la categoría en el menú (vinos tintos primero): lo usa "Recomendados" del catálogo
+    categoriaOrden: x.categoria?.orden ?? 999,
     subcategoriaId: x.subcategoriaId || null,
     subcategoria: x.subcategoria?.nombre || "",
     subcategoriaSlug: x.subcategoria?.slug || "",

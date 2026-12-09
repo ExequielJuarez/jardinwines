@@ -10,7 +10,7 @@
   const panel = $("#panelFiltros");
   const fondo = $("#panelFondo");
   const abrirBtn = $("#abrirFiltros");
-  const estado = { grupo: $(".filtro-chip.activo")?.dataset.grupo || "", tallas: new Set(), colores: new Set(), min: null, max: null, stock: false, orden: "novedad" };
+  const estado = { grupo: $(".filtro-chip.activo")?.dataset.grupo || "", tallas: new Set(), colores: new Set(), min: null, max: null, stock: false, orden: $("#orden")?.value || "novedad" };
   const original = tarjetas.map((t, i) => ({ t, i }));
   // Se muestran de a POR_PAGINA; "Mostrar más" suma otra tanda
   const POR_PAGINA = 36;
@@ -44,6 +44,8 @@
     tarjetas.forEach((t) => { const ok = cumple(t); t.dataset.ok = ok ? 1 : 0; if (ok) visibles++; });
     // Orden
     const por = {
+      // Recomendados: por categoría como en el menú (vinos primero) y, dentro de cada una, lo más nuevo
+      recomendado: (a, b) => a.t.dataset.catOrden - b.t.dataset.catOrden || b.t.dataset.id - a.t.dataset.id,
       novedad: (a, b) => b.t.dataset.id - a.t.dataset.id,
       "precio-asc": (a, b) => a.t.dataset.precio - b.t.dataset.precio,
       "precio-desc": (a, b) => b.t.dataset.precio - a.t.dataset.precio,

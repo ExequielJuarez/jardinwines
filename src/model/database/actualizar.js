@@ -30,6 +30,8 @@ const COLUMNAS = {
     limitada: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
     // Ingreso: lo marca el admin y sale en la sección "Ingresos" del inicio
     ingreso: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+    // Promo: lo marca el admin y sale en "Promos de la semana" y en /promos
+    promo: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
   },
   pedido_items: {
     talle: { type: DataTypes.STRING(10) },

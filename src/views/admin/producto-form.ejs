@@ -49,6 +49,14 @@
     </section>
 
     <section class="panel">
+      <header class="panel__cab"><h2>Promo</h2><span class="apagado">Opcional</span></header>
+      <label class="tilde pf__limitada">
+        <input type="checkbox" name="promo" value="1" <%= [true, 'true', '1', 'on'].includes(v('promo')) ? 'checked' : '' %>>
+        <span>Está en <strong>promo</strong>. Sale en <strong>Promos de la semana</strong> del inicio y en la página <a href="/promos" target="_blank" rel="noopener" class="enlace-suave">Promos ↗</a>. Usá la <strong>Etiqueta</strong> (arriba) para el cartelito, por ejemplo "2x1" o "3x2", o cargá un descuento acá abajo. Destildalo cuando termine la promo.</span>
+      </label>
+    </section>
+
+    <section class="panel">
       <header class="panel__cab"><h2>Descuento</h2><span class="apagado">Opcional</span></header>
       <div class="pf__descuento">
         <div class="campo <%= e.descuento ? 'campo--error' : '' %>">

@@ -148,7 +148,7 @@ async function resumen(session) {
   const envioGratis = subtotal >= ENVIO_GRATIS_DESDE;
   let envio = null; // null = todavía sin calcular
   if (envioGratis || entrega === "retiro") envio = 0;
-  else if (carrito.codigoPostal) envio = COSTO_ENVIO;
+  else envio = COSTO_ENVIO;
 
   return {
     items,

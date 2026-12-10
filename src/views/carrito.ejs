@@ -49,11 +49,6 @@
         <legend>Cómo lo recibís</legend>
         <label class="opcion"><input type="radio" name="entrega" value="domicilio" <%= r.entrega === 'domicilio' ? 'checked' : '' %>><span><strong>Envío a domicilio</strong><small>En San Miguel de Tucumán y alrededores</small></span></label>
         <label class="opcion"><input type="radio" name="entrega" value="retiro" <%= r.entrega === 'retiro' ? 'checked' : '' %>><span><strong>Retiro en el local</strong><small><%= tienda.direccion %> · Gratis</small></span></label>
-        <form class="cp" id="formCp" <%= r.entrega === 'retiro' || r.envioGratis ? 'hidden' : '' %>>
-          <label class="campo"><span class="campo__label">Código postal</span>
-            <span class="cp__fila"><input type="text" id="cp" inputmode="numeric" maxlength="4" placeholder="4000" value="<%= r.codigoPostal || '' %>"><button type="submit" class="btn btn--linea btn--chico">Calcular</button></span>
-          </label>
-        </form>
       </fieldset>
 
       <fieldset class="resumen__bloque">

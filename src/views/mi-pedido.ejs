@@ -62,7 +62,7 @@
           <p><%= tienda.direccion %></p><p class="apagado"><%= tienda.horarios %></p>
         <% } else { %>
           <p><%= p.calle %> <%= p.altura %><%= p.piso ? ', ' + p.piso : '' %></p>
-          <p class="apagado"><%= p.ciudad %>, <%= p.provincia %> (<%= p.codigoPostal %>)</p>
+          <p class="apagado"><%= p.ciudad %>, <%= p.provincia %><%= p.codigoPostal ? ' (' + p.codigoPostal + ')' : '' %></p>
         <% } %>
         <p class="apagado" style="margin-top:10px"><%= p.cliente %> · <%= p.email %></p>
       </section>

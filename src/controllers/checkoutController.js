@@ -90,9 +90,8 @@ module.exports = {
       return render(res, { req, resumen, datos, errores: resultado.mapped(), status: 422 });
     }
 
-    // La entrega y el código postal también impactan en el costo del envío
+    // La entrega también impacta en el costo del envío
     carrito.fijarEntrega(req.session, datos.entrega);
-    if (datos.entrega === "domicilio") carrito.fijarCodigoPostal(req.session, datos.codigoPostal);
 
     req.session.checkout = { datos };
     // Con sesión iniciada, la primera vez queda guardada la dirección en la cuenta

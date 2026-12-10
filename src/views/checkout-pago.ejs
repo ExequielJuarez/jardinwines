@@ -31,7 +31,7 @@
           <div>
             <span><%= datos.entrega === 'retiro' ? 'Retiro' : 'Envío a' %></span>
             <% if (datos.entrega === 'retiro') { %><strong>Retiro en el local</strong><small><%= tienda.horarios %></small>
-            <% } else { %><strong><%= datos.calle %> <%= datos.numero %><%= datos.piso ? ', ' + datos.piso : '' %></strong><small><%= datos.ciudad %>, <%= datos.provincia %> (<%= datos.codigoPostal %>)</small><% } %>
+            <% } else { %><strong><%= datos.calle %> <%= datos.numero %><%= datos.piso ? ', ' + datos.piso : '' %></strong><small><%= datos.ciudad %>, <%= datos.provincia %></small><% } %>
           </div>
           <a href="/checkout/datos" class="enlace">Editar</a>
         </div>

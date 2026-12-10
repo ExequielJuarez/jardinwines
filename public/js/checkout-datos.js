@@ -14,9 +14,9 @@
   $$('input[name="entrega"], input[name="facturacion"]').forEach((i) => i.addEventListener("change", sync));
   sync();
 
-  // Solo números en DNI, código postal y CUIT
+  // Solo números en DNI y CUIT
   const soloNum = (sel, extra = "") => $(sel)?.addEventListener("input", (e) => (e.target.value = e.target.value.replace(new RegExp(`[^0-9${extra}]`, "g"), "")));
-  soloNum("#c-dni"); soloNum("#c-codigoPostal"); soloNum("#c-cuit", "-");
+  soloNum("#c-dni"); soloNum("#c-cuit", "-");
 
   // El aviso de error se va apenas el cliente corrige el campo
   form.addEventListener("input", (e) => e.target.closest(".campo--error")?.classList.remove("campo--error"));
@@ -25,7 +25,7 @@
   form.addEventListener("submit", (e) => {
     $$(".campo--error", form).forEach((c) => c.classList.remove("campo--error"));
     const retiro = form.entrega.value === "retiro";
-    const obligatorios = ["email", "nombre", "apellido", "telefono", "dni"].concat(retiro ? [] : ["calle", "numero", "codigoPostal", "ciudad", "provincia"]);
+    const obligatorios = ["email", "nombre", "apellido", "telefono", "dni"].concat(retiro ? [] : ["calle", "numero", "ciudad", "provincia"]);
     const vacios = obligatorios.filter((n) => !form[n].value.trim());
     if (vacios.length) {
       e.preventDefault();

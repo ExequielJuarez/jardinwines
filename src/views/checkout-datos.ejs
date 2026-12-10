@@ -33,7 +33,6 @@
           <%- include('partials/campo', { nombre: 'calle', etiqueta: 'Calle', valor: v('calle'), errores: e, atributos: 'autocomplete="address-line1"' }) %>
           <%- include('partials/campo', { nombre: 'numero', etiqueta: 'Altura', valor: v('numero'), errores: e, atributos: 'maxlength="6" placeholder="1234 o S/N"' }) %>
           <%- include('partials/campo', { nombre: 'piso', etiqueta: 'Piso / depto (opcional)', valor: v('piso'), errores: e }) %>
-          <%- include('partials/campo', { nombre: 'codigoPostal', etiqueta: 'Código postal', valor: v('codigoPostal'), errores: e, atributos: 'inputmode="numeric" maxlength="4" placeholder="4200" autocomplete="postal-code"' }) %>
           <%- include('partials/campo', { nombre: 'ciudad', etiqueta: 'Ciudad / localidad', valor: v('ciudad'), errores: e, atributos: 'autocomplete="address-level2"' }) %>
           <div class="campo <%= e.provincia ? 'campo--error' : '' %>">
             <label for="c-provincia">Provincia</label>

@@ -16,7 +16,6 @@
     $("#filaCupon").hidden = !r.descuentoCupon;
     fijar('[data-r="subtotalMinorista"]', peso(r.subtotalMinorista));
     $("#filaMinorista").hidden = !r.ahorroMayorista;
-    $("#formCp").hidden = r.entrega === "retiro" || r.envioGratis;
     $("#formCupon").hidden = !!r.cupon;
     $("#cuponActivo").hidden = !r.cupon;
     if (r.cupon) { $("#cuponCodigo").textContent = r.cupon.codigo; $("#cuponDesc").textContent = r.cupon.descripcion; }
@@ -57,14 +56,9 @@
   });
   $("#vaciarCarrito").addEventListener("click", () => { if (confirm("¿Vaciar el carrito?")) accion("/carrito", "DELETE"); });
 
-  // Entrega, código postal y medio de pago
+  // Entrega y medio de pago
   $$('input[name="entrega"]').forEach((i) => i.addEventListener("change", () => accion("/carrito/entrega", "POST", { entrega: i.value })));
   $$('input[name="medio"]').forEach((i) => i.addEventListener("change", () => accion("/carrito/medio-pago", "POST", { medio: i.value })));
-  $("#formCp").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const r = await accion("/carrito/envio", "POST", { codigoPostal: $("#cp").value.trim() });
-    if (r) toast("Envío calculado");
-  });
 
   // Cupón
   $("#formCupon").addEventListener("submit", async (e) => {

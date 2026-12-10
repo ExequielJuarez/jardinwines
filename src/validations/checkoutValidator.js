@@ -33,11 +33,6 @@ module.exports = [
     .matches(/^(\d{1,6}|S\/N)$/i)
     .withMessage("Ingresá la altura (o S/N)"),
   body("piso").optional({ values: "falsy" }).trim().isLength({ max: 20 }),
-  body("codigoPostal")
-    .if(esDomicilio)
-    .trim()
-    .matches(/^\d{4}$/)
-    .withMessage("El código postal tiene 4 números"),
   body("ciudad").if(esDomicilio).trim().notEmpty().withMessage("Ingresá la ciudad o localidad"),
   body("provincia").if(esDomicilio).isIn(provincias).withMessage("Elegí una provincia"),
   body("notas")

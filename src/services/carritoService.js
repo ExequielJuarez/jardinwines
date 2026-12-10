@@ -135,20 +135,35 @@ async function resumen(session) {
     return { ...i, producto, precioMinorista, precioUnitario, subtotal: precioUnitario * i.cantidad };
   });
 
+  // Promos por cantidad (2da al 50%, 3x2): se cuentan las unidades del mismo producto
+  const unidadesPorId = new Map();
+  items.forEach((i) => unidadesPorId.set(i.id, (unidadesPorId.get(i.id) || 0) + i.cantidad));
+  const yaContado = new Set();
+  items.forEach((i) => {
+    i.descuentoPromo = 0;
+    i.promoTexto = i.producto.promoTexto;
+    const promo = productoService.PROMOS[i.producto.promo];
+    if (!promo || yaContado.has(i.id)) return;
+    yaContado.add(i.id);
+    i.descuentoPromo = Math.round(Math.floor(unidadesPorId.get(i.id) / promo.cada) * i.precioUnitario * promo.gratis);
+  });
+  const descuentoPromo = items.reduce((acc, i) => acc + i.descuentoPromo, 0);
+
   const subtotal = items.reduce((acc, i) => acc + i.subtotal, 0);
+  // Lo que queda después de las promos: sobre eso se aplican cupón y envío gratis
+  const conPromo = subtotal - descuentoPromo;
   const subtotalMinorista = items.reduce((acc, i) => acc + i.precioMinorista * i.cantidad, 0);
   const cuponDb = await buscarCupon(carrito.cupon);
   if (!cuponDb) carrito.cupon = null;
   const cupon = cuponDb ? { codigo: cuponDb.codigo, descripcion: cuponDb.descripcion, porcentaje: Number(cuponDb.porcentaje) } : null;
-  const descuentoCupon = cupon ? Math.round(subtotal * cupon.porcentaje) : 0;
+  const descuentoCupon = cupon ? Math.round(conPromo * cupon.porcentaje) : 0;
   const descuentoPago =
-    carrito.medioPago === "transferencia" ? Math.round((subtotal - descuentoCupon) * DESCUENTO_TRANSFERENCIA) : 0;
+    carrito.medioPago === "transferencia" ? Math.round((conPromo - descuentoCupon) * DESCUENTO_TRANSFERENCIA) : 0;
 
   const entrega = carrito.entrega || "domicilio";
-  const envioGratis = subtotal >= ENVIO_GRATIS_DESDE;
-  let envio = null; // null = todavía sin calcular
-  if (envioGratis || entrega === "retiro") envio = 0;
-  else envio = COSTO_ENVIO;
+  const envioGratis = conPromo >= ENVIO_GRATIS_DESDE;
+  // El envío no se cobra en la web: el total es solo el precio de los productos
+  const envio = 0;
 
   return {
     items,
@@ -160,6 +175,7 @@ async function resumen(session) {
     faltaMayorista: 0,
     subtotalMinorista,
     ahorroMayorista: 0,
+    descuentoPromo,
     cupon,
     descuentoCupon,
     medioPago: "transferencia",
@@ -170,9 +186,9 @@ async function resumen(session) {
     envio,
     envioGratis,
     envioGratisDesde: ENVIO_GRATIS_DESDE,
-    faltaEnvioGratis: Math.max(0, ENVIO_GRATIS_DESDE - subtotal),
-    progresoEnvio: Math.min(100, Math.round((subtotal / ENVIO_GRATIS_DESDE) * 100)),
-    total: subtotal - descuentoCupon - descuentoPago + (envio || 0),
+    faltaEnvioGratis: Math.max(0, ENVIO_GRATIS_DESDE - conPromo),
+    progresoEnvio: Math.min(100, Math.round((conPromo / ENVIO_GRATIS_DESDE) * 100)),
+    total: conPromo - descuentoCupon - descuentoPago + (envio || 0),
     cuotas: CUOTAS,
   };
 }

@@ -43,3 +43,6 @@
 .pf__atajos { display: flex; flex-wrap: wrap; gap: 8px; }
 .pf__atajos .filtro-chip { cursor: pointer; }
 #descuentoTxt strong { color: var(--volt); }
+
+/* Promo: opciones en fila */
+.pf__promos { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 10px; }

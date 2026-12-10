@@ -49,6 +49,16 @@
     </section>
 
     <section class="panel">
+      <header class="panel__cab"><h2>Promo</h2><span class="apagado">Opcional</span></header>
+      <div class="pf__promos" role="radiogroup" aria-label="Promo">
+        <% [['', 'Sin promo'], ['2x50', '2da al 50%'], ['3x2', '3x2']].forEach(([valor, texto]) => { %>
+          <label class="tilde"><input type="radio" name="promo" value="<%= valor %>" <%= (v('promo') || '') === valor ? 'checked' : '' %>><span><%= texto %></span></label>
+        <% }) %>
+      </div>
+      <p class="campo__ayuda">Sale el cartelito en la tarjeta del producto y el carrito descuenta solo: con <strong>2da al 50%</strong> cada 2 unidades una sale a mitad de precio; con <strong>3x2</strong> cada 3 unidades una es gratis.</p>
+    </section>
+
+    <section class="panel">
       <header class="panel__cab"><h2>Descuento</h2><span class="apagado">Opcional</span></header>
       <div class="pf__descuento">
         <div class="campo <%= e.descuento ? 'campo--error' : '' %>">

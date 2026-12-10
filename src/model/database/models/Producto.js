@@ -16,6 +16,8 @@ module.exports = (sequelize, DataTypes) => {
       limitada: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
       // Ingreso: lo marca el admin; sale en la sección "Ingresos" del inicio
       ingreso: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+      // Promo por cantidad: "2x50" (2da al 50%) o "3x2" (NULL: sin promo)
+      promo: { type: DataTypes.STRING(8), field: "oferta" },
       costo: { type: DataTypes.DECIMAL(12, 2), allowNull: false, defaultValue: 0, validate: { min: 0 } },
       stock: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 },
       talles: DataTypes.STRING(80), // "S,M,L,XL" (vacío: prenda sin talle, ej. una gorra)

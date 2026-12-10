@@ -11,9 +11,10 @@
     fijar('[data-r="cantidad"]', r.cantidad);
     fijar('[data-r="subtotal"]', peso(r.subtotal));
     fijar('[data-r="descuentoCupon"]', peso(r.descuentoCupon));
-    fijar('[data-r="envio"]', r.envio === null ? "A calcular" : r.envio === 0 ? "Gratis" : peso(r.envio));
     fijar('[data-r="total"]', peso(r.total));
     $("#filaCupon").hidden = !r.descuentoCupon;
+    fijar('[data-r="descuentoPromo"]', peso(r.descuentoPromo));
+    $("#filaPromo").hidden = !r.descuentoPromo;
     fijar('[data-r="subtotalMinorista"]', peso(r.subtotalMinorista));
     $("#filaMinorista").hidden = !r.ahorroMayorista;
     $("#formCupon").hidden = !!r.cupon;
@@ -25,6 +26,8 @@
       fila.querySelector("input").value = i.cantidad;
       fila.querySelector("[data-subtotal]").textContent = peso(i.subtotal);
       const u = fila.querySelector("[data-unitario]");
+      const pr = fila.querySelector("[data-promo]");
+      if (pr) { pr.hidden = !i.descuentoPromo; pr.textContent = i.descuentoPromo ? `${i.promoTexto} · −${peso(i.descuentoPromo)}` : ""; }
       if (u) u.innerHTML = (i.precioUnitario < i.precioMinorista ? `<s>${peso(i.precioMinorista)}</s> ` : "") + `${peso(i.precioUnitario)} c/u`;
     });
     // Filas que ya no están

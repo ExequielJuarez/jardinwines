@@ -18,7 +18,7 @@
   <dl class="comp__totales">
     <div><dt>Subtotal</dt><dd><%= precio(p.subtotal) %></dd></div>
     <% if (p.descuento > 0) { %><div><dt>Descuentos<%= p.cuponCodigo ? ' (' + p.cuponCodigo + ')' : '' %></dt><dd>−<%= precio(p.descuento) %></dd></div><% } %>
-    <div><dt>Envío</dt><dd><%= p.envio > 0 ? precio(p.envio) : 'Gratis' %></dd></div>
+    <% if (p.envio > 0) { %><div><dt>Envío</dt><dd><%= precio(p.envio) %></dd></div><% } %>
     <div class="comp__total"><dt>Total</dt><dd><%= precio(p.total) %></dd></div>
   </dl>
   <p class="comp__pie">Documento no válido como factura. Gracias por tu compra · <%= tienda.usuario %></p>

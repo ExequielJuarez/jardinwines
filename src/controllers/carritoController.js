@@ -10,7 +10,7 @@ async function responder(req, res, extra = {}) {
     resumen: {
       ...r,
       // La vista solo necesita estos datos de cada item
-      items: r.items.map((i) => ({ clave: i.clave, cantidad: i.cantidad, subtotal: i.subtotal, precioUnitario: i.precioUnitario, precioMinorista: i.precioMinorista })),
+      items: r.items.map((i) => ({ clave: i.clave, cantidad: i.cantidad, subtotal: i.subtotal, precioUnitario: i.precioUnitario, precioMinorista: i.precioMinorista, descuentoPromo: i.descuentoPromo, promoTexto: i.promoTexto })),
     },
     ...extra,
   });

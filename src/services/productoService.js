@@ -8,6 +8,12 @@ const db = require("../model/database/models");
 
 const STOCK_BAJO = 5;
 const MAX_IMAGENES = 8;
+// Promos por cantidad del mismo producto
+//   cada: cada cuántas unidades se aplica · gratis: qué parte de una unidad se descuenta
+const PROMOS = {
+  "2x50": { texto: "2da al 50%", cada: 2, gratis: 0.5 },
+  "3x2": { texto: "3x2", cada: 3, gratis: 1 },
+};
 
 // Valores por defecto para productos cargados sin ficha completa
 const POR_DEFECTO = {
@@ -76,6 +82,8 @@ function plano(p) {
     precioMayor: conDescuento(x.precioMayor && Number(x.precioMayor) > 0 ? Math.min(Number(x.precioMayor), Number(x.precio)) : Number(x.precio), x.descuento),
     limitada: Boolean(x.limitada),
     ingreso: Boolean(x.ingreso),
+    promo: PROMOS[x.promo] ? x.promo : null,
+    promoTexto: PROMOS[x.promo]?.texto || null,
     creadoEn: x.creado_en || x.creadoEn || null,
     costo: x.costo,
     stock: x.stock,
@@ -258,6 +266,7 @@ async function datosParaGuardar(datos) {
     descuento: Math.min(90, Math.max(0, parseInt(datos.descuento, 10) || 0)),
     limitada: [true, "true", "1", "on"].includes(datos.limitada),
     ingreso: [true, "true", "1", "on"].includes(datos.ingreso),
+    promo: PROMOS[datos.promo] ? datos.promo : null,
     costo: Number(datos.costo),
     stock: Math.max(0, parseInt(datos.stock, 10) || 0),
     talles: null, // los vinos no tienen talles
@@ -355,6 +364,7 @@ async function ajustarStock(id, { cambio, valor }) {
 }
 
 module.exports = {
+  PROMOS,
   STOCK_BAJO,
   MAX_IMAGENES,
   contarImagenes,

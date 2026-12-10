@@ -26,6 +26,7 @@
                 <% if (i.color) { %><%= i.color %><% } %>
               </p>
               <span class="item__unitario" data-unitario><% if (i.precioUnitario < i.precioMinorista) { %><s><%= precio(i.precioMinorista) %></s> <% } %><%= precio(i.precioUnitario) %> c/u</span>
+              <span class="item__promo" data-promo <%= i.descuentoPromo ? '' : 'hidden' %>><%= i.promoTexto %> · −<%= precio(i.descuentoPromo) %></span>
               <div class="item__acciones">
                 <div class="cantidad cantidad--chica">
                   <button type="button" data-menos aria-label="Menos">−</button>
@@ -71,8 +72,8 @@
       <dl class="totales">
         <div id="filaMinorista" <%= r.ahorroMayorista ? '' : 'hidden' %>><dt>Precio por unidad</dt><dd><s data-r="subtotalMinorista"><%= precio(r.subtotalMinorista) %></s></dd></div>
         <div><dt>Subtotal</dt><dd data-r="subtotal"><%= precio(r.subtotal) %></dd></div>
+        <div id="filaPromo" <%= r.descuentoPromo ? '' : 'hidden' %>><dt>Promos</dt><dd class="resaltado">−<span data-r="descuentoPromo"><%= precio(r.descuentoPromo) %></span></dd></div>
         <div id="filaCupon" <%= r.descuentoCupon ? '' : 'hidden' %>><dt>Cupón</dt><dd class="resaltado">−<span data-r="descuentoCupon"><%= precio(r.descuentoCupon) %></span></dd></div>
-        <div><dt>Envío</dt><dd data-r="envio"><%= r.envio === null ? 'A calcular' : (r.envio === 0 ? 'Gratis' : precio(r.envio)) %></dd></div>
         <div class="totales__total"><dt>Total</dt><dd class="precio precio--grande" data-r="total"><%= precio(r.total) %></dd></div>
       </dl>
 

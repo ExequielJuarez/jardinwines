@@ -29,7 +29,7 @@
       </ol>
     <% } %>
     <div class="galeria__principal" id="galeriaPrincipal">
-      <% if (p.etiqueta && !agotado) { %><span class="chip galeria__chip"><%= p.etiqueta %></span><% } %>
+      <% if ((p.promoTexto || p.etiqueta) && !agotado) { %><span class="chip galeria__chip"><%= p.promoTexto || p.etiqueta %></span><% } %>
       <% if (p.imagenes[0]) { %><img id="fotoPrincipal" src="<%= p.imagenes[0].ruta %>" alt="<%= p.nombre %>" fetchpriority="high"><% } %>
       <% if (agotado) { %><span class="tarjeta__agotado">Agotado</span><% } %>
     </div>

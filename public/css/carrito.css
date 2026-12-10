@@ -65,3 +65,6 @@
 /* El resumen no se ensancha más que la pantalla (los fieldset por defecto no se achican) */
 .resumen { grid-template-columns: minmax(0, 1fr); }
 .resumen > *, .resumen fieldset { min-width: 0; }
+
+/* Promo aplicada (2da al 50%, 3x2) */
+.item__promo { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--bordo, #7d1233); }

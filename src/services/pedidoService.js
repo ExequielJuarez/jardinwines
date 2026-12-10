@@ -144,7 +144,7 @@ async function crearDesdeCarrito(resumen, datos, usuario) {
     }
 
     const costo = resumen.items.reduce((acc, i) => acc + i.producto.costo * i.cantidad, 0);
-    const descuento = resumen.descuentoCupon + resumen.descuentoPago;
+    const descuento = (resumen.descuentoPromo || 0) + resumen.descuentoCupon + resumen.descuentoPago;
     const domicilio = datos.entrega === "domicilio";
 
     const pedido = await db.Pedido.create(

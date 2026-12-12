@@ -28,33 +28,29 @@
   <article class="kpi"><span class="kpi__t">Stock en tienda</span><strong class="kpi__n"><%= stock.unidades %></strong><small>unidades en la tienda</small></article>
 </section>
 
-<% if (visitas.horas.length) {
-  const maxVis = Math.max(1, ...visitas.horas.map((h) => h.personas));
+<% if (visitas.serie.length) {
+  const maxVis = Math.max(1, ...visitas.serie.map((d) => d.personas));
   const topeVis = Math.max(4, Math.ceil(maxVis / 4) * 4);
-  const totalDia = visitas.horas.reduce((a, h) => a + h.personas, 0);
-  const pico = visitas.horas.reduce((a, h) => (h.personas > a.personas ? h : a), visitas.horas[0]);
-  const hh = (h) => String(h).padStart(2, '0');
+  const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const etiqueta = (f) => Number(f.slice(8, 10)) + ' ' + meses[Number(f.slice(5, 7)) - 1];
+  const mejor = visitas.serie.reduce((a, d) => (d.personas > a.personas ? d : a), visitas.serie[0]);
 %>
 <section class="adm-grafico">
   <article class="panel">
-    <header class="panel__cab">
-      <h2>Visitas por hora</h2>
-      <div class="adm-rango" role="group" aria-label="Día">
-        <% [['hoy', 'Hoy'], ['ayer', 'Ayer']].forEach(([v, t]) => { %><a href="/admin?dias=<%= m.dias %>&visitas=<%= v %>" class="filtro-chip <%= visitas.dia === v ? 'activo' : '' %>"><%= t %></a><% }) %>
-      </div>
-    </header>
-    <p class="vis-hora__bajada">Hora de Argentina · <strong><%= totalDia %></strong> <%= totalDia === 1 ? 'persona' : 'personas' %> <%= visitas.dia %><% if (pico.personas) { %> · la hora con más visitas fue de <strong><%= hh(pico.hora) %> a <%= hh((pico.hora + 1) % 24) %> hs</strong><% } %></p>
-    <div class="grafico grafico--visitas" role="img" aria-label="Gráfico de visitas por hora">
+    <header class="panel__cab"><h2>Visitas por día</h2><span class="apagado" data-actualizado>Actualizado a las <%= visitas.actualizado %> hs</span></header>
+    <p class="vis-dia__bajada"><strong><%= visitas.personas.toLocaleString('es-AR') %></strong> personas en los últimos <%= m.dias %> días · <strong><%= visitas.hoy %></strong> hoy<% if (mejor.personas) { %> · el día con más visitas fue el <strong><%= etiqueta(mejor.fecha) %></strong> (<%= mejor.personas %>)<% } %></p>
+    <div class="grafico grafico--visitas" role="img" aria-label="Gráfico de visitas por día">
       <div class="grafico__ejes">
         <% [1, 0.75, 0.5, 0.25, 0].forEach(f => { %><span style="bottom: <%= f * 100 %>%"><%= Math.round(topeVis * f) %></span><% }) %>
       </div>
-      <% if (!totalDia) { %><p class="grafico__vacio">Todavía no hay visitas <%= visitas.dia %>.</p><% } %>
-      <div class="grafico__barras" style="--n: 24">
-        <% visitas.horas.forEach((h) => { const futura = visitas.horaActual !== null && h.hora > visitas.horaActual; %>
-          <div class="barra <%= h.hora === visitas.horaActual ? 'barra--ahora' : '' %> <%= futura ? 'barra--futura' : '' %>" tabindex="0">
-            <div class="barra__pila"><span class="barra__ing" style="height: <%= (h.personas / topeVis) * 100 %>%"></span></div>
-            <small class="<%= h.hora % 6 === 0 ? 'barra__eti--movil' : '' %>" data-corta="<%= hh(h.hora) %>"><%= h.hora % 3 === 0 ? hh(h.hora) + ' hs' : '' %></small>
-            <span class="barra__tip"><strong><%= hh(h.hora) %> a <%= hh((h.hora + 1) % 24) %> hs</strong><%= h.personas %> <%= h.personas === 1 ? 'persona' : 'personas' %> · <%= h.paginas %> <%= h.paginas === 1 ? 'página' : 'páginas' %></span>
+      <% if (!visitas.personas) { %><p class="grafico__vacio">Todavía no hay visitas en este período.</p><% } %>
+      <div class="grafico__barras" style="--n: <%= visitas.serie.length %>">
+        <% visitas.serie.forEach((d, i) => { const ultimo = i === visitas.serie.length - 1; %>
+          <div class="barra <%= ultimo ? 'barra--hoy' : '' %>" tabindex="0">
+            <div class="barra__pila"><span class="barra__ing" style="height: <%= (d.personas / topeVis) * 100 %>%"></span></div>
+            <% const pasoMovil = Math.max(1, Math.ceil(visitas.serie.length / 6)); %>
+            <small class="<%= i % pasoMovil === 0 ? 'barra__eti--movil' : '' %>" data-corta="<%= Number(d.fecha.slice(8, 10)) + '/' + Number(d.fecha.slice(5, 7)) %>"><%= visitas.serie.length > 14 ? (i % 2 ? '' : Number(d.fecha.slice(8, 10))) : etiqueta(d.fecha) %></small>
+            <span class="barra__tip"><strong><%= ultimo ? 'Hoy' : etiqueta(d.fecha) %></strong><%= d.personas %> <%= d.personas === 1 ? 'persona' : 'personas' %> · <%= d.paginas %> <%= d.paginas === 1 ? 'página' : 'páginas' %></span>
           </div>
         <% }) %>
       </div>

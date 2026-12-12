@@ -77,7 +77,7 @@ module.exports = {
       pedidoService.metricas(dias),
       productoService.resumenStock(),
       pedidoService.listar({ limite: 6 }),
-      visitaService.resumen(dias, req.query.visitas === "ayer" ? "ayer" : "hoy").catch(() => ({ personas: 0, paginas: 0, hoy: 0, dia: "hoy", horaActual: null, horas: [] })),
+      visitaService.resumen(dias).catch(() => ({ personas: 0, paginas: 0, hoy: 0, serie: [], actualizado: "" })),
     ]);
     res.render(
       "admin/dashboard",

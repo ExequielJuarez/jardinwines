@@ -364,12 +364,4 @@ module.exports = async function actualizarBase() {
   personas INT UNSIGNED NOT NULL DEFAULT 0,
   paginas  INT UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
-  // Visitas por hora (hora de Argentina, 0 a 23)
-  await qi.sequelize.query(`CREATE TABLE IF NOT EXISTS visitas_hora (
-  fecha    DATE             NOT NULL,
-  hora     TINYINT UNSIGNED NOT NULL,
-  personas INT UNSIGNED     NOT NULL DEFAULT 0,
-  paginas  INT UNSIGNED     NOT NULL DEFAULT 0,
-  PRIMARY KEY (fecha, hora)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
 };

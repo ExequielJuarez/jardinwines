@@ -12,3 +12,6 @@
     else boton.remove();
   });
 })();
+
+// Resumen: se recarga solo cada hora para que las visitas (y lo demás) estén al día
+setTimeout(() => location.reload(), 60 * 60 * 1000);

@@ -23,3 +23,7 @@
   .grafico__ejes span::after { left: 40px; }
   .barra__tip { min-width: 120px; font-size: 11px; }
 }
+
+/* Resumen con visitas: 3 tarjetas */
+.kpis.kpis--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .kpis.kpis--3 { grid-template-columns: 1fr; } }

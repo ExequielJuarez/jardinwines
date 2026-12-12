@@ -111,6 +111,9 @@ app.use(async (req, res, next) => {
   next();
 });
 
+// Cuenta las visitas a la tienda (sale en el resumen del panel)
+app.use(require("./services/visitaService").registrar);
+
 app.use("/admin", adminRouter);
 app.use("/", indexRouter);
 

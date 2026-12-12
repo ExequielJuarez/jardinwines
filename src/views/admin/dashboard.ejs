@@ -22,7 +22,8 @@
   <a href="/admin/pedidos?estado=pendiente" class="aviso aviso--info adm-alerta"><strong><%= m.pendientes %></strong> <%= m.pendientes === 1 ? 'pedido espera' : 'pedidos esperan' %> tu atención → Ver pedidos</a>
 <% } %>
 
-<section class="kpis kpis--2">
+<section class="kpis kpis--3">
+  <article class="kpi"><span class="kpi__t">Visitas</span><strong class="kpi__n"><%= visitas.personas.toLocaleString('es-AR') %></strong><small>personas en <%= m.dias %> días · <strong><%= visitas.hoy %></strong> hoy · <%= visitas.paginas.toLocaleString('es-AR') %> páginas vistas</small></article>
   <article class="kpi"><span class="kpi__t">Ingresos</span><strong class="kpi__n"><%= formatoCompacto(m.ingresos) %></strong><small><%= m.pedidos %> pedidos · <%= m.unidades %> unidades</small></article>
   <article class="kpi"><span class="kpi__t">Stock en tienda</span><strong class="kpi__n"><%= stock.unidades %></strong><small>unidades en la tienda</small></article>
 </section>

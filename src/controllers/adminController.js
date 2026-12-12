@@ -5,6 +5,7 @@ const productoService = require("../services/productoService");
 const pedidoService = require("../services/pedidoService");
 const pagoService = require("../services/pagoService");
 const categoriaService = require("../services/categoriaService");
+const visitaService = require("../services/visitaService");
 
 const CARPETA_PUBLICA = path.join(__dirname, "../../public");
 
@@ -72,10 +73,11 @@ module.exports = {
   // ── Dashboard ──────────────────────────────────────────────
   async dashboard(req, res) {
     const dias = [7, 14, 30].includes(Number(req.query.dias)) ? Number(req.query.dias) : 14;
-    const [m, stock, ultimos] = await Promise.all([
+    const [m, stock, ultimos, visitas] = await Promise.all([
       pedidoService.metricas(dias),
       productoService.resumenStock(),
       pedidoService.listar({ limite: 6 }),
+      visitaService.resumen(dias).catch(() => ({ personas: 0, paginas: 0, hoy: 0 })),
     ]);
     res.render(
       "admin/dashboard",
@@ -86,6 +88,7 @@ module.exports = {
         m,
         stock,
         ultimos,
+        visitas,
         STOCK_BAJO: productoService.STOCK_BAJO,
       })
     );

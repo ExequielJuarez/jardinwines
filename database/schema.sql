@@ -457,3 +457,10 @@ CREATE TABLE publicaciones (
   UNIQUE KEY uq_publicaciones_slug (slug),
   KEY idx_publicaciones (publicada, tipo, creado_en)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Visitas por día: personas distintas (un navegador por día) y páginas vistas
+CREATE TABLE IF NOT EXISTS visitas (
+  fecha    DATE         NOT NULL PRIMARY KEY,
+  personas INT UNSIGNED NOT NULL DEFAULT 0,
+  paginas  INT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

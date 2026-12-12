@@ -357,4 +357,11 @@ module.exports = async function actualizarBase() {
     await qi.addColumn("pedidos", "origen", { type: DataTypes.ENUM("web", "local"), allowNull: false, defaultValue: "web" });
     console.log("   + columna pedidos.origen");
   }
+
+  // Visitas por día (resumen del panel)
+  await qi.sequelize.query(`CREATE TABLE IF NOT EXISTS visitas (
+  fecha    DATE         NOT NULL PRIMARY KEY,
+  personas INT UNSIGNED NOT NULL DEFAULT 0,
+  paginas  INT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
 };

@@ -28,6 +28,41 @@
   <article class="kpi"><span class="kpi__t">Stock en tienda</span><strong class="kpi__n"><%= stock.unidades %></strong><small>unidades en la tienda</small></article>
 </section>
 
+<% if (visitas.horas.length) {
+  const maxVis = Math.max(1, ...visitas.horas.map((h) => h.personas));
+  const topeVis = Math.max(4, Math.ceil(maxVis / 4) * 4);
+  const totalDia = visitas.horas.reduce((a, h) => a + h.personas, 0);
+  const pico = visitas.horas.reduce((a, h) => (h.personas > a.personas ? h : a), visitas.horas[0]);
+  const hh = (h) => String(h).padStart(2, '0');
+%>
+<section class="adm-grafico">
+  <article class="panel">
+    <header class="panel__cab">
+      <h2>Visitas por hora</h2>
+      <div class="adm-rango" role="group" aria-label="Día">
+        <% [['hoy', 'Hoy'], ['ayer', 'Ayer']].forEach(([v, t]) => { %><a href="/admin?dias=<%= m.dias %>&visitas=<%= v %>" class="filtro-chip <%= visitas.dia === v ? 'activo' : '' %>"><%= t %></a><% }) %>
+      </div>
+    </header>
+    <p class="vis-hora__bajada">Hora de Argentina · <strong><%= totalDia %></strong> <%= totalDia === 1 ? 'persona' : 'personas' %> <%= visitas.dia %><% if (pico.personas) { %> · la hora con más visitas fue de <strong><%= hh(pico.hora) %> a <%= hh((pico.hora + 1) % 24) %> hs</strong><% } %></p>
+    <div class="grafico grafico--visitas" role="img" aria-label="Gráfico de visitas por hora">
+      <div class="grafico__ejes">
+        <% [1, 0.75, 0.5, 0.25, 0].forEach(f => { %><span style="bottom: <%= f * 100 %>%"><%= Math.round(topeVis * f) %></span><% }) %>
+      </div>
+      <% if (!totalDia) { %><p class="grafico__vacio">Todavía no hay visitas <%= visitas.dia %>.</p><% } %>
+      <div class="grafico__barras" style="--n: 24">
+        <% visitas.horas.forEach((h) => { const futura = visitas.horaActual !== null && h.hora > visitas.horaActual; %>
+          <div class="barra <%= h.hora === visitas.horaActual ? 'barra--ahora' : '' %> <%= futura ? 'barra--futura' : '' %>" tabindex="0">
+            <div class="barra__pila"><span class="barra__ing" style="height: <%= (h.personas / topeVis) * 100 %>%"></span></div>
+            <small class="<%= h.hora % 6 === 0 ? 'barra__eti--movil' : '' %>" data-corta="<%= hh(h.hora) %>"><%= h.hora % 3 === 0 ? hh(h.hora) + ' hs' : '' %></small>
+            <span class="barra__tip"><strong><%= hh(h.hora) %> a <%= hh((h.hora + 1) % 24) %> hs</strong><%= h.personas %> <%= h.personas === 1 ? 'persona' : 'personas' %> · <%= h.paginas %> <%= h.paginas === 1 ? 'página' : 'páginas' %></span>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </article>
+</section>
+<% } %>
+
 <section class="adm-grafico">
   <article class="panel">
     <header class="panel__cab"><h2>Ingresos por día</h2></header>

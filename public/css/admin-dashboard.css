@@ -27,3 +27,10 @@
 /* Resumen con visitas: 3 tarjetas */
 .kpis.kpis--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 900px) { .kpis.kpis--3 { grid-template-columns: 1fr; } }
+
+/* Visitas por hora */
+.vis-hora__bajada { margin: -4px 0 14px; font-size: 14px; color: var(--apagado); }
+.vis-hora__bajada strong { color: #4a0a1d; font-weight: 800; }
+.grafico--visitas { height: 220px; }
+.barra--ahora .barra__ing { background: var(--oro, #c9a24a); opacity: 1; }
+.barra--futura { opacity: 0.35; }

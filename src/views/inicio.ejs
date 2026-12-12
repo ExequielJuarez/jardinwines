@@ -153,23 +153,43 @@
     <% [[110,90],[128,90],[146,92],[102,108],[120,110],[138,110],[110,128],[128,128],[146,130],[118,146],[136,146],[127,164]].forEach(([x,y]) => { %><circle cx="<%= x %>" cy="<%= y %>" r="9" /><% }) %>
     <path d="M0 170 C 30 160, 60 190, 50 230 C 30 250, 0 240, 0 240" />
   </svg>
-  <div class="contenedor local-sec__grid">
+  <% const locales = t.sucursales || []; %>
+  <div class="contenedor local-sec__grid" data-locales>
     <div class="local-sec__txt">
-      <p class="local-sec__pre">Nuestro local</p>
+      <p class="local-sec__pre"><%= locales.length > 1 ? 'Nuestros locales' : 'Nuestro local' %></p>
       <h2 class="local-sec__titulo" id="local-titulo">Jardín Wines</h2>
       <p class="local-sec__sub">Tienda de vinos</p>
-      <p class="local-sec__bajada">Te esperamos en nuestro local, donde vas a encontrar una amplia variedad de vinos y el mejor asesoramiento.</p>
-      <ul class="local-sec__datos">
-        <li><span class="local-sec__ico"><%- ico("pin") %></span><div><strong>Junín 12</strong><small>San Miguel de Tucumán</small></div></li>
-        <li><span class="local-sec__ico"><%- ico("reloj2") %></span><div><strong>Horarios</strong><em><%= t.horarios %></em></div></li>
-      </ul>
-      <a class="local-sec__btn" href="<%= t.mapa %>" target="_blank" rel="noopener"><%- ico("externo") %>Cómo llegar<span aria-hidden="true">→</span></a>
+      <p class="local-sec__bajada">Te esperamos en <%= locales.length > 1 ? 'nuestros locales' : 'nuestro local' %>, donde vas a encontrar una amplia variedad de vinos y el mejor asesoramiento.</p>
+      <% if (locales.length > 1) { %>
+        <div class="local-sec-car__tabs" role="tablist" aria-label="Elegí el local">
+          <% locales.forEach((s, n) => { %><button type="button" role="tab" class="local-sec-car__tab" data-local-ir="<%= n %>" aria-selected="<%= n === 0 %>"><%- ico("pin") %><%= s.calle %></button><% }) %>
+        </div>
+      <% } %>
+      <% locales.forEach((s, n) => { %>
+        <div class="local-sec-car__datos" data-local="<%= n %>" <%= n ? 'hidden' : '' %>>
+          <ul class="local-sec__datos">
+            <li><span class="local-sec__ico"><%- ico("pin") %></span><div><strong><%= s.calle %></strong><small><%= s.ciudad %></small></div></li>
+            <li><span class="local-sec__ico"><%- ico("reloj2") %></span><div><strong>Horarios</strong><em><%= t.horarios %></em></div></li>
+          </ul>
+          <a class="local-sec__btn" href="<%= s.mapa %>" target="_blank" rel="noopener"><%- ico("externo") %>Cómo llegar<span aria-hidden="true">→</span></a>
+        </div>
+      <% }) %>
     </div>
     <div class="local-sec__media">
-      <img class="local-sec__foto" src="/img/inicio/local-jardinwines.webp" alt="Fachada de Jardín Wines, tienda de vinos en Junín 12" loading="lazy">
-      <iframe class="local-sec__mapa" title="Mapa: Junín 12, San Miguel de Tucumán" src="https://www.google.com/maps?q=Jun%C3%ADn%2012%2C%20San%20Miguel%20de%20Tucum%C3%A1n&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <% locales.forEach((s, n) => { %>
+        <div class="local-sec-car__slide" data-local="<%= n %>" <%= n ? 'hidden' : '' %>>
+          <img class="local-sec__foto" src="<%= s.foto %>" alt="Fachada de Jardín Wines en <%= s.calle %>, <%= s.ciudad %>" loading="lazy">
+          <iframe class="local-sec__mapa" title="Mapa: <%= s.calle %>, <%= s.ciudad %>" src="https://www.google.com/maps?q=<%= encodeURIComponent(s.buscar) %>&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      <% }) %>
+      <% if (locales.length > 1) { %>
+        <button type="button" class="local-sec-car__flecha local-sec-car__flecha--ant" data-local-ant aria-label="Local anterior">‹</button>
+        <button type="button" class="local-sec-car__flecha local-sec-car__flecha--sig" data-local-sig aria-label="Local siguiente">›</button>
+        <div class="local-sec-car__puntos"><% locales.forEach((s, n) => { %><button type="button" class="local-sec-car__punto" data-local-ir="<%= n %>" aria-label="Ver <%= s.calle %>" aria-current="<%= n === 0 %>"></button><% }) %></div>
+      <% } %>
     </div>
   </div>
+  <script src="/js/locales.js" defer></script>
 </section>
 
 <%- include('partials/footer') %>
